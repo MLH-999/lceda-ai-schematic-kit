@@ -1,0 +1,43 @@
+﻿# STM32F407VET6 最小系统板 — BOM（2026-12-17）
+
+工程：STM32F407VET6 系统板   UUID 3f0bb6039eb44691a6b7562224b2d398
+板子：Board2   原理图：Schematic2 / P1
+适用：立创EDA 专业版 4.1.128
+
+| 位号 | 型号 (Manufacturer Part) | 立创 C 号 | 封装 | 参数 | 用途 | 商城核实 |
+|---|---|---|---|---|---|---|
+| U1 | STM32F407VET6TR | C5269943 | LQFP-100 (14x14) | Cortex-M4 168MHz, 512KB Flash, 100 脚 | 主控（选 TR 版：符号 100 脚完整） | 通过 https://www.lcsc.com/product-detail/C5269943.html |
+| U2 | AMS1117-3.3 | C6186 | SOT-223 | 3.3V LDO, 1A | 5V→3.3V | 通过 |
+| J1 | PZ2.54-1x4PZZ-L11.5 | C54876669 | 2.54mm 1x4P 排针 | 4P | SWD 下载口（3V3/SWIO/SWCK/GND） | 通过 |
+| J2 | PZ2.54-1x4PZZ-L11.5 | C54876669 | 2.54mm 1x4P 排针 | 4P | 电源接口（5V/GND/3V3/GND） | 通过 |
+| Y1 | TX32258M4LBDE2T | C5310727 | SMD 8MHz 晶振（4P） | 8MHz | HSE 主晶振 | 通过 |
+| Y2 | DH2032K768C5T8188001 | C7496559 | SMD3215-2P | 32.768kHz | LSE RTC 晶振 | 通过 |
+| C1 | CS1206X5R1E106KNHR | C56112064 | 1206 | 10uF 25V X5R | 5V 输入电容 | 通过 |
+| C2 | CS1206X5R1E106KNHR | C56112064 | 1206 | 10uF 25V X5R | 3.3V 输出去耦 | 通过 |
+| C3~C8 | 2F01MC104X3M0D0 | C56174830 | 0603 | 100nF 50V X7R | VDD×6 去耦 | 通过 |
+| C9 | 2F01MC105X3M9D0 | C54824972 | 0603 | 1uF 50V X5R | VDDA 去耦 | 通过 |
+| C10 | 2F01MC104X3M0D0 | C56174830 | 0603 | 100nF | VREF+ 去耦 | 通过 |
+| C11 | 0603YD225KAT2A | C5348844 | 0603 | 2.2uF 16V X5R | VCAP_1 稳压电容 | 通过 |
+| C12 | 0603YD225KAT2A | C5348844 | 0603 | 2.2uF 16V X5R | VCAP_2 稳压电容 | 通过 |
+| C13 | C0603C220J5GACTU | C2167297 | 0603 | 22pF 50V C0G | HSE 负载电容 | 通过 |
+| C14 | C0603C220J5GACTU | C2167297 | 0603 | 22pF 50V C0G | HSE 负载电容 | 通过 |
+| C15 | 0603N120F500CT | C3887738 | 0603 | 12pF 50V C0G | LSE 负载电容 | 通过 |
+| C16 | 0603N120F500CT | C3887738 | 0603 | 12pF 50V C0G | LSE 负载电容 | 通过 |
+| C17 | 2F01MC104X3M0D0 | C56174830 | 0603 | 100nF 50V X7R | NRST 滤波 | 通过 |
+| R1 | TD03H1002DT | C50097730 | 0603 | 10kΩ 1% | NRST 上拉 | 通过 |
+| R2 | TD03H1002DT | C50097730 | 0603 | 10kΩ 1% | BOOT0 下拉 | 通过 |
+| R3 | ADD03K1001FT | C49238115 | 0603 | 1kΩ 1% | LED 限流 | 通过 |
+| D1 | KT-0603R | C2286 | 0603 | 红色 LED | 电源指示灯 | 通过 |
+
+## 网络
+- 3V3：U1 的 VDD×6 / VDDA / VREF+ / VBAT；U2 输出；J2.3；C2,C3~C8,C9,C10 上端；R1、R3 上端
+- 5V：J2.1；U2 输入；C1 上端
+- GND：U1 VSS×4 / VSSA；U2 GND/TAB；J1.4；J2.2、J2.4；各电容下端；R2 下端；D1 阴极
+- VCAP1：U1.49 — C11 上端；VCAP2：U1.73 — C12 上端
+- XI：U1.12(PH0) — Y1.1 — C13；XO：U1.13(PH1) — Y1.3 — C14
+- XI32：U1.8(PC14) — Y2.1 — C15；XO32：U1.9(PC15) — Y2.2 — C16
+- NRST：U1.14 — R1 下端 — C17 上端
+- BOOT0：U1.94 — R2 上端
+- LED：R3 下端 — D1 阳极
+- SWIO：U1.72(PA13) — J1.2；SWCK：U1.76(PA14) — J1.3
+- 未用引脚：全部 NC（78 个）
