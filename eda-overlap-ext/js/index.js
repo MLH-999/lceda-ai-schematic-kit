@@ -23,7 +23,7 @@
 var edaEsbuildExportName = (function () {
   // Reported by lint()/describe() so a caller can tell whether the RUNNING module
   // is the one that was just installed. EasyEDA does not hot-reload extension JS.
-  var EXT_VERSION = "9.16.0";
+  var EXT_VERSION = "9.16.1";
   // One colour per rule. A glance at the canvas then tells you WHICH rule fired,
   // not merely that something is wrong.
   var MARK_COLORS = {
@@ -370,14 +370,37 @@ var edaEsbuildExportName = (function () {
              allStubs: allStubs, allParts: allParts, hasGndSymbol: hasGndSymbol };
   }
 
+  /**
+   * sch_PrimitiveWire.line 的真实格式（4.1.128 实测）：
+   *   getAll(): 扁平数字数组，每 4 个数是一段 [x1,y1,x2,y2]（后一段并不接前一段）；
+   *   create(): 返回 [[x1,y1,x2,y2], ...] 的嵌套数组。
+   * 9.16.0 的旧解析按「折线点链」每 2 个数滑动，会把相邻两段的端点误连成
+   * 斜线段 —— 多段实体导线（v9.16.1 生成器首次使用）因此被误报 SYM-WIRE。
+   * 这里按「段列表」解析，两种返回形状都兼容；不改任何电气判断。
+   */
+  function wireLineSegments(line) {
+    var out = [];
+    if (!line || !line.length) return out;
+    var chunks = [];
+    if (Array.isArray(line[0])) chunks = line;
+    else if (line.length % 4 === 0) { for (var k = 0; k + 3 < line.length; k += 4) chunks.push(line.slice(k, k + 4)); }
+    else chunks.push(line);
+    for (var c = 0; c < chunks.length; c++) {
+      var arr = chunks[c];
+      if (!arr || arr.length < 4) continue;
+      for (var k2 = 0; k2 + 3 < arr.length; k2 += 4) out.push([arr[k2], arr[k2 + 1], arr[k2 + 2], arr[k2 + 3]]);
+    }
+    return out;
+  }
+
   async function collectWires() {
     var raw = (await eda.sch_PrimitiveWire.getAll()) || [];
     var segs = [];
     for (var i = 0; i < raw.length; i++) {
-      var line = raw[i].line || [];
-      for (var k = 0; k + 3 < line.length; k += 2) {
-        var a = [line[k], line[k + 1]];
-        var b = [line[k + 2], line[k + 3]];
+      var parts = wireLineSegments(raw[i].line || []);
+      for (var k = 0; k < parts.length; k++) {
+        var a = [parts[k][0], parts[k][1]];
+        var b = [parts[k][2], parts[k][3]];
         if (Math.abs(a[0] - b[0]) < 1e-9 && Math.abs(a[1] - b[1]) < 1e-9) continue;
         segs.push({ a: a, b: b, net: raw[i].net || "" });
       }
@@ -2001,9 +2024,9 @@ var edaEsbuildExportName = (function () {
     for (var aw = 0; aw < wires.length; aw++) {
       var wobj = wires[aw];
       if (wobj && wobj.line && wobj.line.length >= 4) {
-        for (var lk = 0; lk + 3 < wobj.line.length; lk += 2) {
-          apiSegs.push({ a: [wobj.line[lk], wobj.line[lk + 1]],
-                         b: [wobj.line[lk + 2], wobj.line[lk + 3]] });
+        var wl = wireLineSegments(wobj.line);
+        for (var lk = 0; lk < wl.length; lk++) {
+          apiSegs.push({ a: [wl[lk][0], wl[lk][1]], b: [wl[lk][2], wl[lk][3]] });
         }
       } else if (wobj && wobj.a && wobj.b) {
         apiSegs.push({ a: wobj.a, b: wobj.b });

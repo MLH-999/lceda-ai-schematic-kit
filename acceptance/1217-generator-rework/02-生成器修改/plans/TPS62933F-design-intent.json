@@ -1,0 +1,117 @@
+{
+ "board": "TPS62933F 12V转5V3A DCDC 验证 (Board2/Schematic2/P1)",
+ "pageSize": "A4 1170x825",
+ "blocks": [
+  {
+   "id": "VIN_INPUT",
+   "refs": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "purpose": "12V 输入去耦：2×10uF/50V 1206 X7R + 100nF/50V 0603",
+   "localNets": [
+    "VIN_12V"
+   ],
+   "note": "VIN_12V 母线（x=230→520→U1.3）；C1/C2/C3 上端接母线、下端汇到输入 GND 母线再接符号"
+  },
+  {
+   "id": "UVLO_EN",
+   "refs": [
+    "R3",
+    "R4"
+   ],
+   "purpose": "EN 分压（UVLO）：511k 上 / 80.6k 下 → 约 8V 起、7V 停",
+   "localNets": [
+    "EN"
+   ],
+   "note": "R3 上端接 VIN_12V 母线；R3/R4 中点经 EN 线进 U1.2；R4 下端接 GND 符号"
+  },
+  {
+   "id": "CONVERTER",
+   "refs": [
+    "U1"
+   ],
+   "purpose": "TPS62933FDRLR 3A 同步降压（FCCM 版，带 SS 脚）",
+   "localNets": [
+    "SW",
+    "BST",
+    "SS",
+    "FB"
+   ],
+   "note": "RT 脚悬空 = 500kHz → NC；其余 7 脚全部实体走线"
+  },
+  {
+   "id": "BST",
+   "refs": [
+    "C6"
+   ],
+   "purpose": "自举电容 100nF（BST–SW）",
+   "localNets": [
+    "BST",
+    "SW"
+   ],
+   "note": "C6.1 接 BST 线，C6.2 回 SW 线"
+  },
+  {
+   "id": "SOFT_START",
+   "refs": [
+    "C7"
+   ],
+   "purpose": "软启动电容 33nF → tSS≈5ms（SS–GND）",
+   "localNets": [
+    "SS"
+   ],
+   "note": "SS 线从 U1.7 上绕到 C7.1；C7.2 接 GND 符号"
+  },
+  {
+   "id": "INDUCTOR",
+   "refs": [
+    "L1"
+   ],
+   "purpose": "功率电感 6.8uH（Würth 74439346068，Isat 10A / Irms 6.5A）",
+   "localNets": [
+    "SW",
+    "VOUT_5V"
+   ],
+   "note": "SW 线 U1.5 → L1.1；L1.2 上引到 VOUT 母线"
+  },
+  {
+   "id": "OUTPUT",
+   "refs": [
+    "C4",
+    "C5"
+   ],
+   "purpose": "输出电容 2×22uF/35V 1206 X5R（并联，有效容值按直流偏压降额后仍≥25uF 目标）",
+   "localNets": [
+    "VOUT_5V"
+   ],
+   "note": "C4/C5 上端接 VOUT_5V 母线，下端汇到输出 GND 母线→符号"
+  },
+  {
+   "id": "FEEDBACK",
+   "refs": [
+    "R1",
+    "R2",
+    "C8"
+   ],
+   "purpose": "反馈分压 R1=53.6k / R2=10.2k → 0.8×(1+53.6/10.2)=5.004V；C8=10pF 前馈",
+   "localNets": [
+    "FB",
+    "VOUT_5V"
+   ],
+   "note": "R1 上端接 VOUT_5V 母线；R1/R2 中点即 FB 节点，接 U1.8 与 C8.2；C8.1 接 VOUT_5V 母线"
+  }
+ ],
+ "signals": {
+  "VIN_12V": "12V 输入：C1/C2/C3 → U1.3 VIN；R3 上端；网络名以导线名显示为 VIN_12V",
+  "VOUT_5V": "5V 输出：L1.2 → C4/C5 → R1.1 → C8.1；网络名以导线名显示为 VOUT_5V",
+  "SW": "U1.5 → L1.1 → C6.2",
+  "BST": "U1.6 → C6.1",
+  "SS": "U1.7 → C7.1",
+  "FB": "U1.8 → R1/R2 中点 → C8.2",
+  "EN": "R3/R4 中点 → U1.2",
+  "GND": "7 个三横线地符号：输入 GND 母线、U1.4、R4.2、C7.2、输出 GND 母线（2 个：左端 870,440 与右端 1010,460 各自接地）、R2.1"
+ },
+ "unusedPins": "U1.1 RT：数据手册“float for 500 kHz”，设计选 500kHz → RT 悬空 → NC 1 个。其余全部引脚使用。"
+}

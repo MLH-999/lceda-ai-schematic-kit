@@ -3,7 +3,7 @@
   "uuid": "f1a2b3c4d5e60718293a4b5c6d7e8f90",
   "displayName": "图面规范检查",
   "description": "原理图图面规范检查（只读）：器件重叠、器件压导线、文字压器件、文字压网络符号、网络名重叠、文字重叠、游离导线。只报问题与数据，不改图、不给修改建议。",
-  "version": "9.16.0",
+  "version": "9.16.1",
   "publisher": "local",
   "categories": "",
   "keywords": [],

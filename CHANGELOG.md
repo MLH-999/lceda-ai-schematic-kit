@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## v9.16.1（2026-12-17，生成器改造）
+
+- 检查器 `js/index.js`：新增 `wireLineSegments()`，修 `getAll().line` 平铺段列表被当折线点链解析的只读 bug（多段实体导线误报 SYM-WIRE）。规则/阈值/只读接口不变。`extension.json` 版本 9.16.1。
+- `AI-RULES.md` 新增 M15「先规划，再画图」；`AI-WORKFLOW.md` 重写为新流程（局部实体导线 / 跨区标签 / GND 地符号 / 网表逐脚对比）。
+- 新增 `generator/`（计划驱动的生成器：layout_*.py → plans → build_*.js → 离线仿真/回读验证）与 `acceptance/1217-generator-rework/`（F407 A/B 复验 + TPS62933F 新板 全量验收材料）。
+- 实测：F407 27 件 / 12 标签 / 18 地符号 / 65 条 WIRE（132 段）/ 76 NC → 网表 0 差异 / DRC 0 / lint 0；TPS62933F 14 件 → 网表 0 差异 / DRC 0 / lint 0。
+- 说明：`release/eda-overlap-ext-v9.16.0.zip` 为上一版保存点，未重建；v9.16.1 以源码与验收材料为准。
+
 ## v9.16.0 — 2026-12-17 ·「1217 第一成品扩展包」
 
 只读版。

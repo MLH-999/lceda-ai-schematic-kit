@@ -1,0 +1,163 @@
+{
+ "board": "STM32F407VET6 系统板 (Board2/Schematic2/P1)",
+ "pageSize": "A4 1170x825",
+ "blocks": [
+  {
+   "id": "MCU",
+   "refs": [
+    "U1"
+   ],
+   "purpose": "STM32F407VET6TR 主控（LQFP-100，横放 rot90）",
+   "localNets": [],
+   "note": "左侧 VDD×6+VDDA 接 3V3 去耦母线；右侧 VSS×4+VSSA 经 VSS 母线接 GND 符号；顶部为 HSE/VCAP/BOOT/NRST/SWD 接口，底部为 LSE 接口；其余 76 脚 NC"
+  },
+  {
+   "id": "HSE",
+   "refs": [
+    "Y1",
+    "C13",
+    "C14"
+   ],
+   "purpose": "8MHz 高速晶振 + 2×22pF 负载电容",
+   "localNets": [
+    "XI",
+    "XO"
+   ],
+   "note": "Y1.1/C13.1/U1.12 同网；Y1.3/C14.1/U1.13 同网；C13.2/C14.2/Y1.2/Y1.4 各自就近接 GND 符号"
+  },
+  {
+   "id": "LSE",
+   "refs": [
+    "Y2",
+    "C15",
+    "C16"
+   ],
+   "purpose": "32.768kHz RTC 晶振 + 2×12pF 负载电容",
+   "localNets": [
+    "XI32",
+    "XO32"
+   ],
+   "note": "U1.8/U1.9 直接走线到 C15/C16/Y2；GND 用符号"
+  },
+  {
+   "id": "VCAP",
+   "refs": [
+    "C11",
+    "C12"
+   ],
+   "purpose": "VCAP_1 / VCAP_2 内核稳压电容（2.2uF）",
+   "localNets": [
+    "VCAP1",
+    "VCAP2"
+   ],
+   "note": "每颗电容单独走线到对应 VCAP 引脚，另一端接 GND 符号"
+  },
+  {
+   "id": "RESET",
+   "refs": [
+    "R1",
+    "C17"
+   ],
+   "purpose": "NRST 10k 上拉 + 100nF 滤波",
+   "localNets": [
+    "NRST"
+   ],
+   "note": "U1.14 → R1.2 → C17.1 一条实体线；R1.1 用 3V3 标签；C17.2 接 GND 符号"
+  },
+  {
+   "id": "BOOT",
+   "refs": [
+    "R2"
+   ],
+   "purpose": "BOOT0 10k 下拉",
+   "localNets": [
+    "BOOT0"
+   ],
+   "note": "U1.94 → R2.1 实体线；R2.2 接 GND 符号"
+  },
+  {
+   "id": "LDO",
+   "refs": [
+    "U2",
+    "C1",
+    "C2"
+   ],
+   "purpose": "AMS1117-3.3：5V → 3.3V，输入/输出各 10uF",
+   "localNets": [
+    "5V",
+    "3V3"
+   ],
+   "note": "U2.3 → C1.1 走线(5V)；U2.4 → C2.1 走线(3V3)；U2.2 用 3V3 标签；GND 用符号"
+  },
+  {
+   "id": "DECOUPLING",
+   "refs": [
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10"
+   ],
+   "purpose": "主控去耦组：C3–C8=6×100nF（VDD×6）、C9=1uF（VDDA）、C10=100nF（VREF+）",
+   "localNets": [
+    "3V3"
+   ],
+   "note": "8 颗电容在左侧排成一列：右轨 3V3 母线接 U1 的 6 个 VDD + VDDA（7 条短线），左轨 GND 母线接 GND 符号；母线由同名网络 3V3 与其它块连接"
+  },
+  {
+   "id": "LED",
+   "refs": [
+    "R3",
+    "D1"
+   ],
+   "purpose": "3V3 电源指示灯（1k 限流 + 红色 LED）",
+   "localNets": [
+    "LED"
+   ],
+   "note": "R3.2 → D1.1 走线(LED)；R3.1 用 3V3 标签；D1.2 接 GND 符号"
+  },
+  {
+   "id": "SWD",
+   "refs": [
+    "J1"
+   ],
+   "purpose": "SWD 下载口（3V3/SWIO/SWCK/GND）",
+   "localNets": [
+    "SWIO",
+    "SWCK"
+   ],
+   "note": "接口放图面右侧边缘；3V3/SWIO/SWCK 用文本标签；GND 经短走线到 GND 符号"
+  },
+  {
+   "id": "PWR_IN",
+   "refs": [
+    "J2"
+   ],
+   "purpose": "电源接口（5V/GND/3V3/GND）",
+   "localNets": [
+    "5V"
+   ],
+   "note": "接口放图面右侧边缘；5V/3V3 用文本标签；两个 GND 脚并到同一条短走线再接 GND 符号"
+  }
+ ],
+ "signals": {
+  "XI": "U1.12 PH0 → Y1.1 → C13.1（HSE）",
+  "XO": "U1.13 PH1 → Y1.3 → C14.1（HSE）",
+  "XI32": "U1.8 PC14 → C15.1 → Y2.1（LSE）",
+  "XO32": "U1.9 PC15 → C16.1 → Y2.2（LSE）",
+  "NRST": "U1.14 → R1.2 → C17.1（RESET）",
+  "BOOT0": "U1.94 → R2.1（BOOT）",
+  "VCAP1": "U1.49 → C11.1",
+  "VCAP2": "U1.73 → C12.1",
+  "LED": "R3.2 → D1.1",
+  "SWIO": "U1.72 → J1.2（标签）",
+  "SWCK": "U1.76 → J1.3（标签）",
+  "5V": "J2.1 → U2.3 → C1.1",
+  "3V3": "U2.2/U2.4 → C2.1 → 去耦母线(U1 VDD×6+VDDA+C3–C10) → R1.1/R3.1/J1.1/J2.3",
+  "GND": "18 个三横线地符号：HSE×4、VCAP×2、RESET×1、BOOT×1、LED×1、LSE×2、LDO×3、VSS 母线×1、去耦 GND 母线×1、J1×1、J2×1、输出 GND 母线×1"
+ },
+ "unusedPins": "U1 的 76 个未用脚全部 setNoConnect（NC）；目标网表里这些脚 net 为空，逐脚核对一致"
+}
