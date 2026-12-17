@@ -1,0 +1,22 @@
+{
+ "stage": "02_place_LSE",
+ "at": "2026-12-17T17:01:37",
+ "elapsed": 23.1,
+ "value": {
+  "at": "2026-12-17T09:01:37.198Z",
+  "added": [
+   "Y2",
+   "C15",
+   "C16"
+  ],
+  "skipped": [],
+  "fails": [],
+  "partsNow": 14,
+  "pinMismatch": [],
+  "coordMismatch": [],
+  "_png": {
+   "size": 278118,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\02_place_LSE.png"
+  }
+ }
+}

@@ -1,0 +1,245 @@
+{
+ "board": "f407",
+ "planHash": "d3efab450f8c2b62760f6f2e95d77b020970aad7de3c57974a00c884084d087d",
+ "startedAt": "2026-12-17T16:58:38",
+ "stages": {
+  "00_open": {
+   "status": "done",
+   "at": "2026-12-17T17:54:48",
+   "elapsed": 13.5,
+   "shot": null
+  },
+  "01_clear_00": {
+   "status": "done",
+   "at": "2026-12-17T16:58:49",
+   "elapsed": 6.1,
+   "shot": null
+  },
+  "01_clear_finalize": {
+   "status": "done",
+   "at": "2026-12-17T16:59:05",
+   "elapsed": 16.3,
+   "shot": null
+  },
+  "02_place_MCU": {
+   "status": "done",
+   "at": "2026-12-17T17:44:31",
+   "elapsed": 20.7,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\02_place_MCU.png"
+  },
+  "02_place_HSE": {
+   "status": "done",
+   "at": "2026-12-17T17:44:51",
+   "elapsed": 20.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\02_place_HSE.png"
+  },
+  "02_place_VCAP": {
+   "status": "done",
+   "at": "2026-12-17T17:45:11",
+   "elapsed": 20.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\02_place_VCAP.png"
+  },
+  "02_place_RESET": {
+   "status": "done",
+   "at": "2026-12-17T17:45:31",
+   "elapsed": 20.1,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\02_place_RESET.png"
+  },
+  "02_place_BOOT": {
+   "status": "done",
+   "at": "2026-12-17T17:45:51",
+   "elapsed": 19.9,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\02_place_BOOT.png"
+  },
+  "02_place_LED": {
+   "status": "done",
+   "at": "2026-12-17T17:46:10",
+   "elapsed": 19.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\02_place_LED.png"
+  },
+  "02_place_LSE": {
+   "status": "done",
+   "at": "2026-12-17T17:46:30",
+   "elapsed": 20.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\02_place_LSE.png"
+  },
+  "02_place_LDO": {
+   "status": "done",
+   "at": "2026-12-17T17:46:50",
+   "elapsed": 20.1,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\02_place_LDO.png"
+  },
+  "02_place_DECOUPLING": {
+   "status": "done",
+   "at": "2026-12-17T17:47:09",
+   "elapsed": 18.9,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\02_place_DECOUPLING.png"
+  },
+  "02_place_SWD": {
+   "status": "done",
+   "at": "2026-12-17T17:47:29",
+   "elapsed": 20.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\02_place_SWD.png"
+  },
+  "02_place_PWR_IN": {
+   "status": "done",
+   "at": "2026-12-17T17:47:49",
+   "elapsed": 19.9,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\02_place_PWR_IN.png"
+  },
+  "03_route_HSE": {
+   "status": "done",
+   "at": "2026-12-17T17:48:11",
+   "elapsed": 22.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\03_route_HSE.png"
+  },
+  "03_route_VCAP": {
+   "status": "done",
+   "at": "2026-12-17T17:48:34",
+   "elapsed": 22.9,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\03_route_VCAP.png"
+  },
+  "03_route_RESET": {
+   "status": "done",
+   "at": "2026-12-17T17:48:57",
+   "elapsed": 23.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\03_route_RESET.png"
+  },
+  "03_route_BOOT": {
+   "status": "done",
+   "at": "2026-12-17T17:49:20",
+   "elapsed": 23.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\03_route_BOOT.png"
+  },
+  "03_route_LED": {
+   "status": "done",
+   "at": "2026-12-17T17:49:42",
+   "elapsed": 21.9,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\03_route_LED.png"
+  },
+  "03_route_LSE": {
+   "status": "done",
+   "at": "2026-12-17T17:50:05",
+   "elapsed": 23.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\03_route_LSE.png"
+  },
+  "03_route_LDO": {
+   "status": "done",
+   "at": "2026-12-17T17:50:27",
+   "elapsed": 21.9,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\03_route_LDO.png"
+  },
+  "03_route_DECOUPLING": {
+   "status": "done",
+   "at": "2026-12-17T17:50:49",
+   "elapsed": 22.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\03_route_DECOUPLING.png"
+  },
+  "03_route_SWD": {
+   "status": "done",
+   "at": "2026-12-17T17:51:11",
+   "elapsed": 22.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\03_route_SWD.png"
+  },
+  "03_route_PWR_IN": {
+   "status": "done",
+   "at": "2026-12-17T17:51:34",
+   "elapsed": 23.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\03_route_PWR_IN.png"
+  },
+  "03_route_MCU_VSS": {
+   "status": "done",
+   "at": "2026-12-17T17:51:57",
+   "elapsed": 23.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\03_route_MCU_VSS.png"
+  },
+  "04_nc_attrs": {
+   "status": "done",
+   "at": "2026-12-17T17:15:02",
+   "elapsed": 163.9,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\04_nc_attrs.png"
+  },
+  "05_final_read": {
+   "status": "done",
+   "at": "2026-12-17T18:23:13",
+   "elapsed": 20.6,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\05_final_read.png"
+  }
+ },
+ "cleared": true,
+ "attempts": 9,
+ "lastRunAt": "2026-12-17T18:22:52",
+ "status": "done",
+ "failedAt": "2026-12-17T18:16:38",
+ "failedStage": "eda",
+ "failedMessage": "invoke 04_nc_attrs: {\"code\": \"REQUEST_TIMEOUT\", \"message\": \"invoke timed out after 599750ms (budget 600000ms; gave up waiting; the code may still be running in the render, and its result will be discarded)\", \"cause\": {\"executionState\": \"UNKNOWN_OR_STILL_RUNNING\", \"invocationId\": \"e2cf2652-ac69-4a00-88cb-45b52df8d4ed\"}}",
+ "stageWarnings": {
+  "03_route_HSE": {
+   "drc": {},
+   "lint": {
+    "TXT-SYM": 1
+   }
+  },
+  "03_route_VCAP": {
+   "drc": {},
+   "lint": {
+    "TXT-SYM": 1
+   }
+  },
+  "03_route_RESET": {
+   "drc": {},
+   "lint": {
+    "TXT-SYM": 1
+   }
+  },
+  "03_route_BOOT": {
+   "drc": {},
+   "lint": {
+    "TXT-SYM": 1
+   }
+  },
+  "03_route_LED": {
+   "drc": {},
+   "lint": {
+    "TXT-SYM": 1
+   }
+  },
+  "03_route_LSE": {
+   "drc": {},
+   "lint": {
+    "TXT-SYM": 1
+   }
+  },
+  "03_route_LDO": {
+   "drc": {},
+   "lint": {
+    "TXT-SYM": 1
+   }
+  },
+  "03_route_DECOUPLING": {
+   "drc": {},
+   "lint": {
+    "TXT-SYM": 1
+   }
+  },
+  "03_route_SWD": {
+   "drc": {},
+   "lint": {
+    "TXT-SYM": 1
+   }
+  },
+  "03_route_PWR_IN": {
+   "drc": {},
+   "lint": {
+    "TXT-SYM": 1
+   }
+  },
+  "03_route_MCU_VSS": {
+   "drc": {},
+   "lint": {
+    "TXT-SYM": 1
+   }
+  }
+ },
+ "gateStatus": "PASS"
+}

@@ -1,0 +1,27 @@
+{
+ "stage": "02_place_DECOUPLING",
+ "at": "2026-12-17T17:47:09",
+ "elapsed": 18.9,
+ "value": {
+  "at": "2026-12-17T09:47:09.105Z",
+  "added": [],
+  "skipped": [
+   "C3",
+   "C4",
+   "C5",
+   "C6",
+   "C7",
+   "C8",
+   "C9",
+   "C10"
+  ],
+  "fails": [],
+  "partsNow": 27,
+  "pinMismatch": [],
+  "coordMismatch": [],
+  "_png": {
+   "size": 49437,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\02_place_DECOUPLING.png"
+  }
+ }
+}

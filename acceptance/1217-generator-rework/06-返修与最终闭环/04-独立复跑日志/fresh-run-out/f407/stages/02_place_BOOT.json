@@ -1,0 +1,20 @@
+{
+ "stage": "02_place_BOOT",
+ "at": "2026-12-17T17:00:53",
+ "elapsed": 18.8,
+ "value": {
+  "at": "2026-12-17T09:00:53.178Z",
+  "added": [
+   "R2"
+  ],
+  "skipped": [],
+  "fails": [],
+  "partsNow": 9,
+  "pinMismatch": [],
+  "coordMismatch": [],
+  "_png": {
+   "size": 274127,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\02_place_BOOT.png"
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "stage": "03_route_LDO",
+ "at": "2026-12-17T17:50:27",
+ "elapsed": 21.9,
+ "value": {
+  "at": "2026-12-17T09:50:27.097Z",
+  "created": [],
+  "skipped": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "fails": [],
+  "flagAdded": [],
+  "flagSkipped": [
+   0,
+   1,
+   2
+  ],
+  "flagFails": [],
+  "labelAdded": [],
+  "labelSkipped": [
+   0
+  ],
+  "labelFails": [],
+  "wiresTotal": 42,
+  "segs": 132,
+  "flagsTotal": 18,
+  "labelsTotal": 24,
+  "drc": {
+   "total": 0,
+   "rules": {},
+   "detail": []
+  },
+  "lint": {
+   "total": 1,
+   "counts": {
+    "TXT-SYM": 1
+   },
+   "findings": [
+    "TXT-SYM|文字压器件：\"KT-0603R\" 穿过 D1 本体 (995.0,279.9)-(1026.9,285.0)（文字伸出符号 37%）"
+   ]
+  },
+  "netcheck": {
+   "checked": 8,
+   "mismatch": []
+  },
+  "_png": {
+   "size": 49437,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\03_route_LDO.png"
+  }
+ }
+}

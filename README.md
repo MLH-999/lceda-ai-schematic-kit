@@ -233,3 +233,23 @@
 | lint v9.16.1 | **0** | **0** |
 
 **仍然不够（如实）**：离“工程师手画的参考设计”还有距离——走线是直线/折线拼的，F407 复位/BOOT 绕路；TPS U1 右侧线密、有平面交叉、C8 与 R1 的数值文字贴在一起；布局/走线仍是按板人工设计 + 离线验证（不是自动 place & route）；TPS 的电感 DCR / DC-bias 有效容值待核，效率/温升/环路未实测。详见 `acceptance/1217-generator-rework/05-最终自审/自审报告.md`。
+
+
+---
+
+## 2026-12-17 返修与最终闭环（第二轮）— 小批量重放 + 统一闸门 + TPS 计算说明书
+
+> 全部材料：`acceptance/1217-generator-rework/06-返修与最终闭环/`；canonical 可复现包：`generator/repro/`（= `06-返修与最终闭环/03-最终生成器/repro/`）。
+
+**改了什么**
+- **TPS 计算说明书（人读 + 机读）**：`06-.../02-TPS计算与选型/TPS62933F-计算说明书.md` + `TPS62933F-calculations.json`（28 条：ΔIL / K / Ipeak / IL,rms / Isat/Irms 裕量 / DCR / Pcu / COUT 需求与有效容值 / 纹波 / CIN RMS / 反馈 / UVLO / SS / BST / CFF；每条 formula+inputs+result+requirement+status+assumptions+source）。**发现并记录**：手册 §10.2.2.6 文字（511k/80.7k → 8V/7V）与 Eq.(3)-(5) 复算（8.51/7.51 V）不一致；本设计 511k/80.6k 按公式为 **8.52 / 7.51 V**。DCR：EDA 库属性 17.6 mΩ；Würth 规格书 403 → **BLOCKED**。**选型总状态 BLOCKED（7 条）**，不宣称“选型全部通过”。
+- **R1 引脚路径纠正**：R1.2→VOUT_5V、R1.1→FB（文档与 `pinPaths` 断言；源头 `mk_plans.py` 修正并重生成；图/网表本来就对，未改图）。
+- **文字重叠**：TPS C8 由 (800,520) 左移 (770,520)（C8 两线 x=770、VOUT 母线起点 785→770）→ snapshot 文字框重叠 **1→0**（`10pF`×`53.6kΩ` 不再重叠）；新增独立 `lib/textaudit.py` 包围盒审计（lint 0 ≠ 无文字重叠）。
+- **补丁折回 canonical**：TPS 7 地符号；F407 全部 patch 折回（R2、BOOT0、C14、GND 标签→走线+符号）；`plans/*.json` 为唯一 build 输入（planHash 校验），不再依赖 `tps_fix1.js` / `patch_f407.js`。
+- **小批量闭环 + 断点续跑**：`run_offline.py` / `run_eda.py`（阶段 00_open → 01_clear_NN → 02_place_<块> → 03_route_<块> → 04_nc_attrs → 05_final_read → gate；每批 save/close/open/回读/网表/DRC/lint/截图/checkpoint；中间态白名单 CHECKFLOATPIN/SHOWDANDLING/ATTRMATCHCODE/TXT-SYM，最终闸门无白名单）。
+- **统一闸门** `lib/gate.py`：netlist diff 0、DRC 0、lint 0、计划 vs 回读一致（器件/坐标/旋转/地符号/标签/导线覆盖+总长/NC/属性）、文字包围盒 0 重叠、本轮截图存在且非空白；`PASS` / `PASS_WITH_BLOCKED` / `FAIL`；退出码 0 仅当 drawing_pass。
+- **新空目录独立复跑**：`_repro_fresh/`（包副本）→ run_offline **22 PASS / 0 FAIL** → run_eda 双图重放 → **F407 PASS（17/17 checks）**、**TPS PASS_WITH_BLOCKED（17/17 checks；selection BLOCKED 7 条）**、`gate_summary.status = PASS_WITH_BLOCKED`、drawing_pass=true。
+
+**如实**：`VIN_RANGE`、`L_DCR`、`L_COPPER_LOSS`、`COUT_EFFECTIVE`、`VOUT_RIPPLE`、`COUT_RIPPLE_CURRENT`、`CIN_EFFECTIVE` 仍 BLOCKED（TDK/Würth 官网 403、web_search 401、VIN 范围任务未给）；效率/温升/环路未实测；TPS U1 右侧平面交叉仍在；不是任意网表自动 place & route。
+
+**过程说明（不掩盖）**：重放过程遇到过 `getCurrentRenderedAreaImage` 空帧（桌面锁屏）、会话状态卡死（重启会话后恢复）、`addNetLabel` 重复添加会把锚点移到引脚（已修 skip 判定为 pin+30 方向）、4 个器件无 Value 属性（只隐藏 Name）、`getAll().line` 等坑——全部记录在 `06-.../04-独立复跑日志/` 与 `01-修改清单.md`；最终闸门基于重启会话后的最终回读 + `sch_ManufactureData.getPngFile(2400)` 导出图（桌面锁屏时截图 API 只能给空帧）。

@@ -1,0 +1,175 @@
+[2026-12-17T17:15:02] === board tps  planHash=f9d5a47c737b1d7e  hashOk=True  attempt=1 ===
+[2026-12-17T17:15:15] stage 00_open                      done  12.8s  shot=-
+[2026-12-17T17:15:15]   open: parts=14 flags=7 wires=13 labels=7
+[2026-12-17T17:15:41] stage 01_clear_00                  done  26.0s  shot=-
+[2026-12-17T17:15:41]   clear batch 00: delW=8 delP=4 left wires=5 parts=17
+[2026-12-17T17:16:02] stage 01_clear_01                  done  20.9s  shot=-
+[2026-12-17T17:16:02]   clear batch 01: delW=5 delP=4 left wires=0 parts=13
+[2026-12-17T17:17:22] stage 01_clear_02                  done  79.7s  shot=-
+[2026-12-17T17:17:22]   clear batch 02: delW=0 delP=4 left wires=0 parts=9
+[2026-12-17T17:18:04] stage 01_clear_03                  done  42.3s  shot=-
+[2026-12-17T17:18:04]   clear batch 03: delW=0 delP=4 left wires=0 parts=5
+[2026-12-17T17:18:16] stage 01_clear_04                  done  12.1s  shot=-
+[2026-12-17T17:18:16]   clear batch 04: delW=0 delP=4 left wires=0 parts=1
+[2026-12-17T17:18:25] stage 01_clear_05                  done  8.7s  shot=-
+[2026-12-17T17:18:25]   clear batch 05: delW=0 delP=1 left wires=0 parts=0
+[2026-12-17T17:18:39] stage 01_clear_finalize            done  14.2s  shot=-
+[2026-12-17T17:18:39]   cleared: {"at": "2026-12-17T09:18:39.069Z", "cleared": true, "parts": 0, "flags": 0, "wires": 0, "_png": null}
+[2026-12-17T17:18:58] stage 02_place_CONVERTER           done  19.0s  shot=02_place_CONVERTER.png
+[2026-12-17T17:18:58]   place CONVERTER    added=1 skipped=0 partsNow=1
+[2026-12-17T17:19:20] stage 02_place_VIN_INPUT           done  22.1s  shot=02_place_VIN_INPUT.png
+[2026-12-17T17:19:20]   place VIN_INPUT    added=3 skipped=0 partsNow=4
+[2026-12-17T17:19:41] stage 02_place_UVLO_EN             done  21.0s  shot=02_place_UVLO_EN.png
+[2026-12-17T17:19:41]   place UVLO_EN      added=2 skipped=0 partsNow=6
+[2026-12-17T17:20:03] stage 02_place_BST                 done  21.9s  shot=02_place_BST.png
+[2026-12-17T17:20:03]   place BST          added=1 skipped=0 partsNow=7
+[2026-12-17T17:20:24] stage 02_place_SOFT_START          done  21.1s  shot=02_place_SOFT_START.png
+[2026-12-17T17:20:24]   place SOFT_START   added=1 skipped=0 partsNow=8
+[2026-12-17T17:20:45] stage 02_place_INDUCTOR            done  21.0s  shot=02_place_INDUCTOR.png
+[2026-12-17T17:20:45]   place INDUCTOR     added=1 skipped=0 partsNow=9
+[2026-12-17T17:21:07] stage 02_place_OUTPUT              done  22.0s  shot=02_place_OUTPUT.png
+[2026-12-17T17:21:07]   place OUTPUT       added=2 skipped=0 partsNow=11
+[2026-12-17T17:21:30] stage 02_place_FEEDBACK            done  23.0s  shot=02_place_FEEDBACK.png
+[2026-12-17T17:21:30]   place FEEDBACK     added=3 skipped=0 partsNow=14
+[2026-12-17T17:22:38] stage 03_route_VIN_INPUT           done  68.1s  shot=03_route_VIN_INPUT.png
+[2026-12-17T17:22:38]   route VIN_INPUT    created=9 skipped=0 flags+1 labels+0 | wires=2 segs=16 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=None None | netcheck 7
+[2026-12-17T17:23:03] stage 03_route_UVLO_EN             done  25.0s  shot=03_route_UVLO_EN.png
+[2026-12-17T17:23:03]   route UVLO_EN      created=4 skipped=0 flags+1 labels+0 | wires=4 segs=24 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=None None | netcheck 5
+[2026-12-17T17:23:26] stage 03_route_CONVERTER           done  22.9s  shot=03_route_CONVERTER.png
+[2026-12-17T17:23:26]   route CONVERTER    created=1 skipped=0 flags+1 labels+0 | wires=5 segs=28 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=None None | netcheck 1
+[2026-12-17T17:27:15] stage 03_route_SW_VOUT             done  229.0s  shot=03_route_SW_VOUT.png
+[2026-12-17T17:27:15]   route SW_VOUT      created=11 skipped=0 flags+2 labels+0 | wires=8 segs=45 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=None None | netcheck 9
+[2026-12-17T17:27:37] stage 03_route_BST                 done  21.8s  shot=03_route_BST.png
+[2026-12-17T17:27:37]   route BST          created=2 skipped=0 flags+0 labels+0 | wires=9 segs=50 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=None None | netcheck 3
+[2026-12-17T17:27:58] stage 03_route_SOFT_START          done  21.1s  shot=03_route_SOFT_START.png
+[2026-12-17T17:27:58]   route SOFT_START   created=2 skipped=0 flags+1 labels+0 | wires=11 segs=54 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=None None | netcheck 3
+[2026-12-17T17:28:22] stage 03_route_FEEDBACK            done  24.1s  shot=03_route_FEEDBACK.png
+[2026-12-17T17:28:22]   route FEEDBACK     created=4 skipped=0 flags+1 labels+0 | wires=13 segs=63 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=None None | netcheck 5
+[2026-12-17T17:28:55] stage 04_nc_attrs                  done  32.9s  shot=04_nc_attrs.png
+[2026-12-17T17:28:55] FAILED at 04_nc_attrs: {"ncFail": [], "attrViolations": ["U1:noAttr"], "attrMiss": ["U1"]}
+[2026-12-17T17:33:39] === board tps  planHash=f9d5a47c737b1d7e  hashOk=True  attempt=2 ===
+[2026-12-17T17:33:50] stage 00_open                      done  11.0s  shot=-
+[2026-12-17T17:33:50]   open: parts=14 flags=7 wires=13 labels=7
+[2026-12-17T17:33:50]   clear skipped (checkpoint: already cleared for this planHash)
+[2026-12-17T17:34:10] stage 02_place_CONVERTER           done  20.0s  shot=02_place_CONVERTER.png
+[2026-12-17T17:34:10]   place CONVERTER    added=0 skipped=1 partsNow=14
+[2026-12-17T17:34:26] stage 02_place_VIN_INPUT           done  16.2s  shot=02_place_VIN_INPUT.png
+[2026-12-17T17:34:26]   place VIN_INPUT    added=0 skipped=3 partsNow=14
+[2026-12-17T17:34:46] stage 02_place_UVLO_EN             done  19.9s  shot=02_place_UVLO_EN.png
+[2026-12-17T17:34:46]   place UVLO_EN      added=0 skipped=2 partsNow=14
+[2026-12-17T17:34:53] FAILED at eda: invoke 02_place_BST: {"code": "EXECUTION_ERROR", "message": "获取所有器件失败。请先调用 dmt_EditorControl.openDocument(<原理图图页 uuid>) 激活目标图页（uuid 取自 dmt_Schematic.getAllSchematicPagesInfo()）后重试。", "cause": {"name": "SYS_ApiError", "code": "DOCUMENT_NOT_ACTIVE", "extraKeys": ["details"]}}
+[2026-12-17T17:40:04] === board tps  planHash=f9d5a47c737b1d7e  hashOk=True  attempt=3 ===
+[2026-12-17T17:40:16] stage 00_open                      done  12.0s  shot=-
+[2026-12-17T17:40:16]   open: parts=14 flags=7 wires=13 labels=7
+[2026-12-17T17:40:16]   clear skipped (checkpoint: already cleared for this planHash)
+[2026-12-17T17:40:36] stage 02_place_CONVERTER           done  20.0s  shot=02_place_CONVERTER.png
+[2026-12-17T17:40:36]   place CONVERTER    added=0 skipped=1 partsNow=14
+[2026-12-17T17:40:56] stage 02_place_VIN_INPUT           done  20.0s  shot=02_place_VIN_INPUT.png
+[2026-12-17T17:40:56]   place VIN_INPUT    added=0 skipped=3 partsNow=14
+[2026-12-17T17:41:16] stage 02_place_UVLO_EN             done  20.0s  shot=02_place_UVLO_EN.png
+[2026-12-17T17:41:16]   place UVLO_EN      added=0 skipped=2 partsNow=14
+[2026-12-17T17:41:36] stage 02_place_BST                 done  20.0s  shot=02_place_BST.png
+[2026-12-17T17:41:36]   place BST          added=0 skipped=1 partsNow=14
+[2026-12-17T17:41:56] stage 02_place_SOFT_START          done  19.9s  shot=02_place_SOFT_START.png
+[2026-12-17T17:41:56]   place SOFT_START   added=0 skipped=1 partsNow=14
+[2026-12-17T17:42:16] stage 02_place_INDUCTOR            done  20.0s  shot=02_place_INDUCTOR.png
+[2026-12-17T17:42:16]   place INDUCTOR     added=0 skipped=1 partsNow=14
+[2026-12-17T17:42:36] stage 02_place_OUTPUT              done  20.0s  shot=02_place_OUTPUT.png
+[2026-12-17T17:42:36]   place OUTPUT       added=0 skipped=2 partsNow=14
+[2026-12-17T17:43:12] FAILED at eda: invoke 02_place_FEEDBACK: {"code": "EXECUTION_ERROR", "message": "获取所有器件失败。请先调用 dmt_EditorControl.openDocument(<原理图图页 uuid>) 激活目标图页（uuid 取自 dmt_Schematic.getAllSchematicPagesInfo()）后重试。", "cause": {"name": "SYS_ApiError", "code": "DOCUMENT_NOT_ACTIVE", "extraKeys": ["details"]}}
+[2026-12-17T17:51:58] === board tps  planHash=f9d5a47c737b1d7e  hashOk=True  attempt=4 ===
+[2026-12-17T17:52:10] stage 00_open                      done  11.9s  shot=-
+[2026-12-17T17:52:10]   open: parts=14 flags=7 wires=13 labels=7
+[2026-12-17T17:52:10]   clear skipped (checkpoint: already cleared for this planHash)
+[2026-12-17T17:52:30] stage 02_place_CONVERTER           done  19.9s  shot=02_place_CONVERTER.png
+[2026-12-17T17:52:30]   place CONVERTER    added=0 skipped=1 partsNow=14
+[2026-12-17T17:52:50] stage 02_place_VIN_INPUT           done  20.0s  shot=02_place_VIN_INPUT.png
+[2026-12-17T17:52:50]   place VIN_INPUT    added=0 skipped=3 partsNow=14
+[2026-12-17T17:53:10] stage 02_place_UVLO_EN             done  20.1s  shot=02_place_UVLO_EN.png
+[2026-12-17T17:53:10]   place UVLO_EN      added=0 skipped=2 partsNow=14
+[2026-12-17T17:53:30] stage 02_place_BST                 done  19.9s  shot=02_place_BST.png
+[2026-12-17T17:53:30]   place BST          added=0 skipped=1 partsNow=14
+[2026-12-17T17:53:50] stage 02_place_SOFT_START          done  19.9s  shot=02_place_SOFT_START.png
+[2026-12-17T17:53:50]   place SOFT_START   added=0 skipped=1 partsNow=14
+[2026-12-17T17:54:10] stage 02_place_INDUCTOR            done  20.0s  shot=02_place_INDUCTOR.png
+[2026-12-17T17:54:10]   place INDUCTOR     added=0 skipped=1 partsNow=14
+[2026-12-17T17:54:30] stage 02_place_OUTPUT              done  20.0s  shot=02_place_OUTPUT.png
+[2026-12-17T17:54:30]   place OUTPUT       added=0 skipped=2 partsNow=14
+[2026-12-17T17:54:54] === board tps  planHash=f9d5a47c737b1d7e  hashOk=True  attempt=5 ===
+[2026-12-17T17:55:01] stage 00_open                      done  7.1s  shot=-
+[2026-12-17T17:55:01]   open: parts=14 flags=7 wires=13 labels=7
+[2026-12-17T17:55:01]   clear skipped (checkpoint: already cleared for this planHash)
+[2026-12-17T17:55:08] stage 02_place_FEEDBACK            done  38.0s  shot=02_place_FEEDBACK.png
+[2026-12-17T17:55:08] FAILED at 02_place_FEEDBACK: {"fails": ["C8:add", "R1:add", "R2:add"], "pinMismatch": [], "coordMismatch": []}
+[2026-12-17T17:55:20] stage 02_place_CONVERTER           done  18.8s  shot=02_place_CONVERTER.png
+[2026-12-17T17:55:20]   place CONVERTER    added=0 skipped=1 partsNow=14
+[2026-12-17T17:55:40] stage 02_place_VIN_INPUT           done  20.0s  shot=02_place_VIN_INPUT.png
+[2026-12-17T17:55:40]   place VIN_INPUT    added=0 skipped=3 partsNow=14
+[2026-12-17T17:56:00] stage 02_place_UVLO_EN             done  20.1s  shot=02_place_UVLO_EN.png
+[2026-12-17T17:56:00]   place UVLO_EN      added=0 skipped=2 partsNow=14
+[2026-12-17T17:56:19] stage 02_place_BST                 done  18.9s  shot=02_place_BST.png
+[2026-12-17T17:56:19]   place BST          added=0 skipped=1 partsNow=14
+[2026-12-17T17:56:39] stage 02_place_SOFT_START          done  20.0s  shot=02_place_SOFT_START.png
+[2026-12-17T17:56:39]   place SOFT_START   added=0 skipped=1 partsNow=14
+[2026-12-17T17:56:59] stage 02_place_INDUCTOR            done  20.0s  shot=02_place_INDUCTOR.png
+[2026-12-17T17:56:59]   place INDUCTOR     added=0 skipped=1 partsNow=14
+[2026-12-17T17:57:19] stage 02_place_OUTPUT              done  20.0s  shot=02_place_OUTPUT.png
+[2026-12-17T17:57:19]   place OUTPUT       added=0 skipped=2 partsNow=14
+[2026-12-17T17:57:39] stage 02_place_FEEDBACK            done  20.0s  shot=02_place_FEEDBACK.png
+[2026-12-17T17:57:39]   place FEEDBACK     added=0 skipped=3 partsNow=14
+[2026-12-17T17:58:00] stage 03_route_VIN_INPUT           done  21.1s  shot=03_route_VIN_INPUT.png
+[2026-12-17T17:58:00]   route VIN_INPUT    created=0 skipped=9 flags+0 labels+0 | wires=13 segs=63 | DRC=0 {} | lint=0 {} | netcheck 7
+[2026-12-17T17:58:22] stage 03_route_UVLO_EN             done  21.9s  shot=03_route_UVLO_EN.png
+[2026-12-17T17:58:22]   route UVLO_EN      created=0 skipped=4 flags+0 labels+0 | wires=13 segs=63 | DRC=0 {} | lint=0 {} | netcheck 5
+[2026-12-17T17:58:43] stage 03_route_CONVERTER           done  21.0s  shot=03_route_CONVERTER.png
+[2026-12-17T17:58:43]   route CONVERTER    created=0 skipped=1 flags+0 labels+0 | wires=13 segs=63 | DRC=0 {} | lint=0 {} | netcheck 1
+[2026-12-17T17:59:05] stage 03_route_SW_VOUT             done  22.0s  shot=03_route_SW_VOUT.png
+[2026-12-17T17:59:05]   route SW_VOUT      created=0 skipped=11 flags+0 labels+0 | wires=13 segs=63 | DRC=0 {} | lint=0 {} | netcheck 9
+[2026-12-17T17:59:27] stage 03_route_BST                 done  21.9s  shot=03_route_BST.png
+[2026-12-17T17:59:27]   route BST          created=0 skipped=2 flags+0 labels+0 | wires=13 segs=63 | DRC=0 {} | lint=0 {} | netcheck 3
+[2026-12-17T17:59:49] stage 03_route_SOFT_START          done  22.0s  shot=03_route_SOFT_START.png
+[2026-12-17T17:59:49]   route SOFT_START   created=0 skipped=2 flags+0 labels+0 | wires=13 segs=63 | DRC=0 {} | lint=0 {} | netcheck 3
+[2026-12-17T18:00:11] stage 03_route_FEEDBACK            done  22.0s  shot=03_route_FEEDBACK.png
+[2026-12-17T18:00:11]   route FEEDBACK     created=0 skipped=4 flags+0 labels+0 | wires=13 segs=63 | DRC=0 {} | lint=0 {} | netcheck 5
+[2026-12-17T18:05:12] FAILED at eda: invoke 04_nc_attrs: {"code": "REQUEST_TIMEOUT", "message": "invoke timed out after 299750ms (budget 300000ms; gave up waiting; the code may still be running in the render, and its result will be discarded)", "cause": {"executionState": "UNKNOWN_OR_STILL_RUNNING", "invocationId": "2612590c-c9ca-446d-
+[2026-12-17T18:16:38] === tps nc+final  planHash=f9d5a47c737b1d7e ===
+[2026-12-17T18:22:20] === tps only-final  planHash=f9d5a47c737b1d7e ===
+[2026-12-17T18:22:40] stage 05_final_read                done  20.0s  shot=05_final_read.png
+[2026-12-17T18:22:40]   final: parts=14 flags=7 wires=13 segs=63 labels=7 DRC=0 lint=0 texts=89
+[2026-12-17T18:22:40] GATE PASS_WITH_BLOCKED  drawing_pass=True  selection=BLOCKED
+[2026-12-17T18:22:40]    PASS plan_hash_matches_build_input          planHash=f9d5a47c737b1d7e
+[2026-12-17T18:22:40]    PASS parts_count                            14/14
+[2026-12-17T18:22:40]    PASS parts_coords_rot_match_plan            
+[2026-12-17T18:22:40]    PASS flags_count                            7/7
+[2026-12-17T18:22:40]    PASS flags_anchors_match_plan               
+[2026-12-17T18:22:40]    PASS labels_match_plan                      plan_labels=0 rb_name_on_wire=7 bad=[]
+[2026-12-17T18:22:40]    PASS wires_cover_plan                       
+[2026-12-17T18:22:40]    PASS wire_total_length_match                plan=2790 rb=2790
+[2026-12-17T18:22:40]    PASS nc_list_matches_plan                   plan=1 rb=1 diff=[]
+[2026-12-17T18:22:40]    PASS attrs_name_eq_value_hidden_value_shown  | no-Value-attr parts (Name hidden only): U1
+[2026-12-17T18:22:40]    PASS netlist_diff_zero                      diffs=0 []
+[2026-12-17T18:22:40]    PASS drc_zero                               {}
+[2026-12-17T18:22:40]    PASS lint_zero                              {}
+[2026-12-17T18:22:40]    PASS text_bbox_overlap_zero                 []
+[2026-12-17T18:22:40]    PASS final_screenshot_exists                C:\Users\Administrator\Documents\deepseek-harness\default-workspace\_repro_fresh\out\tps\shots\05_final_read.png (23772 bytes)
+[2026-12-17T18:22:40]    PASS batch_screenshots_exist                n=17
+[2026-12-17T18:23:13] === tps only-final  planHash=f9d5a47c737b1d7e ===
+[2026-12-17T18:23:33] stage 05_final_read                done  19.9s  shot=05_final_read.png
+[2026-12-17T18:23:33]   final: parts=14 flags=7 wires=13 segs=63 labels=7 DRC=0 lint=0 texts=89
+[2026-12-17T18:23:33] GATE PASS_WITH_BLOCKED  drawing_pass=True  selection=BLOCKED
+[2026-12-17T18:23:33]    PASS plan_hash_matches_build_input          planHash=f9d5a47c737b1d7e
+[2026-12-17T18:23:33]    PASS parts_count                            14/14
+[2026-12-17T18:23:33]    PASS parts_coords_rot_match_plan            
+[2026-12-17T18:23:33]    PASS flags_count                            7/7
+[2026-12-17T18:23:33]    PASS flags_anchors_match_plan               
+[2026-12-17T18:23:33]    PASS labels_match_plan                      plan_labels=0 rb_name_on_wire=7 bad=[]
+[2026-12-17T18:23:33]    PASS wires_cover_plan                       
+[2026-12-17T18:23:33]    PASS wire_total_length_match                plan=2790 rb=2790
+[2026-12-17T18:23:33]    PASS nc_list_matches_plan                   plan=1 rb=1 diff=[]
+[2026-12-17T18:23:33]    PASS attrs_name_eq_value_hidden_value_shown  | no-Value-attr parts (Name hidden only): U1
+[2026-12-17T18:23:33]    PASS netlist_diff_zero                      diffs=0 []
+[2026-12-17T18:23:33]    PASS drc_zero                               {}
+[2026-12-17T18:23:33]    PASS lint_zero                              {}
+[2026-12-17T18:23:33]    PASS text_bbox_overlap_zero                 []
+[2026-12-17T18:23:33]    PASS final_screenshot_exists                C:\Users\Administrator\Documents\deepseek-harness\default-workspace\_repro_fresh\out\tps\shots\05_final_read.png (23772 bytes)
+[2026-12-17T18:23:33]    PASS batch_screenshots_exist                n=17

@@ -1,0 +1,13 @@
+{
+ "stage": "01_clear_00",
+ "at": "2026-12-17T17:15:41",
+ "elapsed": 26.0,
+ "value": {
+  "at": "2026-12-17T09:15:41.122Z",
+  "delW": 8,
+  "delP": 4,
+  "wiresLeft": 5,
+  "partsLeft": 17,
+  "_png": null
+ }
+}

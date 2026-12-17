@@ -1,0 +1,20 @@
+{
+ "stage": "02_place_CONVERTER",
+ "at": "2026-12-17T17:55:20",
+ "elapsed": 18.8,
+ "value": {
+  "at": "2026-12-17T09:55:20.095Z",
+  "added": [],
+  "skipped": [
+   "U1"
+  ],
+  "fails": [],
+  "partsNow": 14,
+  "pinMismatch": [],
+  "coordMismatch": [],
+  "_png": {
+   "size": 49437,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\02_place_CONVERTER.png"
+  }
+ }
+}

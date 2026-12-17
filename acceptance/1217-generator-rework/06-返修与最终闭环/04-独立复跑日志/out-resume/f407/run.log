@@ -1,0 +1,209 @@
+[2026-12-17T16:58:38] === board f407  planHash=d3efab450f8c2b62  hashOk=True  attempt=1 ===
+[2026-12-17T16:58:43] stage 00_open                      done  4.8s  shot=-
+[2026-12-17T16:58:43]   open: parts=0 flags=0 wires=0 labels=0
+[2026-12-17T16:58:49] stage 01_clear_00                  done  6.1s  shot=-
+[2026-12-17T16:58:49]   clear batch 00: delW=0 delP=0 left wires=0 parts=0
+[2026-12-17T16:59:05] stage 01_clear_finalize            done  16.3s  shot=-
+[2026-12-17T16:59:05]   cleared: {"at": "2026-12-17T08:59:05.076Z", "cleared": true, "parts": 0, "flags": 0, "wires": 0, "_png": null}
+[2026-12-17T16:59:27] stage 02_place_MCU                 done  21.8s  shot=02_place_MCU.png
+[2026-12-17T16:59:27]   place MCU          added=1 skipped=0 partsNow=1
+[2026-12-17T16:59:50] stage 02_place_HSE                 done  23.0s  shot=02_place_HSE.png
+[2026-12-17T16:59:50]   place HSE          added=3 skipped=0 partsNow=4
+[2026-12-17T17:00:12] stage 02_place_VCAP                done  22.0s  shot=02_place_VCAP.png
+[2026-12-17T17:00:12]   place VCAP         added=2 skipped=0 partsNow=6
+[2026-12-17T17:00:34] stage 02_place_RESET               done  22.2s  shot=02_place_RESET.png
+[2026-12-17T17:00:34]   place RESET        added=2 skipped=0 partsNow=8
+[2026-12-17T17:00:53] stage 02_place_BOOT                done  18.8s  shot=02_place_BOOT.png
+[2026-12-17T17:00:53]   place BOOT         added=1 skipped=0 partsNow=9
+[2026-12-17T17:01:14] stage 02_place_LED                 done  21.0s  shot=02_place_LED.png
+[2026-12-17T17:01:14]   place LED          added=2 skipped=0 partsNow=11
+[2026-12-17T17:01:37] stage 02_place_LSE                 done  23.1s  shot=02_place_LSE.png
+[2026-12-17T17:01:37]   place LSE          added=3 skipped=0 partsNow=14
+[2026-12-17T17:02:00] stage 02_place_LDO                 done  23.0s  shot=02_place_LDO.png
+[2026-12-17T17:02:00]   place LDO          added=3 skipped=0 partsNow=17
+[2026-12-17T17:02:27] stage 02_place_DECOUPLING          done  27.0s  shot=02_place_DECOUPLING.png
+[2026-12-17T17:02:27]   place DECOUPLING   added=8 skipped=0 partsNow=25
+[2026-12-17T17:02:48] stage 02_place_SWD                 done  21.0s  shot=02_place_SWD.png
+[2026-12-17T17:02:48]   place SWD          added=1 skipped=0 partsNow=26
+[2026-12-17T17:03:09] stage 02_place_PWR_IN              done  21.0s  shot=02_place_PWR_IN.png
+[2026-12-17T17:03:09]   place PWR_IN       added=1 skipped=0 partsNow=27
+[2026-12-17T17:04:10] stage 03_route_HSE                 done  61.0s  shot=03_route_HSE.png
+[2026-12-17T17:04:10]   route HSE          created=8 skipped=0 flags+4 labels+0 | wires=6 segs=18 | DRC=6 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 5} | lint=None None | netcheck 10
+[2026-12-17T17:04:36] stage 03_route_VCAP                done  26.0s  shot=03_route_VCAP.png
+[2026-12-17T17:04:36]   route VCAP         created=4 skipped=0 flags+2 labels+0 | wires=10 segs=26 | DRC=6 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 5} | lint=None None | netcheck 6
+[2026-12-17T17:05:01] stage 03_route_RESET               done  24.9s  shot=03_route_RESET.png
+[2026-12-17T17:05:01]   route RESET        created=3 skipped=0 flags+1 labels+1 | wires=13 segs=33 | DRC=7 {'SHOWDANDLING': 1, 'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 5} | lint=None None | netcheck 5
+[2026-12-17T17:05:24] stage 03_route_BOOT                done  23.0s  shot=03_route_BOOT.png
+[2026-12-17T17:05:24]   route BOOT         created=2 skipped=0 flags+1 labels+0 | wires=15 segs=38 | DRC=7 {'SHOWDANDLING': 1, 'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 5} | lint=None None | netcheck 3
+[2026-12-17T17:05:47] stage 03_route_LED                 done  23.0s  shot=03_route_LED.png
+[2026-12-17T17:05:47]   route LED          created=2 skipped=0 flags+1 labels+1 | wires=18 segs=42 | DRC=6 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 5} | lint=None None | netcheck 4
+[2026-12-17T17:08:20] stage 03_route_LSE                 done  153.0s  shot=03_route_LSE.png
+[2026-12-17T17:08:20]   route LSE          created=6 skipped=0 flags+2 labels+0 | wires=22 segs=53 | DRC=6 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 5} | lint=None None | netcheck 8
+[2026-12-17T17:10:19] stage 03_route_LDO                 done  119.0s  shot=03_route_LDO.png
+[2026-12-17T17:10:19]   route LDO          created=5 skipped=0 flags+3 labels+1 | wires=28 segs=64 | DRC=5 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 4} | lint=None None | netcheck 8
+[2026-12-17T17:11:03] stage 03_route_DECOUPLING          done  44.0s  shot=03_route_DECOUPLING.png
+[2026-12-17T17:11:03]   route DECOUPLING   created=25 skipped=0 flags+1 labels+2 | wires=32 segs=110 | DRC=5 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 4} | lint=None None | netcheck 25
+[2026-12-17T17:11:28] stage 03_route_SWD                 done  25.0s  shot=03_route_SWD.png
+[2026-12-17T17:11:28]   route SWD          created=1 skipped=0 flags+1 labels+5 | wires=38 segs=116 | DRC=4 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 3} | lint=None None | netcheck 6
+[2026-12-17T17:11:54] stage 03_route_PWR_IN              done  26.0s  shot=03_route_PWR_IN.png
+[2026-12-17T17:11:54]   route PWR_IN       created=3 skipped=0 flags+1 labels+2 | wires=41 segs=122 | DRC=4 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 3} | lint=None None | netcheck 4
+[2026-12-17T17:12:18] stage 03_route_MCU_VSS             done  24.2s  shot=03_route_MCU_VSS.png
+[2026-12-17T17:12:18]   route MCU_VSS      created=6 skipped=0 flags+1 labels+0 | wires=42 segs=132 | DRC=4 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 3} | lint=None None | netcheck 5
+[2026-12-17T17:15:02] stage 04_nc_attrs                  done  163.9s  shot=04_nc_attrs.png
+[2026-12-17T17:15:02] FAILED at 04_nc_attrs: {"ncFail": [], "attrViolations": ["U1:noAttr", "D1:noAttr", "U2:noAttr", "J1:noAttr", "J2:noAttr"], "attrMiss": ["U1", "D1", "U2", "J1", "J2"]}
+[2026-12-17T17:29:04] === board f407  planHash=d3efab450f8c2b62  hashOk=True  attempt=2 ===
+[2026-12-17T17:29:37] stage 00_open                      done  33.0s  shot=-
+[2026-12-17T17:29:37]   open: parts=27 flags=18 wires=42 labels=24
+[2026-12-17T17:29:37]   clear skipped (checkpoint: already cleared for this planHash)
+[2026-12-17T17:29:58] stage 02_place_MCU                 done  20.8s  shot=02_place_MCU.png
+[2026-12-17T17:29:58]   place MCU          added=0 skipped=1 partsNow=27
+[2026-12-17T17:30:18] stage 02_place_HSE                 done  20.0s  shot=02_place_HSE.png
+[2026-12-17T17:30:18]   place HSE          added=0 skipped=3 partsNow=27
+[2026-12-17T17:30:38] stage 02_place_VCAP                done  20.1s  shot=02_place_VCAP.png
+[2026-12-17T17:30:38]   place VCAP         added=0 skipped=2 partsNow=27
+[2026-12-17T17:30:58] stage 02_place_RESET               done  19.9s  shot=02_place_RESET.png
+[2026-12-17T17:30:58]   place RESET        added=0 skipped=2 partsNow=27
+[2026-12-17T17:31:18] stage 02_place_BOOT                done  20.0s  shot=02_place_BOOT.png
+[2026-12-17T17:31:18]   place BOOT         added=0 skipped=1 partsNow=27
+[2026-12-17T17:31:38] stage 02_place_LED                 done  19.9s  shot=02_place_LED.png
+[2026-12-17T17:31:38]   place LED          added=0 skipped=2 partsNow=27
+[2026-12-17T17:31:58] stage 02_place_LSE                 done  20.0s  shot=02_place_LSE.png
+[2026-12-17T17:31:58]   place LSE          added=0 skipped=3 partsNow=27
+[2026-12-17T17:32:18] stage 02_place_LDO                 done  20.0s  shot=02_place_LDO.png
+[2026-12-17T17:32:18]   place LDO          added=0 skipped=3 partsNow=27
+[2026-12-17T17:32:38] stage 02_place_DECOUPLING          done  20.0s  shot=02_place_DECOUPLING.png
+[2026-12-17T17:32:38]   place DECOUPLING   added=0 skipped=8 partsNow=27
+[2026-12-17T17:32:58] stage 02_place_SWD                 done  20.0s  shot=02_place_SWD.png
+[2026-12-17T17:32:58]   place SWD          added=0 skipped=1 partsNow=27
+[2026-12-17T17:33:17] stage 02_place_PWR_IN              done  19.0s  shot=02_place_PWR_IN.png
+[2026-12-17T17:33:17]   place PWR_IN       added=0 skipped=1 partsNow=27
+[2026-12-17T17:33:39] stage 03_route_HSE                 done  22.0s  shot=03_route_HSE.png
+[2026-12-17T17:33:39] FAILED at 03_route_HSE_check: unexpected DRC/lint in batch: drc=[] lint={'TXT-SYM': 1}
+[2026-12-17T17:35:10] === board f407  planHash=d3efab450f8c2b62  hashOk=True  attempt=3 ===
+[2026-12-17T17:35:16] stage 00_open                      done  6.1s  shot=-
+[2026-12-17T17:35:16]   open: parts=27 flags=18 wires=42 labels=24
+[2026-12-17T17:35:16]   clear skipped (checkpoint: already cleared for this planHash)
+[2026-12-17T17:35:36] stage 02_place_MCU                 done  19.9s  shot=02_place_MCU.png
+[2026-12-17T17:35:36]   place MCU          added=0 skipped=1 partsNow=27
+[2026-12-17T17:35:55] stage 02_place_HSE                 done  19.0s  shot=02_place_HSE.png
+[2026-12-17T17:35:55]   place HSE          added=0 skipped=3 partsNow=27
+[2026-12-17T17:36:15] stage 02_place_VCAP                done  20.1s  shot=02_place_VCAP.png
+[2026-12-17T17:36:15]   place VCAP         added=0 skipped=2 partsNow=27
+[2026-12-17T17:36:39] stage 02_place_RESET               done  23.8s  shot=02_place_RESET.png
+[2026-12-17T17:36:39]   place RESET        added=0 skipped=2 partsNow=27
+[2026-12-17T17:36:59] stage 02_place_BOOT                done  20.1s  shot=02_place_BOOT.png
+[2026-12-17T17:36:59]   place BOOT         added=0 skipped=1 partsNow=27
+[2026-12-17T17:37:19] stage 02_place_LED                 done  20.0s  shot=02_place_LED.png
+[2026-12-17T17:37:19]   place LED          added=0 skipped=2 partsNow=27
+[2026-12-17T17:37:39] stage 02_place_LSE                 done  19.9s  shot=02_place_LSE.png
+[2026-12-17T17:37:39]   place LSE          added=0 skipped=3 partsNow=27
+[2026-12-17T17:37:59] stage 02_place_LDO                 done  20.0s  shot=02_place_LDO.png
+[2026-12-17T17:37:59]   place LDO          added=0 skipped=3 partsNow=27
+[2026-12-17T17:38:18] stage 02_place_DECOUPLING          done  19.0s  shot=02_place_DECOUPLING.png
+[2026-12-17T17:38:18]   place DECOUPLING   added=0 skipped=8 partsNow=27
+[2026-12-17T17:38:37] stage 02_place_SWD                 done  19.0s  shot=02_place_SWD.png
+[2026-12-17T17:38:37]   place SWD          added=0 skipped=1 partsNow=27
+[2026-12-17T17:38:56] stage 02_place_PWR_IN              done  19.0s  shot=02_place_PWR_IN.png
+[2026-12-17T17:38:56]   place PWR_IN       added=0 skipped=1 partsNow=27
+[2026-12-17T17:39:19] stage 03_route_HSE                 done  23.0s  shot=03_route_HSE.png
+[2026-12-17T17:39:19]   route HSE          created=0 skipped=8 flags+0 labels+0 | wires=42 segs=132 | DRC=0 {} | lint=1 {'TXT-SYM': 1} | netcheck 10
+[2026-12-17T17:39:41] stage 03_route_VCAP                done  22.0s  shot=03_route_VCAP.png
+[2026-12-17T17:39:41]   route VCAP         created=0 skipped=4 flags+0 labels+0 | wires=42 segs=132 | DRC=0 {} | lint=1 {'TXT-SYM': 1} | netcheck 6
+[2026-12-17T17:40:04] stage 03_route_RESET               done  23.0s  shot=03_route_RESET.png
+[2026-12-17T17:40:04] FAILED at 03_route_RESET_check: unexpected DRC/lint in batch: drc=[] lint={'LBL-ATTR': 1}
+[2026-12-17T17:44:03] === board f407  planHash=d3efab450f8c2b62  hashOk=True  attempt=4 ===
+[2026-12-17T17:44:10] stage 00_open                      done  7.1s  shot=-
+[2026-12-17T17:44:10]   open: parts=27 flags=18 wires=42 labels=24
+[2026-12-17T17:44:10]   clear skipped (checkpoint: already cleared for this planHash)
+[2026-12-17T17:44:31] stage 02_place_MCU                 done  20.7s  shot=02_place_MCU.png
+[2026-12-17T17:44:31]   place MCU          added=0 skipped=1 partsNow=27
+[2026-12-17T17:44:51] stage 02_place_HSE                 done  20.0s  shot=02_place_HSE.png
+[2026-12-17T17:44:51]   place HSE          added=0 skipped=3 partsNow=27
+[2026-12-17T17:45:11] stage 02_place_VCAP                done  20.0s  shot=02_place_VCAP.png
+[2026-12-17T17:45:11]   place VCAP         added=0 skipped=2 partsNow=27
+[2026-12-17T17:45:31] stage 02_place_RESET               done  20.1s  shot=02_place_RESET.png
+[2026-12-17T17:45:31]   place RESET        added=0 skipped=2 partsNow=27
+[2026-12-17T17:45:51] stage 02_place_BOOT                done  19.9s  shot=02_place_BOOT.png
+[2026-12-17T17:45:51]   place BOOT         added=0 skipped=1 partsNow=27
+[2026-12-17T17:46:10] stage 02_place_LED                 done  19.0s  shot=02_place_LED.png
+[2026-12-17T17:46:10]   place LED          added=0 skipped=2 partsNow=27
+[2026-12-17T17:46:30] stage 02_place_LSE                 done  20.0s  shot=02_place_LSE.png
+[2026-12-17T17:46:30]   place LSE          added=0 skipped=3 partsNow=27
+[2026-12-17T17:46:50] stage 02_place_LDO                 done  20.1s  shot=02_place_LDO.png
+[2026-12-17T17:46:50]   place LDO          added=0 skipped=3 partsNow=27
+[2026-12-17T17:47:09] stage 02_place_DECOUPLING          done  18.9s  shot=02_place_DECOUPLING.png
+[2026-12-17T17:47:09]   place DECOUPLING   added=0 skipped=8 partsNow=27
+[2026-12-17T17:47:29] stage 02_place_SWD                 done  20.0s  shot=02_place_SWD.png
+[2026-12-17T17:47:29]   place SWD          added=0 skipped=1 partsNow=27
+[2026-12-17T17:47:49] stage 02_place_PWR_IN              done  19.9s  shot=02_place_PWR_IN.png
+[2026-12-17T17:47:49]   place PWR_IN       added=0 skipped=1 partsNow=27
+[2026-12-17T17:48:11] stage 03_route_HSE                 done  22.0s  shot=03_route_HSE.png
+[2026-12-17T17:48:11]   route HSE          created=0 skipped=8 flags+0 labels+0 | wires=42 segs=132 | DRC=0 {} | lint=1 {'TXT-SYM': 1} | netcheck 10
+[2026-12-17T17:48:34] stage 03_route_VCAP                done  22.9s  shot=03_route_VCAP.png
+[2026-12-17T17:48:34]   route VCAP         created=0 skipped=4 flags+0 labels+0 | wires=42 segs=132 | DRC=0 {} | lint=1 {'TXT-SYM': 1} | netcheck 6
+[2026-12-17T17:48:57] stage 03_route_RESET               done  23.0s  shot=03_route_RESET.png
+[2026-12-17T17:48:57]   route RESET        created=0 skipped=3 flags+0 labels+0 | wires=42 segs=132 | DRC=0 {} | lint=1 {'TXT-SYM': 1} | netcheck 5
+[2026-12-17T17:49:20] stage 03_route_BOOT                done  23.0s  shot=03_route_BOOT.png
+[2026-12-17T17:49:20]   route BOOT         created=0 skipped=2 flags+0 labels+0 | wires=42 segs=132 | DRC=0 {} | lint=1 {'TXT-SYM': 1} | netcheck 3
+[2026-12-17T17:49:42] stage 03_route_LED                 done  21.9s  shot=03_route_LED.png
+[2026-12-17T17:49:42]   route LED          created=0 skipped=2 flags+0 labels+0 | wires=42 segs=132 | DRC=0 {} | lint=1 {'TXT-SYM': 1} | netcheck 4
+[2026-12-17T17:50:05] stage 03_route_LSE                 done  23.0s  shot=03_route_LSE.png
+[2026-12-17T17:50:05]   route LSE          created=0 skipped=6 flags+0 labels+0 | wires=42 segs=132 | DRC=0 {} | lint=1 {'TXT-SYM': 1} | netcheck 8
+[2026-12-17T17:50:27] stage 03_route_LDO                 done  21.9s  shot=03_route_LDO.png
+[2026-12-17T17:50:27]   route LDO          created=0 skipped=5 flags+0 labels+0 | wires=42 segs=132 | DRC=0 {} | lint=1 {'TXT-SYM': 1} | netcheck 8
+[2026-12-17T17:50:49] stage 03_route_DECOUPLING          done  22.0s  shot=03_route_DECOUPLING.png
+[2026-12-17T17:50:49]   route DECOUPLING   created=0 skipped=25 flags+0 labels+0 | wires=42 segs=132 | DRC=0 {} | lint=1 {'TXT-SYM': 1} | netcheck 25
+[2026-12-17T17:51:11] stage 03_route_SWD                 done  22.0s  shot=03_route_SWD.png
+[2026-12-17T17:51:11]   route SWD          created=0 skipped=1 flags+0 labels+0 | wires=42 segs=132 | DRC=0 {} | lint=1 {'TXT-SYM': 1} | netcheck 6
+[2026-12-17T17:51:34] stage 03_route_PWR_IN              done  23.0s  shot=03_route_PWR_IN.png
+[2026-12-17T17:51:34]   route PWR_IN       created=0 skipped=3 flags+0 labels+0 | wires=42 segs=132 | DRC=0 {} | lint=1 {'TXT-SYM': 1} | netcheck 4
+[2026-12-17T17:51:57] stage 03_route_MCU_VSS             done  23.0s  shot=03_route_MCU_VSS.png
+[2026-12-17T17:51:57]   route MCU_VSS      created=0 skipped=6 flags+0 labels+0 | wires=42 segs=132 | DRC=0 {} | lint=1 {'TXT-SYM': 1} | netcheck 5
+[2026-12-17T17:51:58] FAILED at eda: invoke 04_nc_attrs: {"code": "SYNTAX_ERROR", "message": "Invalid or unexpected token", "cause": {"name": "SyntaxError"}}
+[2026-12-17T17:54:35] === board f407  planHash=d3efab450f8c2b62  hashOk=True  attempt=5 ===
+[2026-12-17T17:54:48] stage 00_open                      done  13.5s  shot=-
+[2026-12-17T17:54:48]   open: parts=27 flags=18 wires=42 labels=24
+[2026-12-17T17:54:48]   clear skipped (checkpoint: already cleared for this planHash)
+[2026-12-17T17:54:54] FAILED at eda: invoke 02_place_MCU: {"code": "EXECUTION_ERROR", "message": "获取所有器件失败。请先调用 dmt_EditorControl.openDocument(<原理图图页 uuid>) 激活目标图页（uuid 取自 dmt_Schematic.getAllSchematicPagesInfo()）后重试。", "cause": {"name": "SYS_ApiError", "code": "DOCUMENT_NOT_ACTIVE", "extraKeys": ["details"]}}
+[2026-12-17T18:06:37] === f407 nc+final  planHash=d3efab450f8c2b62 ===
+[2026-12-17T18:16:38] FAILED at eda: invoke 04_nc_attrs: {"code": "REQUEST_TIMEOUT", "message": "invoke timed out after 599750ms (budget 600000ms; gave up waiting; the code may still be running in the render, and its result will be discarded)", "cause": {"executionState": "UNKNOWN_OR_STILL_RUNNING", "invocationId": "e2cf2652-ac69-4a00-
+[2026-12-17T18:22:05] === f407 only-final  planHash=d3efab450f8c2b62 ===
+[2026-12-17T18:22:20] stage 05_final_read                done  15.1s  shot=05_final_read.png
+[2026-12-17T18:22:20]   final: parts=27 flags=18 wires=42 segs=132 labels=24 DRC=0 lint=0 texts=340
+[2026-12-17T18:22:20] GATE FAIL  drawing_pass=False  selection=NOT_CHECKED
+[2026-12-17T18:22:20]    PASS plan_hash_matches_build_input          planHash=d3efab450f8c2b62
+[2026-12-17T18:22:20]    PASS parts_count                            27/27
+[2026-12-17T18:22:20]    PASS parts_coords_rot_match_plan            
+[2026-12-17T18:22:20]    PASS flags_count                            18/18
+[2026-12-17T18:22:20]    PASS flags_anchors_match_plan               
+[2026-12-17T18:22:20]    PASS labels_match_plan                      plan_labels=12 rb_name_on_wire=24 bad=[]
+[2026-12-17T18:22:20]    PASS wires_cover_plan                       
+[2026-12-17T18:22:20]    FAIL wire_total_length_match                plan=4830 rb=5190
+[2026-12-17T18:22:20]    PASS nc_list_matches_plan                   plan=76 rb=76 diff=[]
+[2026-12-17T18:22:20]    PASS attrs_name_eq_value_hidden_value_shown  | no-Value-attr parts (Name hidden only): D1,J1,J2,U1,U2
+[2026-12-17T18:22:20]    PASS netlist_diff_zero                      diffs=0 []
+[2026-12-17T18:22:20]    PASS drc_zero                               {}
+[2026-12-17T18:22:20]    PASS lint_zero                              {}
+[2026-12-17T18:22:20]    PASS text_bbox_overlap_zero                 []
+[2026-12-17T18:22:20]    PASS final_screenshot_exists                C:\Users\Administrator\Documents\deepseek-harness\default-workspace\_repro_fresh\out\f407\shots\05_final_read.png (23772 bytes)
+[2026-12-17T18:22:20]    PASS batch_screenshots_exist                n=24
+[2026-12-17T18:22:52] === f407 only-final  planHash=d3efab450f8c2b62 ===
+[2026-12-17T18:23:13] stage 05_final_read                done  20.6s  shot=05_final_read.png
+[2026-12-17T18:23:13]   final: parts=27 flags=18 wires=42 segs=132 labels=24 DRC=0 lint=0 texts=340
+[2026-12-17T18:23:13] GATE PASS  drawing_pass=True  selection=NOT_CHECKED
+[2026-12-17T18:23:13]    PASS plan_hash_matches_build_input          planHash=d3efab450f8c2b62
+[2026-12-17T18:23:13]    PASS parts_count                            27/27
+[2026-12-17T18:23:13]    PASS parts_coords_rot_match_plan            
+[2026-12-17T18:23:13]    PASS flags_count                            18/18
+[2026-12-17T18:23:13]    PASS flags_anchors_match_plan               
+[2026-12-17T18:23:13]    PASS labels_match_plan                      plan_labels=12 rb_name_on_wire=24 bad=[]
+[2026-12-17T18:23:13]    PASS wires_cover_plan                       
+[2026-12-17T18:23:13]    PASS wire_total_length_match                plan=5190 rb=5190
+[2026-12-17T18:23:13]    PASS nc_list_matches_plan                   plan=76 rb=76 diff=[]
+[2026-12-17T18:23:13]    PASS attrs_name_eq_value_hidden_value_shown  | no-Value-attr parts (Name hidden only): D1,J1,J2,U1,U2
+[2026-12-17T18:23:13]    PASS netlist_diff_zero                      diffs=0 []
+[2026-12-17T18:23:13]    PASS drc_zero                               {}
+[2026-12-17T18:23:13]    PASS lint_zero                              {}
+[2026-12-17T18:23:13]    PASS text_bbox_overlap_zero                 []
+[2026-12-17T18:23:13]    PASS final_screenshot_exists                C:\Users\Administrator\Documents\deepseek-harness\default-workspace\_repro_fresh\out\f407\shots\05_final_read.png (23772 bytes)
+[2026-12-17T18:23:13]    PASS batch_screenshots_exist                n=24

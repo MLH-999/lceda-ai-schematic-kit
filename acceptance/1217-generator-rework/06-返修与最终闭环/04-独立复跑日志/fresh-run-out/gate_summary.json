@@ -1,0 +1,30 @@
+{
+ "at": "2026-12-17T17:28:55",
+ "session": "80cb566e-54d9-4ba3-b22b-0841b9712f05",
+ "boards": [
+  "f407",
+  "tps"
+ ],
+ "gates": {
+  "f407": {
+   "status": "FAIL",
+   "drawing_gate_pass": false,
+   "selection_status": null,
+   "selection_blocked": null,
+   "planHash": null,
+   "failedStage": "04_nc_attrs",
+   "failedMessage": "{\"ncFail\": [], \"attrViolations\": [\"U1:noAttr\", \"D1:noAttr\", \"U2:noAttr\", \"J1:noAttr\", \"J2:noAttr\"], \"attrMiss\": [\"U1\", \"D1\", \"U2\", \"J1\", \"J2\"]}"
+  },
+  "tps": {
+   "status": "FAIL",
+   "drawing_gate_pass": false,
+   "selection_status": null,
+   "selection_blocked": null,
+   "planHash": null,
+   "failedStage": "04_nc_attrs",
+   "failedMessage": "{\"ncFail\": [], \"attrViolations\": [\"U1:noAttr\"], \"attrMiss\": [\"U1\"]}"
+  }
+ },
+ "drawing_pass": false,
+ "status": "FAIL"
+}

@@ -1,0 +1,57 @@
+{
+ "stage": "03_route_RESET",
+ "at": "2026-12-17T17:05:01",
+ "elapsed": 24.9,
+ "value": {
+  "at": "2026-12-17T09:05:01.218Z",
+  "created": [
+   0,
+   1,
+   2
+  ],
+  "skipped": [],
+  "fails": [],
+  "flagAdded": [
+   0
+  ],
+  "flagSkipped": [],
+  "flagFails": [],
+  "labelAdded": [
+   0
+  ],
+  "labelSkipped": [],
+  "labelFails": [],
+  "wiresTotal": 13,
+  "segs": 33,
+  "flagsTotal": 7,
+  "labelsTotal": 6,
+  "drc": {
+   "total": 7,
+   "rules": {
+    "SHOWDANDLING": 1,
+    "ATTRMATCHCODE": 1,
+    "CHECKFLOATPIN": 5
+   },
+   "detail": [
+    "SHOWDANDLING:$1N249",
+    "ATTRMATCHCODE:Y1($1I156)|C13,C14($1I157)|C13,C14($1I158)|C11,C12($1I159)|C",
+    "CHECKFLOATPIN:U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|",
+    "CHECKFLOATPIN:U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|",
+    "CHECKFLOATPIN:U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|",
+    "CHECKFLOATPIN:U1|U1|U1|U1|U1|R2|R2|R3|R3|D1|D1|Y2|Y2|C15|C15|C16|C16|U2|U2",
+    "CHECKFLOATPIN:C5|C6|C6|C7|C7|C8|C8|C9|C9|C10|C10|J1|J1|J1|J1|J2|J2|J2|J2"
+   ]
+  },
+  "lint": {
+   "err": "edaEsbuildExportName is not defined"
+  },
+  "netcheck": {
+   "checked": 5,
+   "mismatch": []
+  },
+  "_png": {
+   "size": 306296,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\03_route_RESET.png"
+  }
+ }
+}

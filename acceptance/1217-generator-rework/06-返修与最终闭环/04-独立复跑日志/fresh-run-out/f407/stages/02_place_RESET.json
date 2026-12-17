@@ -1,0 +1,21 @@
+{
+ "stage": "02_place_RESET",
+ "at": "2026-12-17T17:00:34",
+ "elapsed": 22.2,
+ "value": {
+  "at": "2026-12-17T09:00:34.199Z",
+  "added": [
+   "R1",
+   "C17"
+  ],
+  "skipped": [],
+  "fails": [],
+  "partsNow": 8,
+  "pinMismatch": [],
+  "coordMismatch": [],
+  "_png": {
+   "size": 208212,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\02_place_RESET.png"
+  }
+ }
+}

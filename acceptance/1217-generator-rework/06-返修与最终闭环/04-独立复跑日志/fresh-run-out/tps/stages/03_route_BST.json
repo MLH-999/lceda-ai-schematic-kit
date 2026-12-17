@@ -1,0 +1,46 @@
+{
+ "stage": "03_route_BST",
+ "at": "2026-12-17T17:27:37",
+ "elapsed": 21.8,
+ "value": {
+  "at": "2026-12-17T09:27:36.769Z",
+  "created": [
+   0,
+   1
+  ],
+  "skipped": [],
+  "fails": [],
+  "flagAdded": [],
+  "flagSkipped": [],
+  "flagFails": [],
+  "labelAdded": [],
+  "labelSkipped": [],
+  "labelFails": [],
+  "wiresTotal": 9,
+  "segs": 50,
+  "flagsTotal": 5,
+  "labelsTotal": 5,
+  "drc": {
+   "total": 2,
+   "rules": {
+    "ATTRMATCHCODE": 1,
+    "CHECKFLOATPIN": 1
+   },
+   "detail": [
+    "ATTRMATCHCODE:C3,C6($1I44)|C3,C6($1I47)",
+    "CHECKFLOATPIN:U1|U1|U1|C7|C7|C8|R1|R2|R2"
+   ]
+  },
+  "lint": {
+   "err": "edaEsbuildExportName is not defined"
+  },
+  "netcheck": {
+   "checked": 3,
+   "mismatch": []
+  },
+  "_png": {
+   "size": 259052,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\03_route_BST.png"
+  }
+ }
+}

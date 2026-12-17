@@ -120,3 +120,18 @@ const PID = "工程UUID", SCH = "Schematic2", PAGE = "P1", PAGEID = "图页UUID"
 1) 清空 → 2) 放器件 → 3) 每脚 `addNetLabel`（自动 30 长导线 + 标签）→ 4) NC → 5) Name=Value → 6) DRC/lint。
 适用：只想要“网表打印版”、完全不做实体走线的应急画法。F407 旧版 84 标签 / 84 自动导线 / 0 手排走线 即此流程产物。
 **新任务（含 2026-12-17 起）用 §2 新流程。**
+
+---
+
+## 8. 小批量重放、断点续跑与统一闸门（2026-12-17 返修轮）
+
+- **不再一次 invoke 做整页**：阶段化——`00_open` → `01_clear_NN`（每批删 ≤8 线+≤4 器件直到空）→ `01_clear_finalize` → `02_place_<块>` → `03_route_<块>` → `04_nc_attrs` → `05_final_read` → gate。
+- **每批**：写入 → save/close/open → waitForDocumentReady → waitForAllDocsConsistent → 回读 → 本批相关引脚网表对比 → DRC/lint → 截图 → 写 checkpoint（stage 名、planHash、已完成、回读摘要、截图路径、状态）。**不在白名单里的 DRC/lint 立即停手修本批**。
+- **中间态白名单**（只用于未完成的图）：`CHECKFLOATPIN`（NC 未打）、`SHOWDANDLING`（网络未接满）、`ATTRMATCHCODE`（Name=Value 未改）；最终闸门无白名单（必须 DRC 0/lint 0）。
+- **续跑幂等**：clear 只在未清空时做；place 跳过已存在位号；wire 用「计划段被现有导线覆盖」判定跳过；flag 按锚点、label 按 net+锚点、NC 按 noConnected、属性按当前值是否合规。
+- **统一闸门（程序判定，非打印）**：netlist diff=0、DRC=0、lint=0、planHash 一致、器件/坐标/旋转、地符号数与锚点、标签锚点(pin+30 方向)、导线覆盖/总长、NC 集合、属性、**文字包围盒 0 重叠**（`snapshot()` 的 part_attr/网络名，独立于 lint——**lint 0 ≠ 无文字重叠**）、本轮截图存在；任何硬项失败 exit≠0。有选型 BLOCKED → `PASS_WITH_BLOCKED` 且 `selection_status=BLOCKED`，不得宣称“选型全部通过”。
+- **检查器 v9.16.1 只在 invoke 前拼进脚本**（`edaEsbuildExportName.lintJSON()/snapshot()`）；忘了拼 → lint/text 拿不到 → 闸门 FAIL（别把 err 当 0）。
+- **无 Value 属性的 IC/连接器符号**（U1/U2/D1/J1/J2 在立创库）：只有 `Name` 属性（要隐藏），不能要求 `Name==Value`。
+- **标签锚点**：`addNetLabel` 打在引脚上后锚点在 **pin + 30 × 引脚向外方向**（pinRot 表：0→+x、90→+y、180→−x、270→−y）；回读比对时要用这个锚点，不是 pin 本身。`getAll` 的 `Name` 属性在导线上会有两处（addNetLabel 标签 + 导线组网络名），不能把 24 个都当标签数。
+- **文字重叠修复**：TPS 的 C8 从 (800,520) 左移到 (770,520)，配套 C8 两线 x=770 与 VOUT 母线起点 770 → snapshot 文字框重叠 1→0（网表 0 差不变）。改坐标必须同步改所有引用该 x 的导线点。
+- **交付包**：自包含（plans/inputs/docs/checker/lib/run_offline.py/run_eda.py/config.json），相对路径 + 显式 config；复制到新空目录再跑；输出目录自动建；`--fresh` 从空页，`--only-final` 只重读+闸门，默认幂等续跑。

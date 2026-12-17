@@ -1,0 +1,54 @@
+[2026-12-17T16:58:38] === board f407  planHash=d3efab450f8c2b62  hashOk=True  attempt=1 ===
+[2026-12-17T16:58:43] stage 00_open                      done  4.8s  shot=-
+[2026-12-17T16:58:43]   open: parts=0 flags=0 wires=0 labels=0
+[2026-12-17T16:58:49] stage 01_clear_00                  done  6.1s  shot=-
+[2026-12-17T16:58:49]   clear batch 00: delW=0 delP=0 left wires=0 parts=0
+[2026-12-17T16:59:05] stage 01_clear_finalize            done  16.3s  shot=-
+[2026-12-17T16:59:05]   cleared: {"at": "2026-12-17T08:59:05.076Z", "cleared": true, "parts": 0, "flags": 0, "wires": 0, "_png": null}
+[2026-12-17T16:59:27] stage 02_place_MCU                 done  21.8s  shot=02_place_MCU.png
+[2026-12-17T16:59:27]   place MCU          added=1 skipped=0 partsNow=1
+[2026-12-17T16:59:50] stage 02_place_HSE                 done  23.0s  shot=02_place_HSE.png
+[2026-12-17T16:59:50]   place HSE          added=3 skipped=0 partsNow=4
+[2026-12-17T17:00:12] stage 02_place_VCAP                done  22.0s  shot=02_place_VCAP.png
+[2026-12-17T17:00:12]   place VCAP         added=2 skipped=0 partsNow=6
+[2026-12-17T17:00:34] stage 02_place_RESET               done  22.2s  shot=02_place_RESET.png
+[2026-12-17T17:00:34]   place RESET        added=2 skipped=0 partsNow=8
+[2026-12-17T17:00:53] stage 02_place_BOOT                done  18.8s  shot=02_place_BOOT.png
+[2026-12-17T17:00:53]   place BOOT         added=1 skipped=0 partsNow=9
+[2026-12-17T17:01:14] stage 02_place_LED                 done  21.0s  shot=02_place_LED.png
+[2026-12-17T17:01:14]   place LED          added=2 skipped=0 partsNow=11
+[2026-12-17T17:01:37] stage 02_place_LSE                 done  23.1s  shot=02_place_LSE.png
+[2026-12-17T17:01:37]   place LSE          added=3 skipped=0 partsNow=14
+[2026-12-17T17:02:00] stage 02_place_LDO                 done  23.0s  shot=02_place_LDO.png
+[2026-12-17T17:02:00]   place LDO          added=3 skipped=0 partsNow=17
+[2026-12-17T17:02:27] stage 02_place_DECOUPLING          done  27.0s  shot=02_place_DECOUPLING.png
+[2026-12-17T17:02:27]   place DECOUPLING   added=8 skipped=0 partsNow=25
+[2026-12-17T17:02:48] stage 02_place_SWD                 done  21.0s  shot=02_place_SWD.png
+[2026-12-17T17:02:48]   place SWD          added=1 skipped=0 partsNow=26
+[2026-12-17T17:03:09] stage 02_place_PWR_IN              done  21.0s  shot=02_place_PWR_IN.png
+[2026-12-17T17:03:09]   place PWR_IN       added=1 skipped=0 partsNow=27
+[2026-12-17T17:04:10] stage 03_route_HSE                 done  61.0s  shot=03_route_HSE.png
+[2026-12-17T17:04:10]   route HSE          created=8 skipped=0 flags+4 labels+0 | wires=6 segs=18 | DRC=6 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 5} | lint=None None | netcheck 10
+[2026-12-17T17:04:36] stage 03_route_VCAP                done  26.0s  shot=03_route_VCAP.png
+[2026-12-17T17:04:36]   route VCAP         created=4 skipped=0 flags+2 labels+0 | wires=10 segs=26 | DRC=6 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 5} | lint=None None | netcheck 6
+[2026-12-17T17:05:01] stage 03_route_RESET               done  24.9s  shot=03_route_RESET.png
+[2026-12-17T17:05:01]   route RESET        created=3 skipped=0 flags+1 labels+1 | wires=13 segs=33 | DRC=7 {'SHOWDANDLING': 1, 'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 5} | lint=None None | netcheck 5
+[2026-12-17T17:05:24] stage 03_route_BOOT                done  23.0s  shot=03_route_BOOT.png
+[2026-12-17T17:05:24]   route BOOT         created=2 skipped=0 flags+1 labels+0 | wires=15 segs=38 | DRC=7 {'SHOWDANDLING': 1, 'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 5} | lint=None None | netcheck 3
+[2026-12-17T17:05:47] stage 03_route_LED                 done  23.0s  shot=03_route_LED.png
+[2026-12-17T17:05:47]   route LED          created=2 skipped=0 flags+1 labels+1 | wires=18 segs=42 | DRC=6 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 5} | lint=None None | netcheck 4
+[2026-12-17T17:08:20] stage 03_route_LSE                 done  153.0s  shot=03_route_LSE.png
+[2026-12-17T17:08:20]   route LSE          created=6 skipped=0 flags+2 labels+0 | wires=22 segs=53 | DRC=6 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 5} | lint=None None | netcheck 8
+[2026-12-17T17:10:19] stage 03_route_LDO                 done  119.0s  shot=03_route_LDO.png
+[2026-12-17T17:10:19]   route LDO          created=5 skipped=0 flags+3 labels+1 | wires=28 segs=64 | DRC=5 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 4} | lint=None None | netcheck 8
+[2026-12-17T17:11:03] stage 03_route_DECOUPLING          done  44.0s  shot=03_route_DECOUPLING.png
+[2026-12-17T17:11:03]   route DECOUPLING   created=25 skipped=0 flags+1 labels+2 | wires=32 segs=110 | DRC=5 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 4} | lint=None None | netcheck 25
+[2026-12-17T17:11:28] stage 03_route_SWD                 done  25.0s  shot=03_route_SWD.png
+[2026-12-17T17:11:28]   route SWD          created=1 skipped=0 flags+1 labels+5 | wires=38 segs=116 | DRC=4 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 3} | lint=None None | netcheck 6
+[2026-12-17T17:11:54] stage 03_route_PWR_IN              done  26.0s  shot=03_route_PWR_IN.png
+[2026-12-17T17:11:54]   route PWR_IN       created=3 skipped=0 flags+1 labels+2 | wires=41 segs=122 | DRC=4 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 3} | lint=None None | netcheck 4
+[2026-12-17T17:12:18] stage 03_route_MCU_VSS             done  24.2s  shot=03_route_MCU_VSS.png
+[2026-12-17T17:12:18]   route MCU_VSS      created=6 skipped=0 flags+1 labels+0 | wires=42 segs=132 | DRC=4 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 3} | lint=None None | netcheck 5
+[2026-12-17T17:15:02] stage 04_nc_attrs                  done  163.9s  shot=04_nc_attrs.png
+[2026-12-17T17:15:02] FAILED at 04_nc_attrs: {"ncFail": [], "attrViolations": ["U1:noAttr", "D1:noAttr", "U2:noAttr", "J1:noAttr", "J2:noAttr"], "attrMiss": ["U1", "D1", "U2", "J1", "J2"]}
+[2026-12-17T17:29:04] === board f407  planHash=d3efab450f8c2b62  hashOk=True  attempt=2 ===

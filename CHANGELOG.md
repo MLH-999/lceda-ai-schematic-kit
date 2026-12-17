@@ -1,5 +1,14 @@
 # CHANGELOG
 
+
+## 2026-12-17 返修与最终闭环（第二轮）
+
+- 新增 `generator/repro/`：自包含可复现包（canonical plans + inputs + checker v9.16.1 + offline 几何/连通性仿真 + 小批量 EDA 执行器 + 统一闸门）；入口 `run_offline.py`、`run_eda.py --board both --fresh`。
+- 新增 `acceptance/1217-generator-rework/06-返修与最终闭环/`：TPS 计算说明书（人读+机读 28 条）、R1 引脚路径纠正、文字重叠修前/修后、独立复跑日志、最终验收表、BLOCKED 明细。
+- TPS：C8 x=800→770（消除 10pF×53.6kΩ 文字重叠），7 地符号折回 layout/plan/build；F407：全部 patch 折回 canonical。
+- 闸门：F407 PASS（17/17）、TPS PASS_WITH_BLOCKED（17/17；selection BLOCKED 7 条）→ `drawing_pass=true`、`status=PASS_WITH_BLOCKED`。
+- 文档：AI-WORKFLOW §8、AI-RULES M15.6（小批量闭环/统一闸门/文字包围盒审计/无 Value 属性符号/标签锚点 pin+30）。
+
 ## v9.16.1（2026-12-17，生成器改造）
 
 - 检查器 `js/index.js`：新增 `wireLineSegments()`，修 `getAll().line` 平铺段列表被当折线点链解析的只读 bug（多段实体导线误报 SYM-WIRE）。规则/阈值/只读接口不变。`extension.json` 版本 9.16.1。

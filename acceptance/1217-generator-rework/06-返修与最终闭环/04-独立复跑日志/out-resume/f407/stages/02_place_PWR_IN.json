@@ -1,0 +1,20 @@
+{
+ "stage": "02_place_PWR_IN",
+ "at": "2026-12-17T17:47:49",
+ "elapsed": 19.9,
+ "value": {
+  "at": "2026-12-17T09:47:49.098Z",
+  "added": [],
+  "skipped": [
+   "J2"
+  ],
+  "fails": [],
+  "partsNow": 27,
+  "pinMismatch": [],
+  "coordMismatch": [],
+  "_png": {
+   "size": 49437,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\02_place_PWR_IN.png"
+  }
+ }
+}

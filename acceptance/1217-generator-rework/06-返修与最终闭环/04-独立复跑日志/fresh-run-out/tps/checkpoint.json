@@ -1,0 +1,158 @@
+{
+ "board": "tps",
+ "planHash": "f9d5a47c737b1d7e6b00349596a4679c5d3676842267116c89467a01bd29b393",
+ "startedAt": "2026-12-17T17:15:02",
+ "stages": {
+  "00_open": {
+   "status": "done",
+   "at": "2026-12-17T17:15:15",
+   "elapsed": 12.8,
+   "shot": null
+  },
+  "01_clear_00": {
+   "status": "done",
+   "at": "2026-12-17T17:15:41",
+   "elapsed": 26.0,
+   "shot": null
+  },
+  "01_clear_01": {
+   "status": "done",
+   "at": "2026-12-17T17:16:02",
+   "elapsed": 20.9,
+   "shot": null
+  },
+  "01_clear_02": {
+   "status": "done",
+   "at": "2026-12-17T17:17:22",
+   "elapsed": 79.7,
+   "shot": null
+  },
+  "01_clear_03": {
+   "status": "done",
+   "at": "2026-12-17T17:18:04",
+   "elapsed": 42.3,
+   "shot": null
+  },
+  "01_clear_04": {
+   "status": "done",
+   "at": "2026-12-17T17:18:16",
+   "elapsed": 12.1,
+   "shot": null
+  },
+  "01_clear_05": {
+   "status": "done",
+   "at": "2026-12-17T17:18:25",
+   "elapsed": 8.7,
+   "shot": null
+  },
+  "01_clear_finalize": {
+   "status": "done",
+   "at": "2026-12-17T17:18:39",
+   "elapsed": 14.2,
+   "shot": null
+  },
+  "02_place_CONVERTER": {
+   "status": "done",
+   "at": "2026-12-17T17:18:58",
+   "elapsed": 19.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\02_place_CONVERTER.png"
+  },
+  "02_place_VIN_INPUT": {
+   "status": "done",
+   "at": "2026-12-17T17:19:20",
+   "elapsed": 22.1,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\02_place_VIN_INPUT.png"
+  },
+  "02_place_UVLO_EN": {
+   "status": "done",
+   "at": "2026-12-17T17:19:41",
+   "elapsed": 21.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\02_place_UVLO_EN.png"
+  },
+  "02_place_BST": {
+   "status": "done",
+   "at": "2026-12-17T17:20:03",
+   "elapsed": 21.9,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\02_place_BST.png"
+  },
+  "02_place_SOFT_START": {
+   "status": "done",
+   "at": "2026-12-17T17:20:24",
+   "elapsed": 21.1,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\02_place_SOFT_START.png"
+  },
+  "02_place_INDUCTOR": {
+   "status": "done",
+   "at": "2026-12-17T17:20:45",
+   "elapsed": 21.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\02_place_INDUCTOR.png"
+  },
+  "02_place_OUTPUT": {
+   "status": "done",
+   "at": "2026-12-17T17:21:07",
+   "elapsed": 22.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\02_place_OUTPUT.png"
+  },
+  "02_place_FEEDBACK": {
+   "status": "done",
+   "at": "2026-12-17T17:21:30",
+   "elapsed": 23.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\02_place_FEEDBACK.png"
+  },
+  "03_route_VIN_INPUT": {
+   "status": "done",
+   "at": "2026-12-17T17:22:38",
+   "elapsed": 68.1,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\03_route_VIN_INPUT.png"
+  },
+  "03_route_UVLO_EN": {
+   "status": "done",
+   "at": "2026-12-17T17:23:03",
+   "elapsed": 25.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\03_route_UVLO_EN.png"
+  },
+  "03_route_CONVERTER": {
+   "status": "done",
+   "at": "2026-12-17T17:23:26",
+   "elapsed": 22.9,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\03_route_CONVERTER.png"
+  },
+  "03_route_SW_VOUT": {
+   "status": "done",
+   "at": "2026-12-17T17:27:15",
+   "elapsed": 229.0,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\03_route_SW_VOUT.png"
+  },
+  "03_route_BST": {
+   "status": "done",
+   "at": "2026-12-17T17:27:37",
+   "elapsed": 21.8,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\03_route_BST.png"
+  },
+  "03_route_SOFT_START": {
+   "status": "done",
+   "at": "2026-12-17T17:27:58",
+   "elapsed": 21.1,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\03_route_SOFT_START.png"
+  },
+  "03_route_FEEDBACK": {
+   "status": "done",
+   "at": "2026-12-17T17:28:22",
+   "elapsed": 24.1,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\03_route_FEEDBACK.png"
+  },
+  "04_nc_attrs": {
+   "status": "done",
+   "at": "2026-12-17T17:28:55",
+   "elapsed": 32.9,
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\04_nc_attrs.png"
+  }
+ },
+ "cleared": true,
+ "attempts": 1,
+ "lastRunAt": "2026-12-17T17:15:02",
+ "status": "failed",
+ "failedAt": "2026-12-17T17:28:55",
+ "failedStage": "04_nc_attrs",
+ "failedMessage": "{\"ncFail\": [], \"attrViolations\": [\"U1:noAttr\"], \"attrMiss\": [\"U1\"]}"
+}

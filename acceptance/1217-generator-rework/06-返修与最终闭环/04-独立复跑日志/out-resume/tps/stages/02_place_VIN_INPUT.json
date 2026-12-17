@@ -1,0 +1,22 @@
+{
+ "stage": "02_place_VIN_INPUT",
+ "at": "2026-12-17T17:55:40",
+ "elapsed": 20.0,
+ "value": {
+  "at": "2026-12-17T09:55:40.091Z",
+  "added": [],
+  "skipped": [
+   "C1",
+   "C2",
+   "C3"
+  ],
+  "fails": [],
+  "partsNow": 14,
+  "pinMismatch": [],
+  "coordMismatch": [],
+  "_png": {
+   "size": 49437,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\02_place_VIN_INPUT.png"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "stage": "00_open",
+ "at": "2026-12-17T16:58:43",
+ "elapsed": 4.8,
+ "value": {
+  "at": "2026-12-17T08:58:42.871Z",
+  "parts": [],
+  "flags": [],
+  "wires": [],
+  "labels": [],
+  "_png": null
+ }
+}

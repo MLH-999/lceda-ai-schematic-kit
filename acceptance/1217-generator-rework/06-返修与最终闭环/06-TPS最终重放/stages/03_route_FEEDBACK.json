@@ -1,0 +1,46 @@
+{
+ "stage": "03_route_FEEDBACK",
+ "at": "2026-12-17T18:00:11",
+ "elapsed": 22.0,
+ "value": {
+  "at": "2026-12-17T10:00:11.095Z",
+  "created": [],
+  "skipped": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "fails": [],
+  "flagAdded": [],
+  "flagSkipped": [
+   0
+  ],
+  "flagFails": [],
+  "labelAdded": [],
+  "labelSkipped": [],
+  "labelFails": [],
+  "wiresTotal": 13,
+  "segs": 63,
+  "flagsTotal": 7,
+  "labelsTotal": 7,
+  "drc": {
+   "total": 0,
+   "rules": {},
+   "detail": []
+  },
+  "lint": {
+   "total": 0,
+   "counts": {},
+   "findings": []
+  },
+  "netcheck": {
+   "checked": 5,
+   "mismatch": []
+  },
+  "_png": {
+   "size": 49437,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\03_route_FEEDBACK.png"
+  }
+ }
+}

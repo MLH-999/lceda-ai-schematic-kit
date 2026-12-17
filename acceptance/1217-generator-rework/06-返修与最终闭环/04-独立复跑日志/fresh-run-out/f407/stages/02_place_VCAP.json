@@ -1,0 +1,21 @@
+{
+ "stage": "02_place_VCAP",
+ "at": "2026-12-17T17:00:12",
+ "elapsed": 22.0,
+ "value": {
+  "at": "2026-12-17T09:00:12.175Z",
+  "added": [
+   "C11",
+   "C12"
+  ],
+  "skipped": [],
+  "fails": [],
+  "partsNow": 6,
+  "pinMismatch": [],
+  "coordMismatch": [],
+  "_png": {
+   "size": 208212,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\02_place_VCAP.png"
+  }
+ }
+}

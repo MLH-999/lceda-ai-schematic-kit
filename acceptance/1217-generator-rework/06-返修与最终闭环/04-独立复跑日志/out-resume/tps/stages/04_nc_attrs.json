@@ -1,0 +1,36 @@
+{
+ "stage": "04_nc_attrs",
+ "at": "2026-12-17T17:28:55",
+ "elapsed": 32.9,
+ "value": {
+  "at": "2026-12-17T09:28:55.210Z",
+  "ncDone": 1,
+  "ncSkip": 0,
+  "ncFail": [],
+  "attrChanged": 26,
+  "attrSkip": 0,
+  "attrMiss": [
+   "U1"
+  ],
+  "attrViolations": [
+   "U1:noAttr"
+  ],
+  "attrOk": 13,
+  "ncCount": 1,
+  "ncList": [
+   "U1.1"
+  ],
+  "drc": {
+   "total": 0,
+   "rules": {},
+   "detail": []
+  },
+  "lint": {
+   "err": "edaEsbuildExportName is not defined"
+  },
+  "_png": {
+   "size": 263704,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\04_nc_attrs.png"
+  }
+ }
+}

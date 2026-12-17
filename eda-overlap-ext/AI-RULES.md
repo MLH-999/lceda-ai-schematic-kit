@@ -344,3 +344,13 @@ lint 总数          = 0   （画法检查全零）
 | 新增 | M2 引脚名/EP 核对 | 新增 | M4 rotation / 单标签 |
 | 新增 | M5 SESSION_DEAD / 回读校验 | 新增 | M9 停止规则 / 轮次上限 |
 | 新增 | M11 间距以 M7 为准 | 新增 | M14 交付物 / 完成时间 |
+
+### M15.6 小批量重放 + 统一闸门（2026-12-17 返修轮）
+
+- 整页禁止塞进一次长 invoke：按「清空（分批）→ 按块放置→读引脚→按块走线/地符号/标签→NC+属性→save/close/open→最终回读→gate」阶段化；每批写入后 save/close/open/waitForDocumentReady/waitForAllDocsConsistent → 回读 → 本批相关引脚网表对比 → DRC/lint → 截图 → checkpoint。
+- 中间态白名单只允许：`CHECKFLOATPIN`、`SHOWDANDLING`、`ATTRMATCHCODE`（原因写明）；其它 DRC/lint 立即停手。**最终闸门无白名单**：netlist diff 0、DRC 0、lint 0、计划与回读一致（器件/坐标/旋转/地符号/标签/导线/NC/属性）、文字包围盒 0 重叠、本轮截图存在 → 任何硬项失败 exit≠0。
+- **lint 0 ≠ 无文字重叠**：另用 `snapshot()` 的 part_attr/网络名文字框做包围盒两两求交（独立只读审计）。
+- 续跑必须幂等（跳过已清空/已放置/已覆盖导线/已存在锚点/已 NC/已合规属性）。
+- 选型有 BLOCKED → 报告 `PASS_WITH_BLOCKED` / `selection_status=BLOCKED`，不得宣称选型完成。
+- 标签锚点 = pin + 30×引脚向外方向；导线 `Name` 属性包含 addNetLabel 标签与导线组网络名，计数不能混。
+- 无 `Value` 属性的 IC/连接器符号（U1/U2/D1/J1/J2）：只要求 `Name` 隐藏，不要求 Name==Value。

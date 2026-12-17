@@ -1,0 +1,58 @@
+{
+ "stage": "03_route_LDO",
+ "at": "2026-12-17T17:10:19",
+ "elapsed": 119.0,
+ "value": {
+  "at": "2026-12-17T09:10:19.293Z",
+  "created": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "skipped": [],
+  "fails": [],
+  "flagAdded": [
+   0,
+   1,
+   2
+  ],
+  "flagSkipped": [],
+  "flagFails": [],
+  "labelAdded": [
+   0
+  ],
+  "labelSkipped": [],
+  "labelFails": [],
+  "wiresTotal": 28,
+  "segs": 64,
+  "flagsTotal": 14,
+  "labelsTotal": 14,
+  "drc": {
+   "total": 5,
+   "rules": {
+    "ATTRMATCHCODE": 1,
+    "CHECKFLOATPIN": 4
+   },
+   "detail": [
+    "ATTRMATCHCODE:Y1($1I156)|C13,C14($1I157)|C13,C14($1I158)|C11,C12($1I159)|C",
+    "CHECKFLOATPIN:U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|",
+    "CHECKFLOATPIN:U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|",
+    "CHECKFLOATPIN:U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|",
+    "CHECKFLOATPIN:U1|U1|C3|C3|C4|C4|C5|C5|C6|C6|C7|C7|C8|C8|C9|C9|C10|C10|J1|J"
+   ]
+  },
+  "lint": {
+   "err": "edaEsbuildExportName is not defined"
+  },
+  "netcheck": {
+   "checked": 8,
+   "mismatch": []
+  },
+  "_png": {
+   "size": 322781,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\03_route_LDO.png"
+  }
+ }
+}

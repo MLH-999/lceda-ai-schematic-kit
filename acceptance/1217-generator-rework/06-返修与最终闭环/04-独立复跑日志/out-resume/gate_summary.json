@@ -1,0 +1,33 @@
+{
+ "at": "2026-12-17T18:25:14",
+ "boards": [
+  "f407",
+  "tps"
+ ],
+ "gates": {
+  "f407": {
+   "status": "PASS",
+   "drawing_gate_pass": true,
+   "selection_status": "NOT_CHECKED",
+   "selection_blocked": [],
+   "planHash": "d3efab450f8c2b62760f6f2e95d77b020970aad7de3c57974a00c884084d087d"
+  },
+  "tps": {
+   "status": "PASS_WITH_BLOCKED",
+   "drawing_gate_pass": true,
+   "selection_status": "BLOCKED",
+   "selection_blocked": [
+    "VIN_RANGE",
+    "L_DCR",
+    "L_COPPER_LOSS",
+    "COUT_EFFECTIVE",
+    "VOUT_RIPPLE",
+    "COUT_RIPPLE_CURRENT",
+    "CIN_EFFECTIVE"
+   ],
+   "planHash": "f9d5a47c737b1d7e6b00349596a4679c5d3676842267116c89467a01bd29b393"
+  }
+ },
+ "drawing_pass": true,
+ "status": "PASS_WITH_BLOCKED"
+}

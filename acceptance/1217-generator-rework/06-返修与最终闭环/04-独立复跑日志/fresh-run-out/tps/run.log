@@ -1,0 +1,49 @@
+[2026-12-17T17:15:02] === board tps  planHash=f9d5a47c737b1d7e  hashOk=True  attempt=1 ===
+[2026-12-17T17:15:15] stage 00_open                      done  12.8s  shot=-
+[2026-12-17T17:15:15]   open: parts=14 flags=7 wires=13 labels=7
+[2026-12-17T17:15:41] stage 01_clear_00                  done  26.0s  shot=-
+[2026-12-17T17:15:41]   clear batch 00: delW=8 delP=4 left wires=5 parts=17
+[2026-12-17T17:16:02] stage 01_clear_01                  done  20.9s  shot=-
+[2026-12-17T17:16:02]   clear batch 01: delW=5 delP=4 left wires=0 parts=13
+[2026-12-17T17:17:22] stage 01_clear_02                  done  79.7s  shot=-
+[2026-12-17T17:17:22]   clear batch 02: delW=0 delP=4 left wires=0 parts=9
+[2026-12-17T17:18:04] stage 01_clear_03                  done  42.3s  shot=-
+[2026-12-17T17:18:04]   clear batch 03: delW=0 delP=4 left wires=0 parts=5
+[2026-12-17T17:18:16] stage 01_clear_04                  done  12.1s  shot=-
+[2026-12-17T17:18:16]   clear batch 04: delW=0 delP=4 left wires=0 parts=1
+[2026-12-17T17:18:25] stage 01_clear_05                  done  8.7s  shot=-
+[2026-12-17T17:18:25]   clear batch 05: delW=0 delP=1 left wires=0 parts=0
+[2026-12-17T17:18:39] stage 01_clear_finalize            done  14.2s  shot=-
+[2026-12-17T17:18:39]   cleared: {"at": "2026-12-17T09:18:39.069Z", "cleared": true, "parts": 0, "flags": 0, "wires": 0, "_png": null}
+[2026-12-17T17:18:58] stage 02_place_CONVERTER           done  19.0s  shot=02_place_CONVERTER.png
+[2026-12-17T17:18:58]   place CONVERTER    added=1 skipped=0 partsNow=1
+[2026-12-17T17:19:20] stage 02_place_VIN_INPUT           done  22.1s  shot=02_place_VIN_INPUT.png
+[2026-12-17T17:19:20]   place VIN_INPUT    added=3 skipped=0 partsNow=4
+[2026-12-17T17:19:41] stage 02_place_UVLO_EN             done  21.0s  shot=02_place_UVLO_EN.png
+[2026-12-17T17:19:41]   place UVLO_EN      added=2 skipped=0 partsNow=6
+[2026-12-17T17:20:03] stage 02_place_BST                 done  21.9s  shot=02_place_BST.png
+[2026-12-17T17:20:03]   place BST          added=1 skipped=0 partsNow=7
+[2026-12-17T17:20:24] stage 02_place_SOFT_START          done  21.1s  shot=02_place_SOFT_START.png
+[2026-12-17T17:20:24]   place SOFT_START   added=1 skipped=0 partsNow=8
+[2026-12-17T17:20:45] stage 02_place_INDUCTOR            done  21.0s  shot=02_place_INDUCTOR.png
+[2026-12-17T17:20:45]   place INDUCTOR     added=1 skipped=0 partsNow=9
+[2026-12-17T17:21:07] stage 02_place_OUTPUT              done  22.0s  shot=02_place_OUTPUT.png
+[2026-12-17T17:21:07]   place OUTPUT       added=2 skipped=0 partsNow=11
+[2026-12-17T17:21:30] stage 02_place_FEEDBACK            done  23.0s  shot=02_place_FEEDBACK.png
+[2026-12-17T17:21:30]   place FEEDBACK     added=3 skipped=0 partsNow=14
+[2026-12-17T17:22:38] stage 03_route_VIN_INPUT           done  68.1s  shot=03_route_VIN_INPUT.png
+[2026-12-17T17:22:38]   route VIN_INPUT    created=9 skipped=0 flags+1 labels+0 | wires=2 segs=16 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=None None | netcheck 7
+[2026-12-17T17:23:03] stage 03_route_UVLO_EN             done  25.0s  shot=03_route_UVLO_EN.png
+[2026-12-17T17:23:03]   route UVLO_EN      created=4 skipped=0 flags+1 labels+0 | wires=4 segs=24 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=None None | netcheck 5
+[2026-12-17T17:23:26] stage 03_route_CONVERTER           done  22.9s  shot=03_route_CONVERTER.png
+[2026-12-17T17:23:26]   route CONVERTER    created=1 skipped=0 flags+1 labels+0 | wires=5 segs=28 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=None None | netcheck 1
+[2026-12-17T17:27:15] stage 03_route_SW_VOUT             done  229.0s  shot=03_route_SW_VOUT.png
+[2026-12-17T17:27:15]   route SW_VOUT      created=11 skipped=0 flags+2 labels+0 | wires=8 segs=45 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=None None | netcheck 9
+[2026-12-17T17:27:37] stage 03_route_BST                 done  21.8s  shot=03_route_BST.png
+[2026-12-17T17:27:37]   route BST          created=2 skipped=0 flags+0 labels+0 | wires=9 segs=50 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=None None | netcheck 3
+[2026-12-17T17:27:58] stage 03_route_SOFT_START          done  21.1s  shot=03_route_SOFT_START.png
+[2026-12-17T17:27:58]   route SOFT_START   created=2 skipped=0 flags+1 labels+0 | wires=11 segs=54 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=None None | netcheck 3
+[2026-12-17T17:28:22] stage 03_route_FEEDBACK            done  24.1s  shot=03_route_FEEDBACK.png
+[2026-12-17T17:28:22]   route FEEDBACK     created=4 skipped=0 flags+1 labels+0 | wires=13 segs=63 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=None None | netcheck 5
+[2026-12-17T17:28:55] stage 04_nc_attrs                  done  32.9s  shot=04_nc_attrs.png
+[2026-12-17T17:28:55] FAILED at 04_nc_attrs: {"ncFail": [], "attrViolations": ["U1:noAttr"], "attrMiss": ["U1"]}

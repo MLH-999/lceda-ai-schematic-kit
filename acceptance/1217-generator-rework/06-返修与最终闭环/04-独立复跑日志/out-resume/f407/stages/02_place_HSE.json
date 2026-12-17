@@ -1,0 +1,22 @@
+{
+ "stage": "02_place_HSE",
+ "at": "2026-12-17T17:44:51",
+ "elapsed": 20.0,
+ "value": {
+  "at": "2026-12-17T09:44:51.095Z",
+  "added": [],
+  "skipped": [
+   "Y1",
+   "C13",
+   "C14"
+  ],
+  "fails": [],
+  "partsNow": 27,
+  "pinMismatch": [],
+  "coordMismatch": [],
+  "_png": {
+   "size": 49437,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\f407\\shots\\02_place_HSE.png"
+  }
+ }
+}

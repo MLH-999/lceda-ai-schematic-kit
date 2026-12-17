@@ -1,0 +1,48 @@
+{
+ "stage": "03_route_SOFT_START",
+ "at": "2026-12-17T17:27:58",
+ "elapsed": 21.1,
+ "value": {
+  "at": "2026-12-17T09:27:58.114Z",
+  "created": [
+   0,
+   1
+  ],
+  "skipped": [],
+  "fails": [],
+  "flagAdded": [
+   0
+  ],
+  "flagSkipped": [],
+  "flagFails": [],
+  "labelAdded": [],
+  "labelSkipped": [],
+  "labelFails": [],
+  "wiresTotal": 11,
+  "segs": 54,
+  "flagsTotal": 6,
+  "labelsTotal": 6,
+  "drc": {
+   "total": 2,
+   "rules": {
+    "ATTRMATCHCODE": 1,
+    "CHECKFLOATPIN": 1
+   },
+   "detail": [
+    "ATTRMATCHCODE:C3,C6($1I44)|C3,C6($1I47)",
+    "CHECKFLOATPIN:U1|U1|C8|R1|R2|R2"
+   ]
+  },
+  "lint": {
+   "err": "edaEsbuildExportName is not defined"
+  },
+  "netcheck": {
+   "checked": 3,
+   "mismatch": []
+  },
+  "_png": {
+   "size": 259928,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\_repro_fresh\\out\\tps\\shots\\03_route_SOFT_START.png"
+  }
+ }
+}
