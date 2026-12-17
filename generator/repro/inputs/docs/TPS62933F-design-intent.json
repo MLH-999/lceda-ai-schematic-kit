@@ -21,7 +21,7 @@
     "R3",
     "R4"
    ],
-   "purpose": "EN 分压（UVLO）：511k 上 / 80.6k 下 → 约 8V 起、7V 停",
+   "purpose": "EN 分压（UVLO）：511 kΩ 上 / 80.6 kΩ 下 → VSTART≈8.52 V / VSTOP≈7.51 V（按手册 Eq.(3)-(5) 复算；手册 §10.2.2.6 示例文字与公式不一致）",
    "localNets": [
     "EN"
    ],

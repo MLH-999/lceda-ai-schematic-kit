@@ -8,7 +8,7 @@
 | 块 id | 位号 | 作用 | 局部网络 |
 |---|---|---|---|
 | VIN_INPUT | C1, C2, C3 | 12 V 输入去耦（2×10 µF/50 V + 100 nF） | VIN_12V |
-| UVLO_EN | R3, R4 | EN 分压：511 k/80.6 k → ≈8 V 起、7 V 停 | EN |
+| UVLO_EN | R3, R4 | EN 分压：511 kΩ/80.6 kΩ → **VSTART≈8.52 V / VSTOP≈7.51 V**（按手册 Eq.(3)-(5) 复算；手册 §10.2.2.6 示例文字与公式不一致） | EN |
 | CONVERTER | U1 | TPS62933FDRLR 3 A 同步降压（FCCM、SS、RT 悬空 500 kHz） | SW, BST, SS, FB |
 | BST | C6 | 自举电容 100 nF（BST–SW） | BST, SW |
 | SOFT_START | C7 | 软启动电容 33 nF → tSS≈5 ms（SS–GND） | SS |

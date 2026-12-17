@@ -7,7 +7,8 @@
 
 - Windows + Python 3.11（`C:\Users\Administrator\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe` 或任意 python3）
 - 立创EDA 专业版 4.1.128 已启动且有**活着**的 `lceda-pro` 会话：`lceda-pro session list` 中 `status=alive`
-- `config.json`：`cli` = lceda-pro.exe 路径；`sessionId` = 默认会话（可被 `--session` 或环境变量 `LCEDA_SESSION` 覆盖）；`timeoutSec`=300
+- `config.json`：`cli` = lceda-pro.exe 路径；`sessionId` = 默认会话（可被 `--session` 或环境变量 `LCEDA_SESSION` 覆盖）；`timeoutSec`=420
+- Python 需带 **Pillow**（最终截图的非空判定用 `PIL.Image/ImageStat`；无 Pillow → `png_nonblank()` 返回 False → 闸门 FAIL）
 - 会话里不需要预装扩展：**只读检查器 `checker/index.js`（v9.16.1）由 `lib/eda.py` 在每次 invoke 前拼进脚本**（`edaEsbuildExportName.lintJSON()/snapshot()`）。
 
 > 若会话已死：`lceda-pro session close <id> --destroy` → `lceda-pro open` 拿新 sessionId（或直接 `lceda-pro open`）；把新 id 写进 `config.json` 或 `--session`。`run_eda.py` 会 `dmt_Project.openProject(PID)` 自动打开目标工程。
@@ -18,9 +19,11 @@
 ```powershell
 cd repro
 
-# 1) 离线（不碰 EDA）：计划 hash/几何/连通性仿真/R1 断言/TPS 计算复算
+# 1) 离线（不碰 EDA）：计划 hash/几何/连通性仿真/R1/UVLO 文档一致性断言/TPS 计算复算
 python run_offline.py
-#   → 22 PASS / 0 FAIL，退出码 0；写 out/offline_result.json
+#   → 干净副本（还没有 EDA 回读）：20 PASS / 0 FAIL，退出码 0；写 out/offline_result.json
+#   → 已有双图 final_readback.json 时（run_eda 跑过之后）：22 PASS / 0 FAIL（多 2 条 readback gate 检查）
+#   --out <dir> 目录会被自动创建，结果写进 <dir>/offline_result.json
 
 # 2) EDA 双图重放（F407 从空页全量重建 → TPS 从空页全量重建 → 最终回读 → 统一闸门）
 python run_eda.py --board both --fresh
@@ -105,7 +108,11 @@ out/                                  运行输出（自动创建）：<board>/c
 - `netlist_diff_zero` — `getNetlist("JLCEDA")` 逐脚 vs targetNetlist 0 差
 - `drc_zero` / `lint_zero`
 - `text_bbox_overlap_zero` — snapshot() 的 part_attr 与网络名文字框两两重叠 = 0（独立于 lint 的审计）
-- `final_screenshot_exists` / `batch_screenshots_exist` — 本轮截图（最终 + 各批）
+- `final_screenshot_exists` — 本轮 `05_final_read` 阶段由 `eda.sch_ManufactureData.getPngFile('final.png',{width:2400})` 导出、由 `run_eda.py` 落盘的 `shots/05_final_export.png`（不是锁屏时可能为空帧的 `getCurrentRenderedAreaImage`）
+- `final_screenshot_nonblank` — `run_eda.py` 用 PIL 对上述导出图实测灰度标准差（>3 且宽≥1200）后传入 `gate.evaluate()`；空帧/缺图/读不出 → False → FAIL；**没有**硬编码 True
+- `batch_screenshots_exist` — 各批 `getCurrentRenderedAreaImage` 截图存在（≥3 张）
 
 `status`：全过且选型无 BLOCKED → `PASS`；全过但有 BLOCKED → `PASS_WITH_BLOCKED`；否则 `FAIL`。进程退出码：`drawing_gate_pass` 为真 → 0，否则 1。
+
+> 最终截图来源（2026-12-17 第 3 轮固化）：`05_final_read` 阶段在回读的同时调用 `getPngFile(...,{width:2400})` 导出全页 PNG（2400×1711，约 400–510 KB），写入 `out/<board>/shots/05_final_export.png`；`run_eda.py` 的 `_gate()` 用 `png_nonblank(export)` 的真实结果作为 `final_nonblank` 传入 `gate.evaluate()`（`gate.json` 里记录 `finalExport` / `finalNonblank`）。`getCurrentRenderedAreaImage` 在桌面锁屏时会返回空帧，只能用于窗口可见时的中间批次截图，不能作为最终闸门的通过依据。
 TPS 的 `selection_status` = `BLOCKED`（`selection_blocked` 列出 7 个 id）→ 不得宣称“电源选型全部通过”。

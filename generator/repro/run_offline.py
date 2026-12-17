@@ -106,6 +106,34 @@ def check_docs(plan, inputs_dir):
         if w.get('net') in ('VOUT_5V', 'FB') or 'R1' in (w.get('why') or ''):
             if re.search(r'R1\.1\s*->\s*VOUT', w.get('why') or ''):
                 bad.append('route-plan why wrong: ' + w['why'])
+
+    # ---- UVLO wording consistency: single source = calculations.derivedFacts.UVLO (VSTART/VSTOP) ----
+    c = load(os.path.join(inputs_dir, 'TPS62933F-calculations.json'))
+    uv = (c.get('derivedFacts') or {}).get('UVLO') or {}
+    vs, vp = uv.get('VSTART_TEXT'), uv.get('VSTOP_TEXT')
+    if not vs or not vp:
+        bad.append('calculations.derivedFacts.UVLO missing')
+    else:
+        uv_item = next((it for it in c.get('items', []) if it.get('id') == 'UVLO_THRESHOLDS'), None)
+        if not uv_item or ('%.2f' % float(uv_item['result']['value'])) != vs or ('%.2f' % float(uv_item['result'].get('value2', 0))) != vp:
+            bad.append('derivedFacts.UVLO != UVLO_THRESHOLDS result')
+        stale = re.compile(r'8\s*V\s*[起停]|7\s*V\s*[起停]|约\s*8\s*V|≈\s*8\s*V|8\s*V\s*/\s*7\s*V|起停阈值|阈值差\s*<')
+        for f in scan:
+            if not os.path.isfile(f) or not f.endswith(('.md', '.json')):
+                continue
+            txt = open(f, encoding='utf-8').read()
+            if stale.search(txt):
+                bad.append('stale UVLO wording in ' + os.path.basename(f) + ': ' + stale.search(txt).group(0))
+        need_docs = ['TPS62933F-DesignIntent.md', 'TPS62933F-分区BOM.md', 'TPS62933F-资料与选型核实.md']
+        for fn in need_docs:
+            fp = os.path.join(inputs_dir, 'docs', fn)
+            txt = open(fp, encoding='utf-8').read() if os.path.isfile(fp) else ''
+            if vs not in txt or vp not in txt:
+                bad.append('UVLO numbers %s/%s missing in %s' % (vs, vp, fn))
+        for b in plan.get('blocks', []):
+            if b.get('id') == 'UVLO_EN':
+                if vs not in (b.get('purpose') or '') or vp not in (b.get('purpose') or ''):
+                    bad.append('plans/tps.json UVLO_EN purpose lacks %s/%s' % (vs, vp))
     return bad
 
 
@@ -114,6 +142,7 @@ def main():
     ap.add_argument('--out', default=None)
     args = ap.parse_args()
     outroot = args.out or os.path.join(HERE, 'out')
+    os.makedirs(outroot, exist_ok=True)          # --out 目录自动创建
     inputs = os.path.join(HERE, 'inputs')
     plans = {}
     for b in ('f407', 'tps'):
@@ -155,7 +184,7 @@ def main():
 
     # docs / R1
     badd = check_docs(plans['tps'], inputs)
-    ok('TPS Design Intent R1 pin path == target netlist (R1.1 FB / R1.2 VOUT_5V)', not badd, '; '.join(badd[:8]))
+    ok('TPS docs consistency: R1 pin path (R1.1 FB / R1.2 VOUT_5V) + UVLO wording from calculations (8.52/7.51 V)', not badd, '; '.join(badd[:8]))
 
     # optional readback gate (if run_eda has produced results)
     for b in ('f407', 'tps'):
@@ -182,7 +211,8 @@ def main():
             print('INFO no readback yet for %s (%s)' % (b, rb))
 
     print('\n==== run_offline: %d PASS, %d FAIL ====' % (len(PASSES), len(FAILS)))
-    json.dump({'passes': PASSES, 'fails': FAILS, 'ok': not FAILS}, open(os.path.join(outroot if os.path.isdir(outroot) else HERE, 'offline_result.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump({'passes': PASSES, 'fails': FAILS, 'ok': not FAILS}, open(os.path.join(outroot, 'offline_result.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('offline_result ->', os.path.join(outroot, 'offline_result.json'))
     sys.exit(0 if not FAILS else 1)
 
 

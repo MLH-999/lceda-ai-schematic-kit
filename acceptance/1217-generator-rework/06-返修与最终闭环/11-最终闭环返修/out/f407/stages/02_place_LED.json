@@ -1,0 +1,22 @@
+{
+ "stage": "02_place_LED",
+ "at": "2026-12-17T19:36:49",
+ "elapsed": 20.0,
+ "value": {
+  "at": "2026-12-17T11:36:49.106Z",
+  "added": [],
+  "skipped": [
+   "R3",
+   "D1"
+  ],
+  "fails": [],
+  "partsNow": 27,
+  "pinMismatch": [],
+  "coordMismatch": [],
+  "_png": {
+   "size": 50992,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217_final_clean_repro\\out\\f407\\shots\\02_place_LED.png"
+  },
+  "_export": null
+ }
+}

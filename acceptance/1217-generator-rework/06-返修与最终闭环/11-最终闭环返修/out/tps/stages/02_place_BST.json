@@ -1,0 +1,21 @@
+{
+ "stage": "02_place_BST",
+ "at": "2026-12-17T20:16:41",
+ "elapsed": 14.1,
+ "value": {
+  "at": "2026-12-17T12:16:40.607Z",
+  "added": [
+   "C6"
+  ],
+  "skipped": [],
+  "fails": [],
+  "partsNow": 7,
+  "pinMismatch": [],
+  "coordMismatch": [],
+  "_png": {
+   "size": 232523,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217_final_clean_repro\\out\\tps\\shots\\02_place_BST.png"
+  },
+  "_export": null
+ }
+}

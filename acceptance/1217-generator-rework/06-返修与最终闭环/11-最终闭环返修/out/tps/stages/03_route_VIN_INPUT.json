@@ -1,0 +1,58 @@
+{
+ "stage": "03_route_VIN_INPUT",
+ "at": "2026-12-17T20:18:40",
+ "elapsed": 32.0,
+ "value": {
+  "at": "2026-12-17T12:18:40.168Z",
+  "created": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "skipped": [],
+  "fails": [],
+  "flagAdded": [
+   0
+  ],
+  "flagSkipped": [],
+  "flagFails": [],
+  "labelAdded": [],
+  "labelSkipped": [],
+  "labelFails": [],
+  "wiresTotal": 2,
+  "segs": 16,
+  "flagsTotal": 1,
+  "labelsTotal": 1,
+  "drc": {
+   "total": 2,
+   "rules": {
+    "ATTRMATCHCODE": 1,
+    "CHECKFLOATPIN": 1
+   },
+   "detail": [
+    "ATTRMATCHCODE:C3,C6($1I65)|C3,C6($1I68)",
+    "CHECKFLOATPIN:U1|U1|U1|U1|U1|U1|U1|R3|R3|R4|R4|C6|C6|C7|C7|L1|L1|C4|C4|C5|"
+   ]
+  },
+  "lint": {
+   "total": 0,
+   "counts": {},
+   "findings": []
+  },
+  "netcheck": {
+   "checked": 7,
+   "mismatch": []
+  },
+  "_png": {
+   "size": 232523,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217_final_clean_repro\\out\\tps\\shots\\03_route_VIN_INPUT.png"
+  },
+  "_export": null
+ }
+}

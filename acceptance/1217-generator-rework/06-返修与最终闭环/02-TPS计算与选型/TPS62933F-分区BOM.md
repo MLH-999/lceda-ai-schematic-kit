@@ -19,7 +19,7 @@
 | R1 | FEEDBACK | 53.6 kΩ ±1% 0603 | 0603 | 100 mW | C269499 | RMC060353.6K1%N | VERIFIED | R_top：VOUT→FB；VOUT=0.8×(1+53.6/10.2)=5.004 V |
 | R2 | FEEDBACK | 10.2 kΩ ±1% 0603 | 0603 | 100 mW | C269897 | RMC060310.2K1%N | VERIFIED | R_bot：FB→GND |
 | R3 | UVLO_EN | 511 kΩ ±1% 0603 | 0603 | 100 mW | C227946 | AC0603FR-07511KL | VERIFIED | EN 上拉（VIN→EN） |
-| R4 | UVLO_EN | 80.6 kΩ ±1% 0603 | 0603 | 100 mW | C325719 | RMC060380.6K1%N | VERIFIED | EN 下拉（EN→GND）；≈8 V 起 / 7 V 停 |
+| R4 | UVLO_EN | 80.6 kΩ ±1% 0603 | 0603 | 100 mW | C325719 | RMC060380.6K1%N | VERIFIED | EN 下拉（EN→GND）；**VSTART≈8.52 V / VSTOP≈7.51 V**（按手册 Eq.(3)-(5) 复算） |
 
 ## 核实证据摘要（原始 JSON：`../02-生成器修改/tps_lcsc_evidence.json`）
 

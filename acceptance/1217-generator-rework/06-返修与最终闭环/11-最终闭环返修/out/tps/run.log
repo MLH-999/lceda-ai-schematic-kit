@@ -1,0 +1,94 @@
+[2026-12-17T19:33:53] === board tps  planHash=6db618032634b3e2  hashOk=True  attempt=1 ===
+[2026-12-17T19:48:31] === board tps  planHash=6db618032634b3e2  hashOk=True  attempt=2 ===
+[2026-12-17T19:49:17] stage 00_open                      done  46.6s  shot=-
+[2026-12-17T19:49:17]   open: parts=27 flags=14 wires=30 labels=15
+[2026-12-17T20:12:42] === board tps  planHash=6db618032634b3e2  hashOk=True  attempt=3 ===
+[2026-12-17T20:12:53] stage 00_open                      done  11.7s  shot=-
+[2026-12-17T20:12:53]   open: parts=14 flags=7 wires=13 labels=7
+[2026-12-17T20:15:08] stage 01_clear_00                  done  134.6s  shot=-
+[2026-12-17T20:15:08]   clear batch 00: delW=8 delP=4 left wires=5 parts=17
+[2026-12-17T20:15:14] stage 01_clear_01                  done  6.4s  shot=-
+[2026-12-17T20:15:14]   clear batch 01: delW=5 delP=4 left wires=0 parts=13
+[2026-12-17T20:15:20] stage 01_clear_02                  done  5.6s  shot=-
+[2026-12-17T20:15:20]   clear batch 02: delW=0 delP=4 left wires=0 parts=9
+[2026-12-17T20:15:26] stage 01_clear_03                  done  6.3s  shot=-
+[2026-12-17T20:15:26]   clear batch 03: delW=0 delP=4 left wires=0 parts=5
+[2026-12-17T20:15:32] stage 01_clear_04                  done  6.1s  shot=-
+[2026-12-17T20:15:32]   clear batch 04: delW=0 delP=4 left wires=0 parts=1
+[2026-12-17T20:15:37] stage 01_clear_05                  done  5.0s  shot=-
+[2026-12-17T20:15:37]   clear batch 05: delW=0 delP=1 left wires=0 parts=0
+[2026-12-17T20:15:48] stage 01_clear_finalize            done  10.6s  shot=-
+[2026-12-17T20:15:48]   cleared: {"at": "2026-12-17T12:15:47.636Z", "cleared": true, "parts": 0, "flags": 0, "wires": 0, "_png": null, "_export": null}
+[2026-12-17T20:16:00] stage 02_place_CONVERTER           done  12.7s  shot=02_place_CONVERTER.png
+[2026-12-17T20:16:00]   place CONVERTER    added=1 skipped=0 partsNow=1
+[2026-12-17T20:16:14] stage 02_place_VIN_INPUT           done  13.2s  shot=02_place_VIN_INPUT.png
+[2026-12-17T20:16:14]   place VIN_INPUT    added=3 skipped=0 partsNow=4
+[2026-12-17T20:16:27] stage 02_place_UVLO_EN             done  13.1s  shot=02_place_UVLO_EN.png
+[2026-12-17T20:16:27]   place UVLO_EN      added=2 skipped=0 partsNow=6
+[2026-12-17T20:16:41] stage 02_place_BST                 done  14.1s  shot=02_place_BST.png
+[2026-12-17T20:16:41]   place BST          added=1 skipped=0 partsNow=7
+[2026-12-17T20:17:02] stage 02_place_SOFT_START          done  21.5s  shot=02_place_SOFT_START.png
+[2026-12-17T20:17:02]   place SOFT_START   added=1 skipped=0 partsNow=8
+[2026-12-17T20:17:23] stage 02_place_INDUCTOR            done  20.9s  shot=02_place_INDUCTOR.png
+[2026-12-17T20:17:23]   place INDUCTOR     added=1 skipped=0 partsNow=9
+[2026-12-17T20:17:45] stage 02_place_OUTPUT              done  22.1s  shot=02_place_OUTPUT.png
+[2026-12-17T20:17:45]   place OUTPUT       added=2 skipped=0 partsNow=11
+[2026-12-17T20:18:08] stage 02_place_FEEDBACK            done  22.9s  shot=02_place_FEEDBACK.png
+[2026-12-17T20:18:08]   place FEEDBACK     added=3 skipped=0 partsNow=14
+[2026-12-17T20:18:40] stage 03_route_VIN_INPUT           done  32.0s  shot=03_route_VIN_INPUT.png
+[2026-12-17T20:18:40]   route VIN_INPUT    created=9 skipped=0 flags+1 labels+0 | wires=2 segs=16 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=0 {} | netcheck 7
+[2026-12-17T20:19:07] stage 03_route_UVLO_EN             done  27.0s  shot=03_route_UVLO_EN.png
+[2026-12-17T20:19:07]   route UVLO_EN      created=4 skipped=0 flags+1 labels+0 | wires=4 segs=24 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=0 {} | netcheck 5
+[2026-12-17T20:19:31] stage 03_route_CONVERTER           done  24.0s  shot=03_route_CONVERTER.png
+[2026-12-17T20:19:31]   route CONVERTER    created=1 skipped=0 flags+1 labels+0 | wires=5 segs=28 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=0 {} | netcheck 1
+[2026-12-17T20:20:06] stage 03_route_SW_VOUT             done  35.0s  shot=03_route_SW_VOUT.png
+[2026-12-17T20:20:06]   route SW_VOUT      created=11 skipped=0 flags+2 labels+0 | wires=8 segs=45 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=0 {} | netcheck 9
+[2026-12-17T20:20:30] stage 03_route_BST                 done  23.9s  shot=03_route_BST.png
+[2026-12-17T20:20:30]   route BST          created=2 skipped=0 flags+0 labels+0 | wires=9 segs=50 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=0 {} | netcheck 3
+[2026-12-17T20:20:55] stage 03_route_SOFT_START          done  25.0s  shot=03_route_SOFT_START.png
+[2026-12-17T20:20:55]   route SOFT_START   created=2 skipped=0 flags+1 labels+0 | wires=11 segs=54 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=0 {} | netcheck 3
+[2026-12-17T20:21:22] stage 03_route_FEEDBACK            done  27.0s  shot=03_route_FEEDBACK.png
+[2026-12-17T20:21:22]   route FEEDBACK     created=4 skipped=0 flags+1 labels+0 | wires=13 segs=63 | DRC=2 {'ATTRMATCHCODE': 1, 'CHECKFLOATPIN': 1} | lint=0 {} | netcheck 5
+[2026-12-17T20:26:20] stage 04_nc_attrs                  done  298.0s  shot=04_nc_attrs.png
+[2026-12-17T20:26:20]   nc: done=1 skip=0 fail=[] | attrs: changed=27 skip=0 ok=14 | NC total=1 | DRC=0 | lint=0
+[2026-12-17T20:26:39] stage 05_final_read                done  18.9s  shot=05_final_read.png
+[2026-12-17T20:26:39]   final: parts=14 flags=7 wires=13 segs=63 labels=7 DRC=0 lint=0 texts=89
+[2026-12-17T20:26:39] GATE PASS_WITH_BLOCKED  drawing_pass=True  selection=BLOCKED
+[2026-12-17T20:26:39]    PASS plan_hash_matches_build_input          planHash=6db618032634b3e2
+[2026-12-17T20:26:39]    PASS parts_count                            14/14
+[2026-12-17T20:26:39]    PASS parts_coords_rot_match_plan            
+[2026-12-17T20:26:39]    PASS flags_count                            7/7
+[2026-12-17T20:26:39]    PASS flags_anchors_match_plan               
+[2026-12-17T20:26:39]    PASS labels_match_plan                      plan_labels=0 rb_name_on_wire=7 bad=[]
+[2026-12-17T20:26:39]    PASS wires_cover_plan                       
+[2026-12-17T20:26:39]    PASS wire_total_length_match                plan=2790 rb=2790
+[2026-12-17T20:26:39]    PASS nc_list_matches_plan                   plan=1 rb=1 diff=[]
+[2026-12-17T20:26:39]    PASS attrs_name_eq_value_hidden_value_shown  | no-Value-attr parts (Name hidden only): U1
+[2026-12-17T20:26:39]    PASS netlist_diff_zero                      diffs=0 []
+[2026-12-17T20:26:39]    PASS drc_zero                               {}
+[2026-12-17T20:26:39]    PASS lint_zero                              {}
+[2026-12-17T20:26:39]    PASS text_bbox_overlap_zero                 []
+[2026-12-17T20:26:39]    PASS final_screenshot_exists                C:\Users\Administrator\Documents\deepseek-harness\default-workspace\1217_final_clean_repro\out\tps\shots\05_final_export.png (405892 bytes)
+[2026-12-17T20:26:39]    PASS final_screenshot_nonblank              final screenshot variance/pixels non-blank: True
+[2026-12-17T20:26:39]    PASS batch_screenshots_exist                n=17
+[2026-12-17T20:29:17] === tps only-final  planHash=6db618032634b3e2 ===
+[2026-12-17T20:29:41] stage 05_final_read                done  24.5s  shot=05_final_read.png
+[2026-12-17T20:29:41]   final: parts=14 flags=7 wires=13 segs=63 labels=7 DRC=0 lint=0 texts=89
+[2026-12-17T20:29:41] GATE PASS_WITH_BLOCKED  drawing_pass=True  selection=BLOCKED
+[2026-12-17T20:29:41]    PASS plan_hash_matches_build_input          planHash=6db618032634b3e2
+[2026-12-17T20:29:41]    PASS parts_count                            14/14
+[2026-12-17T20:29:41]    PASS parts_coords_rot_match_plan            
+[2026-12-17T20:29:41]    PASS flags_count                            7/7
+[2026-12-17T20:29:41]    PASS flags_anchors_match_plan               
+[2026-12-17T20:29:41]    PASS labels_match_plan                      plan_labels=0 rb_name_on_wire=7 bad=[]
+[2026-12-17T20:29:41]    PASS wires_cover_plan                       
+[2026-12-17T20:29:41]    PASS wire_total_length_match                plan=2790 rb=2790
+[2026-12-17T20:29:41]    PASS nc_list_matches_plan                   plan=1 rb=1 diff=[]
+[2026-12-17T20:29:41]    PASS attrs_name_eq_value_hidden_value_shown  | no-Value-attr parts (Name hidden only): U1
+[2026-12-17T20:29:41]    PASS netlist_diff_zero                      diffs=0 []
+[2026-12-17T20:29:41]    PASS drc_zero                               {}
+[2026-12-17T20:29:41]    PASS lint_zero                              {}
+[2026-12-17T20:29:41]    PASS text_bbox_overlap_zero                 []
+[2026-12-17T20:29:41]    PASS final_screenshot_exists                C:\Users\Administrator\Documents\deepseek-harness\default-workspace\1217_final_clean_repro\out\tps\shots\05_final_export.png (405892 bytes)
+[2026-12-17T20:29:41]    PASS final_screenshot_nonblank              final screenshot variance/pixels non-blank: True
+[2026-12-17T20:29:41]    PASS batch_screenshots_exist                n=17

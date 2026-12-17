@@ -50,6 +50,18 @@ def plan_hash(plan):
     return hashlib.sha256(s.encode('utf-8')).hexdigest()
 
 
+def png_nonblank(path):
+    """True only if the image loads and is not a blank frame (grey stddev > 3 and width >= 1200).
+    Fail-closed: missing/unreadable image or missing Pillow -> False (gate FAIL / exit != 0)."""
+    try:
+        from PIL import Image, ImageStat
+        im = Image.open(path).convert('L')
+        st = ImageStat.Stat(im)
+        return float(st.stddev[0]) > 3.0 and im.size[0] >= 1200
+    except Exception:
+        return False
+
+
 def save_json(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + '.tmp'
@@ -83,6 +95,7 @@ class BoardRun:
         self.timeout = timeout_override or cfg.get('timeoutSec', 300)
         self.ckpath = os.path.join(self.bdir, 'checkpoint.json')
         self.logpath = os.path.join(self.bdir, 'run.log')
+        self.last_export = None
         self.ck = load_json(self.ckpath, None) or {}
         if fresh or self.ck.get('planHash') != self.planhash:
             self.ck = {'board': board, 'planHash': self.planhash, 'startedAt': now(), 'stages': {}, 'cleared': False, 'attempts': 0}
@@ -109,10 +122,27 @@ class BoardRun:
             with open(shotpath, 'wb') as f:
                 f.write(base64.b64decode(png['b64']))
             png = {'size': png.get('size'), 'path': shotpath}
+        # full-page export from EDA getPngFile (final read stage): saved as shots/05_final_export.png
+        exp = None
+        if isinstance(val, dict) and isinstance(val.get('pngExport'), dict):
+            exp = val.pop('pngExport')
+        exppath = None
+        if exp and exp.get('b64'):
+            exppath = os.path.join(self.shots, '05_final_export.png' if name == '05_final_read' else name + '_export.png')
+            with open(exppath, 'wb') as f:
+                f.write(base64.b64decode(exp['b64']))
+            exp = {'size': exp.get('size'), 'path': exppath, 'type': exp.get('type'), 'name': exp.get('name')}
+        elif exp is not None:
+            exp = {'size': 0, 'path': None, 'err': exp.get('err') if isinstance(exp, dict) else str(exp)}
         if isinstance(val, dict):
             val['_png'] = png
+            val['_export'] = exp
+        if name == '05_final_read':
+            self.last_export = exppath
         save_json(os.path.join(self.stages_dir, name + '.json'), {'stage': name, 'at': now(), 'elapsed': round(dt, 1), 'value': val})
-        self.ck['stages'][name] = {'status': 'done', 'at': now(), 'elapsed': round(dt, 1), 'shot': shotpath}
+        self.ck['stages'][name] = {'status': 'done', 'at': now(), 'elapsed': round(dt, 1), 'shot': shotpath, 'export': exppath}
+        if name == '05_final_read':
+            self.ck['finalExport'] = exppath
         save_json(self.ckpath, self.ck)
         self.log('stage %-28s done  %.1fs  shot=%s' % (name, dt, os.path.basename(shotpath) if shotpath else '-'))
         return val, shotpath
@@ -205,9 +235,17 @@ class BoardRun:
         if self.board == 'tps':
             calcs = load_json(os.path.join(HERE, 'inputs', 'TPS62933F-calculations.json'), None)
         allshots = [self.ck['stages'][k].get('shot') for k in sorted(self.ck['stages']) if self.ck['stages'][k].get('shot')]
+        # final page image = THIS run's getPngFile export (not the possibly-blank getCurrentRenderedAreaImage frame)
+        exppath = getattr(self, 'last_export', None)
+        if not (exppath and os.path.isfile(exppath)):
+            exppath = None
+        nonblank = bool(exppath) and png_nonblank(exppath)
         g = gate.evaluate(self.plan, rb, self.hash_ok,
-                          {'final': shotpath, 'final_size': os.path.getsize(shotpath) if shotpath and os.path.exists(shotpath) else 0, 'all': allshots},
+                          {'final': exppath, 'final_size': os.path.getsize(exppath) if exppath else 0,
+                           'final_nonblank': nonblank, 'all': allshots},
                           calcs)
+        g['finalExport'] = exppath
+        g['finalNonblank'] = nonblank
         g['planHash'] = self.planhash
         g['at'] = now()
         save_json(os.path.join(self.bdir, 'gate.json'), g)

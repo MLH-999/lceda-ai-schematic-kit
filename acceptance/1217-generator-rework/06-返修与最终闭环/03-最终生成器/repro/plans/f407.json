@@ -2869,7 +2869,7 @@
   "schema": "schematic-plan/1",
   "board": "F407",
   "planHash": "d3efab450f8c2b62760f6f2e95d77b020970aad7de3c57974a00c884084d087d",
-  "generatedAt": "2026-12-17T16:47:26",
+  "generatedAt": "2026-12-17T19:11:50",
   "checker": "eda-overlap-ext v9.16.1",
   "source": "1217生成器改造验收/06-返修与最终闭环/03-最终生成器/repro/plans/f407.json"
  }

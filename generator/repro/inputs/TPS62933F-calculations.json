@@ -585,7 +585,7 @@
    "requirement": "按手册 Eq.(3)(4)(5) 与参数 Ip=0.7uA, Ih=1.4uA, VEN_RISE=1.21V, VEN_FALL=1.17V 复算",
    "status": "PASS",
    "assumptions": [
-    "注意：数据手册 §10.2.2.6 示例称 511k/80.7k → 8V/7V，但按同手册 Eq.(3)-(5) 与其给定参数复算，511k/80.7k 得 8.51V/7.51V（本设计 511k/80.6k 得 8.52/7.51V）。手册示例文字与公式不一致 → 以公式复算为准，记录差异。"
+    "注意：数据手册 §10.2.2.6 示例称 511k/80.7k 可得 8.00V/7.00V，但按同手册 Eq.(3)-(5) 与其给定参数复算，511k/80.7k 得 8.51V/7.51V（本设计 511k/80.6k 得 8.52/7.51V）。手册示例文字与公式不一致 → 以公式复算为准，记录差异。"
    ],
    "source": {
     "manufacturer": "TI",
@@ -600,7 +600,7 @@
   {
    "id": "UVLO_DESIGN_CALC",
    "category": "enable",
-   "formula": "R1 = (VSTART*VEN_FALL/VEN_RISE - VSTOP)/(Ip*(1-VEN_FALL/VEN_RISE)+Ih); R2 = R1*VEN_FALL/(VSTOP-VEN_FALL+R1*(Ip+Ih))  for 8V/7V",
+   "formula": "R1 = (VSTART*VEN_FALL/VEN_RISE - VSTOP)/(Ip*(1-VEN_FALL/VEN_RISE)+Ih); R2 = R1*VEN_FALL/(VSTOP-VEN_FALL+R1*(Ip+Ih))  for 8.00V/7.00V target",
    "inputs": {
     "VSTART_V": 8,
     "VSTOP_V": 7,
@@ -615,7 +615,7 @@
     "value2": 87.4,
     "unit2": "kohm"
    },
-   "requirement": "按 8V/7V 目标算得 R1≈516.8k, R2≈87.4k；实选 511k/80.6k（E24/E96）→ 实际阈值见 UVLO_THRESHOLDS",
+   "requirement": "按 8.00V/7.00V 目标算得 R1≈516.8k, R2≈87.4k；实选 511k/80.6k（E24/E96）→ 实际阈值见 UVLO_THRESHOLDS",
    "status": "PASS",
    "assumptions": [
     "所选 511k/80.6k 与公式目标值有偏差（80.6k vs 87.4k）→ 实际阈值 8.52/7.52V；未改动电阻值以保持图纸与目标网表不变"
@@ -827,5 +827,15 @@
    "CFF",
    "INDUCTOR_SELECTION"
   ]
+ },
+ "derivedFacts": {
+  "UVLO": {
+   "VSTART_V": 8.524,
+   "VSTOP_V": 7.515,
+   "VSTART_TEXT": "8.52",
+   "VSTOP_TEXT": "7.51",
+   "text_short": "EN 分压（UVLO）：511 kΩ 上 / 80.6 kΩ 下 → VSTART≈8.52 V / VSTOP≈7.51 V（按手册 Eq.(3)-(5) 复算；手册 §10.2.2.6 示例文字与公式不一致）",
+   "note": "手册 §10.2.2.6 示例文字称 511 kΩ/80.7 kΩ 可得 8.00 V/7.00 V；按同手册 Eq.(3)-(5) 与 p.21 参数复算为 8.51 V/7.51 V；本设计 511 kΩ/80.6 kΩ 按公式得 VSTART≈8.52 V / VSTOP≈7.51 V。"
+  }
  }
 }

@@ -310,6 +310,9 @@ for(var i=0;i<st.parts.length;i++){
 var drc=await readDrc(); var lint=await readLint(); var nl=await readNetlist();
 var texts=null; try{ var sn=await edaEsbuildExportName.snapshot(); texts=(sn.texts||[]).map(function(t){ return {text:String(t.text||''), box:t.box, owner:t.owner||null}; }); }catch(e){ texts={err:String(e&&e.message||e).slice(0,100)}; }
 var png=await shot();
+// full-page export via EDA's own exporter (independent of window visibility; getCurrentRenderedAreaImage can be a blank frame on a locked desktop)
+var pngExport=null;
+try{ var ff=await eda.sch_ManufactureData.getPngFile('final.png',{width:2400}); if(ff){ var bb=await ff.arrayBuffer(); var bv=new Uint8Array(bb); var ssx=''; for(var zi=0; zi<bv.length; zi++) ssx+=String.fromCharCode(bv[zi]); pngExport={size:bv.length, b64:btoa(ssx), type:String(ff.type||''), name:String(ff.name||'')}; } }catch(e){ pngExport={err:String(e&&e.message||e).slice(0,160), size:0}; }
 var segs=0; for(var i2=0;i2<ws.length;i2++) segs += Math.floor((ws[i2].line||[]).length/4);
-return {at:new Date().toISOString(), parts:st.parts, flags:st.flags, wires:ws, labels:labels, pins:pinsAll, attrs:attrState, drc:drc, lint:lint, netlist:nl, texts:texts, segs:segs, png:png};
+return {at:new Date().toISOString(), parts:st.parts, flags:st.flags, wires:ws, labels:labels, pins:pinsAll, attrs:attrState, drc:drc, lint:lint, netlist:nl, texts:texts, segs:segs, png:png, pngExport:pngExport};
 '''

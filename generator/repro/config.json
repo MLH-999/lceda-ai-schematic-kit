@@ -1,7 +1,7 @@
 {
  "cli": "G:\\工作\\JLCDFMApp-setup-x86_64-3.1.6\\lceda-pro\\lceda-pro.exe",
- "sessionId": "3e1a37af-c0c6-4c6e-90a7-86c5e05ef3d2",
- "timeoutSec": 300,
+ "sessionId": "83783e6b-19d2-42a7-93f1-c3b8e40ff6dc",
+ "timeoutSec": 420,
  "outDir": "out",
  "boards": {
   "f407": {

@@ -1,0 +1,53 @@
+{
+ "stage": "03_route_UVLO_EN",
+ "at": "2026-12-17T20:19:07",
+ "elapsed": 27.0,
+ "value": {
+  "at": "2026-12-17T12:19:07.175Z",
+  "created": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "skipped": [],
+  "fails": [],
+  "flagAdded": [
+   0
+  ],
+  "flagSkipped": [],
+  "flagFails": [],
+  "labelAdded": [],
+  "labelSkipped": [],
+  "labelFails": [],
+  "wiresTotal": 4,
+  "segs": 24,
+  "flagsTotal": 2,
+  "labelsTotal": 2,
+  "drc": {
+   "total": 2,
+   "rules": {
+    "ATTRMATCHCODE": 1,
+    "CHECKFLOATPIN": 1
+   },
+   "detail": [
+    "ATTRMATCHCODE:C3,C6($1I65)|C3,C6($1I68)",
+    "CHECKFLOATPIN:U1|U1|U1|U1|U1|U1|C6|C6|C7|C7|L1|L1|C4|C4|C5|C5|C8|C8|R1|R1|"
+   ]
+  },
+  "lint": {
+   "total": 0,
+   "counts": {},
+   "findings": []
+  },
+  "netcheck": {
+   "checked": 5,
+   "mismatch": []
+  },
+  "_png": {
+   "size": 232523,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217_final_clean_repro\\out\\tps\\shots\\03_route_UVLO_EN.png"
+  },
+  "_export": null
+ }
+}

@@ -253,3 +253,16 @@
 **如实**：`VIN_RANGE`、`L_DCR`、`L_COPPER_LOSS`、`COUT_EFFECTIVE`、`VOUT_RIPPLE`、`COUT_RIPPLE_CURRENT`、`CIN_EFFECTIVE` 仍 BLOCKED（TDK/Würth 官网 403、web_search 401、VIN 范围任务未给）；效率/温升/环路未实测；TPS U1 右侧平面交叉仍在；不是任意网表自动 place & route。
 
 **过程说明（不掩盖）**：重放过程遇到过 `getCurrentRenderedAreaImage` 空帧（桌面锁屏）、会话状态卡死（重启会话后恢复）、`addNetLabel` 重复添加会把锚点移到引脚（已修 skip 判定为 pin+30 方向）、4 个器件无 Value 属性（只隐藏 Name）、`getAll().line` 等坑——全部记录在 `06-.../04-独立复跑日志/` 与 `01-修改清单.md`；最终闸门基于重启会话后的最终回读 + `sch_ManufactureData.getPngFile(2400)` 导出图（桌面锁屏时截图 API 只能给空帧）。
+
+
+---
+
+## 2026-12-17 第 3 轮最终闭环返修（只修闭环，不重画两张图）
+
+> 证据：`acceptance/1217-generator-rework/06-返修与最终闭环/11-最终闭环返修/`；canonical 包已更新到 `generator/repro/`（= `06-.../03-最终生成器/repro/`）。
+
+- **最终截图导出折回 canonical**：`lib/jsgen.py::stage_final_read` 调 `eda.sch_ManufactureData.getPngFile('final.png',{width:2400})` 返回 `pngExport`；`run_eda.py::stage()` 写 `out/<board>/shots/05_final_export.png`；`_gate()` 用 **本轮** `self.last_export` 作为最终图，并用 PIL 实测 `png_nonblank()`（灰度 stddev>3 且宽≥1200；读不出 → False）把真实 `final_nonblank` 传给 `gate.evaluate()`；空帧 → FAIL / 退出码 1；无手改 gate.json、无硬编码 True。
+- **UVLO 数值单一来源**：`TPS62933F-calculations.json → derivedFacts.UVLO`（VSTART 8.52 V / VSTOP 7.51 V）；`mk_plans.py`/`mk_repro_plans.py` 的 `UVLO_EN.purpose` 从它读取；DesignIntent / 分区BOM / 资料核实 / 计算说明书 / plans/tps.json 全部统一成 8.52/7.51（保留“手册示例文字与公式不一致”的说明）；`run_offline.py::check_docs` 增加旧措辞扫描 + 数值一致性断言。
+- **离线复现**：`run_offline.py --out <dir>` 自动建目录并把 `offline_result.json` 写进去；干净副本（无回读）**20 PASS / 0 FAIL**；有双图最终回读时 **22 PASS / 0 FAIL**（README 如实写清）。
+- **新空目录复跑**：`C:\Users\Administrator\Documents\deepseek-harness\default-workspace\1217_final_clean_repro`；`gate_summary.status = PASS_WITH_BLOCKED`、`drawing_pass=true`：**F407 gate PASS 17/17**、**TPS gate PASS_WITH_BLOCKED 17/17**（7 个 BLOCKED 保留）；网表 0 差 / DRC 0 / lint 0；`05_final_export.png` 2400×1711 非空（F407 510,411 B stddev 36.51；TPS 405,892 B stddev 30.97）。
+- **过程如实**：TPS 一次干净 fresh 跑通；F407 fresh 从空页清空→放置→布线到 LDO 由 canonical 完成，后段因本机 EDA 反复卡死（invoke 超时 / DOCUMENT_NOT_ACTIVE）改由同 plan 的小直接 invoke 补齐（`finish_f407_wiring.py`）后再走 canonical 的 `--only-nc-final` / `--only-final` 出 gate；细节与失败日志见 `11-最终闭环返修/README.md`「过程如实」与 `03-EDA复跑日志/`。

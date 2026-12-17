@@ -1,0 +1,106 @@
+{
+ "board": "TPS",
+ "status": "PASS_WITH_BLOCKED",
+ "drawing_gate_pass": true,
+ "selection_blocked": [
+  "VIN_RANGE",
+  "L_DCR",
+  "L_COPPER_LOSS",
+  "COUT_EFFECTIVE",
+  "VOUT_RIPPLE",
+  "COUT_RIPPLE_CURRENT",
+  "CIN_EFFECTIVE"
+ ],
+ "selection_status": "BLOCKED",
+ "checks": [
+  {
+   "name": "plan_hash_matches_build_input",
+   "ok": true,
+   "detail": "planHash=6db618032634b3e2"
+  },
+  {
+   "name": "parts_count",
+   "ok": true,
+   "detail": "14/14"
+  },
+  {
+   "name": "parts_coords_rot_match_plan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "flags_count",
+   "ok": true,
+   "detail": "7/7"
+  },
+  {
+   "name": "flags_anchors_match_plan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "labels_match_plan",
+   "ok": true,
+   "detail": "plan_labels=0 rb_name_on_wire=7 bad=[]"
+  },
+  {
+   "name": "wires_cover_plan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wire_total_length_match",
+   "ok": true,
+   "detail": "plan=2790 rb=2790"
+  },
+  {
+   "name": "nc_list_matches_plan",
+   "ok": true,
+   "detail": "plan=1 rb=1 diff=[]"
+  },
+  {
+   "name": "attrs_name_eq_value_hidden_value_shown",
+   "ok": true,
+   "detail": " | no-Value-attr parts (Name hidden only): U1"
+  },
+  {
+   "name": "netlist_diff_zero",
+   "ok": true,
+   "detail": "diffs=0 []"
+  },
+  {
+   "name": "drc_zero",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "lint_zero",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "text_bbox_overlap_zero",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "final_screenshot_exists",
+   "ok": true,
+   "detail": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217_final_clean_repro\\out\\tps\\shots\\05_final_export.png (405892 bytes)"
+  },
+  {
+   "name": "final_screenshot_nonblank",
+   "ok": true,
+   "detail": "final screenshot variance/pixels non-blank: True"
+  },
+  {
+   "name": "batch_screenshots_exist",
+   "ok": true,
+   "detail": "n=17"
+  }
+ ],
+ "finalExport": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217_final_clean_repro\\out\\tps\\shots\\05_final_export.png",
+ "finalNonblank": true,
+ "planHash": "6db618032634b3e2cd2fffff57936b4921326e86d0be4a34f1bcf138494bc2f3",
+ "at": "2026-12-17T20:29:41"
+}

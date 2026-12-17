@@ -1,0 +1,21 @@
+{
+ "stage": "02_place_SWD",
+ "at": "2026-12-17T19:38:14",
+ "elapsed": 25.2,
+ "value": {
+  "at": "2026-12-17T11:38:14.113Z",
+  "added": [],
+  "skipped": [
+   "J1"
+  ],
+  "fails": [],
+  "partsNow": 27,
+  "pinMismatch": [],
+  "coordMismatch": [],
+  "_png": {
+   "size": 50992,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217_final_clean_repro\\out\\f407\\shots\\02_place_SWD.png"
+  },
+  "_export": null
+ }
+}

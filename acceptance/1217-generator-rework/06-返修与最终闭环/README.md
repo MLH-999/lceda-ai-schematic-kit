@@ -23,4 +23,4 @@
 - **F407 最终重放**：27 件 / 65 wires（42 组 / 132 段）/ 18 地符号 / 12 标签 / 76 NC → **160 脚网表 0 差、DRC 0、lint 0**；文本包围盒 0 重叠。
 - **TPS62933F 最终重放**：14 件 / 33 wires（13 组 / 63 段）/ **7 地符号** / 0 标签 / 1 NC → **34 脚网表 0 差、DRC 0、lint 0**；`10pF`×`53.6kΩ` 文字重叠已消除（修前 1 条 → 修后 0 条）。
 - **统一闸门**：`PASS_WITH_BLOCKED` —— 图纸闸门 PASS；**电源选型 BLOCKED**（7 条，见 09；不宣称选型完成）。
-- 交付包已复制到新空目录 `_repro_fresh/` 独立复跑：`run_offline.py` 22 PASS / 0 FAIL → `run_eda.py --board both --fresh` 双图通过 → 再以幂等续跑补全“每批 DRC/lint + checker”并出最终 gate。
+- 交付包已复制到新空目录独立复跑（第 2 轮：`_repro_fresh/`；第 3 轮最终版：`1217_final_clean_repro/`，见 `11-最终闭环返修/`）：干净副本 `run_offline.py` **20 PASS / 0 FAIL**；有双图最终回读时 **22 PASS / 0 FAIL**（多 2 条 readback gate 检查）→ `run_eda.py --board both --fresh` 双图通过 → 统一 gate。

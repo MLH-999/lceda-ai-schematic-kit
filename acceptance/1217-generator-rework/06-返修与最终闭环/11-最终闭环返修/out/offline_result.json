@@ -1,0 +1,116 @@
+{
+ "passes": [
+  {
+   "name": "plan f407 meta.planHash == recomputed",
+   "ok": true,
+   "detail": "d3efab450f8c2b62"
+  },
+  {
+   "name": "plan f407 sha256 file == planHash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "plan tps meta.planHash == recomputed",
+   "ok": true,
+   "detail": "6db618032634b3e2"
+  },
+  {
+   "name": "plan tps sha256 file == planHash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "f407 geometry problems == 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "f407 connectivity simulation diff == 0",
+   "ok": true,
+   "detail": "diffs=0 []"
+  },
+  {
+   "name": "f407 connectivity simulation name-conflicts == 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "f407 plan consistency",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "f407 parts/flags/labels/nc counts",
+   "ok": true,
+   "detail": "parts=27 wires=65 flags=18 labels=12 nc=76"
+  },
+  {
+   "name": "tps geometry problems == 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tps connectivity simulation diff == 0",
+   "ok": true,
+   "detail": "diffs=0 []"
+  },
+  {
+   "name": "tps connectivity simulation name-conflicts == 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "tps plan consistency",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tps parts/flags/labels/nc counts",
+   "ok": true,
+   "detail": "parts=14 wires=33 flags=7 labels=0 nc=1"
+  },
+  {
+   "name": "TPS calculations recompute (numeric items)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "TPS selection verdict is BLOCKED (not \"all PASS\")",
+   "ok": true,
+   "detail": "blocked=['VIN_RANGE', 'L_DCR', 'L_COPPER_LOSS', 'COUT_EFFECTIVE', 'VOUT_RIPPLE', 'COUT_RIPPLE_CURRENT', 'CIN_EFFECTIVE']"
+  },
+  {
+   "name": "TPS blocked ids == items with BLOCKED",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "TPS calculation items cover required ids",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "TPS calculations all have source/assumptions fields",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "TPS docs consistency: R1 pin path (R1.1 FB / R1.2 VOUT_5V) + UVLO wording from calculations (8.52/7.51 V)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "f407 readback gate (PASS)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tps readback gate (PASS_WITH_BLOCKED)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "fails": [],
+ "ok": true
+}

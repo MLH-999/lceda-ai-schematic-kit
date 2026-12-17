@@ -1,6 +1,14 @@
 # CHANGELOG
 
 
+## 2026-12-17 第 3 轮最终闭环返修
+
+- `generator/repro`：`stage_final_read` 增加 `getPngFile(2400)` 导出（`pngExport` → `shots/05_final_export.png`）；`run_eda.py::_gate()` 用本轮导出图 + PIL `png_nonblank()` 真实计算 `final_nonblank`；空帧 FAIL；`config.timeoutSec=420`。
+- TPS 计算 `derivedFacts.UVLO` 成为 UVLO 文案单一来源；docs/plans 统一 `VSTART≈8.52 V / VSTOP≈7.51 V`；`run_offline.py` 加旧措辞/数值断言。
+- `run_offline.py --out <dir>` 自动建目录并写 `<dir>/offline_result.json`；README 写清 20 PASS（干净副本）/ 22 PASS（带双图回读）。
+- 第 3 轮复跑目录 `1217_final_clean_repro`：`gate_summary.status=PASS_WITH_BLOCKED`、`drawing_pass=true`；F407 PASS 17/17、TPS PASS_WITH_BLOCKED 17/17；BLOCKED 7 条保留。
+
+
 ## 2026-12-17 返修与最终闭环（第二轮）
 
 - 新增 `generator/repro/`：自包含可复现包（canonical plans + inputs + checker v9.16.1 + offline 几何/连通性仿真 + 小批量 EDA 执行器 + 统一闸门）；入口 `run_offline.py`、`run_eda.py --board both --fresh`。

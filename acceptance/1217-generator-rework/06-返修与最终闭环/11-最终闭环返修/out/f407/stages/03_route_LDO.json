@@ -1,0 +1,65 @@
+{
+ "stage": "03_route_LDO",
+ "at": "2026-12-17T19:41:29",
+ "elapsed": 23.2,
+ "value": {
+  "at": "2026-12-17T11:41:29.085Z",
+  "created": [],
+  "skipped": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "fails": [],
+  "flagAdded": [],
+  "flagSkipped": [
+   0,
+   1,
+   2
+  ],
+  "flagFails": [],
+  "labelAdded": [],
+  "labelSkipped": [
+   0
+  ],
+  "labelFails": [],
+  "wiresTotal": 29,
+  "segs": 85,
+  "flagsTotal": 14,
+  "labelsTotal": 15,
+  "drc": {
+   "total": 5,
+   "rules": {
+    "ATTRMATCHCODE": 1,
+    "CHECKFLOATPIN": 4
+   },
+   "detail": [
+    "ATTRMATCHCODE:Y1($1I201)|C13,C14($1I202)|C13,C14($1I203)|C11,C12($1I204)|C",
+    "CHECKFLOATPIN:U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|",
+    "CHECKFLOATPIN:U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|",
+    "CHECKFLOATPIN:U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|U1|",
+    "CHECKFLOATPIN:C4|C5|C6|C7|C8|C10|C9|J1|J1|J1|J1|J2|J2|J2|J2"
+   ]
+  },
+  "lint": {
+   "total": 1,
+   "counts": {
+    "TXT-SYM": 1
+   },
+   "findings": [
+    "TXT-SYM|文字压器件：\"KT-0603R\" 穿过 D1 本体 (995.0,279.9)-(1026.9,285.0)（文字伸出符号 37%）"
+   ]
+  },
+  "netcheck": {
+   "checked": 8,
+   "mismatch": []
+  },
+  "_png": {
+   "size": 50992,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217_final_clean_repro\\out\\f407\\shots\\03_route_LDO.png"
+  },
+  "_export": null
+ }
+}

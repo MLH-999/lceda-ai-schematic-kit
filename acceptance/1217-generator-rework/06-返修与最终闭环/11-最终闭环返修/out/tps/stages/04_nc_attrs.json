@@ -1,0 +1,38 @@
+{
+ "stage": "04_nc_attrs",
+ "at": "2026-12-17T20:26:20",
+ "elapsed": 298.0,
+ "value": {
+  "at": "2026-12-17T12:26:20.183Z",
+  "ncDone": 1,
+  "ncSkip": 0,
+  "ncFail": [],
+  "attrChanged": 27,
+  "attrSkip": 0,
+  "attrMiss": [],
+  "noValue": [
+   "U1"
+  ],
+  "attrViolations": [],
+  "attrOk": 14,
+  "ncCount": 1,
+  "ncList": [
+   "U1.1"
+  ],
+  "drc": {
+   "total": 0,
+   "rules": {},
+   "detail": []
+  },
+  "lint": {
+   "total": 0,
+   "counts": {},
+   "findings": []
+  },
+  "_png": {
+   "size": 232523,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217_final_clean_repro\\out\\tps\\shots\\04_nc_attrs.png"
+  },
+  "_export": null
+ }
+}

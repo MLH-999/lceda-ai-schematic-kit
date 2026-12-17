@@ -1,0 +1,21 @@
+{
+ "stage": "02_place_SOFT_START",
+ "at": "2026-12-17T20:17:02",
+ "elapsed": 21.5,
+ "value": {
+  "at": "2026-12-17T12:17:02.191Z",
+  "added": [
+   "C7"
+  ],
+  "skipped": [],
+  "fails": [],
+  "partsNow": 8,
+  "pinMismatch": [],
+  "coordMismatch": [],
+  "_png": {
+   "size": 232523,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217_final_clean_repro\\out\\tps\\shots\\02_place_SOFT_START.png"
+  },
+  "_export": null
+ }
+}

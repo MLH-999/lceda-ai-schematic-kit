@@ -1,0 +1,21 @@
+{
+ "stage": "02_place_INDUCTOR",
+ "at": "2026-12-17T20:17:23",
+ "elapsed": 20.9,
+ "value": {
+  "at": "2026-12-17T12:17:23.183Z",
+  "added": [
+   "L1"
+  ],
+  "skipped": [],
+  "fails": [],
+  "partsNow": 9,
+  "pinMismatch": [],
+  "coordMismatch": [],
+  "_png": {
+   "size": 232523,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217_final_clean_repro\\out\\tps\\shots\\02_place_INDUCTOR.png"
+  },
+  "_export": null
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "stage": "02_place_MCU",
+ "at": "2026-12-17T19:34:59",
+ "elapsed": 22.3,
+ "value": {
+  "at": "2026-12-17T11:34:59.113Z",
+  "added": [],
+  "skipped": [
+   "U1"
+  ],
+  "fails": [],
+  "partsNow": 27,
+  "pinMismatch": [],
+  "coordMismatch": [],
+  "_png": {
+   "size": 50992,
+   "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217_final_clean_repro\\out\\f407\\shots\\02_place_MCU.png"
+  },
+  "_export": null
+ }
+}
