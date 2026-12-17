@@ -1,0 +1,168 @@
+[2026-12-17T21:24:57] === board tps  planHash=6db618032634b3e2  executor=3.0.0  attempt=0  fresh=True ===
+[2026-12-17T21:25:02]   00_open: fp=p14 f7 w13 s63 l7 hfa27fe1f counts={'parts': 14, 'flags': 7, 'wires': 13, 'segs': 63, 'labels': 7}
+[2026-12-17T21:28:03]   TIMEOUT on 01_clear_00 (#1) -> wait + read-only state probe
+[2026-12-17T21:28:14]   recovery probe: state changed (fp=p14 f7 w7 s31 l4 hb8ef8af6) -> will re-invoke idempotent stage
+[2026-12-17T21:31:15]   TIMEOUT on 01_clear_00 (#2) -> wait + read-only state probe
+[2026-12-17T21:31:27]   recovery probe: state changed (fp=p10 f7 w0 s0 l0 hdf2e8029) -> will re-invoke idempotent stage
+[2026-12-17T21:32:37] === board tps  planHash=6db618032634b3e2  executor=3.0.0  attempt=1  fresh=False ===
+[2026-12-17T21:32:42]   00_open: fp=p4 f7 w0 s0 l0 h8f707f73 counts={'parts': 4, 'flags': 7, 'wires': 0, 'segs': 0, 'labels': 0}
+[2026-12-17T21:32:42] FAILED STATE_CONFLICT at : checkpoint has no completed stages but page state fp=p4 f7 w0 s0 l0 h8f707f73; use --fresh (no auto clear)
+[2026-12-17T21:34:23] === board tps  planHash=6db618032634b3e2  executor=3.0.0  attempt=2  fresh=False ===
+[2026-12-17T21:34:28]   00_open: fp=p4 f7 w0 s0 l0 h8f707f73 counts={'parts': 4, 'flags': 7, 'wires': 0, 'segs': 0, 'labels': 0}
+[2026-12-17T21:34:28]   reconcile: clear phase in progress (cleared=false); actual fp=p4 f7 w0 s0 l0 h8f707f73 -> continue clear from current state
+[2026-12-17T21:37:04]   clear batch 00: delW=0 delP=4 left wires=0 parts=7 (156.0s)
+[2026-12-17T21:40:04]   clear batch 01: delW=0 delP=4 left wires=0 parts=3 (180.0s)
+[2026-12-17T21:41:05]   clear batch 02: delW=0 delP=3 left wires=0 parts=0 (60.6s)
+[2026-12-17T21:41:18]   cleared: {"parts": 0, "flags": 0, "wires": 0, "fp": "p0 f0 w0 s0 l0 h13fe3a3b"}
+[2026-12-17T21:41:28]   place CONVERTER      added=1 skipped=0 partsNow=1 fp=p1 f0 w0 s0 l0 hfbc9f80 (10.1s)
+[2026-12-17T21:41:40]   place VIN_INPUT      added=3 skipped=0 partsNow=4 fp=p4 f0 w0 s0 l0 hea5c2b8b (12.0s)
+[2026-12-17T21:41:51]   place UVLO_EN        added=2 skipped=0 partsNow=6 fp=p6 f0 w0 s0 l0 hbacef061 (11.0s)
+[2026-12-17T21:42:01]   place BST            added=1 skipped=0 partsNow=7 fp=p7 f0 w0 s0 l0 h631c1e75 (10.0s)
+[2026-12-17T21:42:11]   place SOFT_START     added=1 skipped=0 partsNow=8 fp=p8 f0 w0 s0 l0 h709d8a46 (10.0s)
+[2026-12-17T21:42:21]   place INDUCTOR       added=1 skipped=0 partsNow=9 fp=p9 f0 w0 s0 l0 hbca19923 (10.0s)
+[2026-12-17T21:42:32]   place OUTPUT         added=2 skipped=0 partsNow=11 fp=p11 f0 w0 s0 l0 h8310c958 (10.9s)
+[2026-12-17T21:42:44]   place FEEDBACK       added=3 skipped=0 partsNow=14 fp=p14 f0 w0 s0 l0 hb433c7b4 (12.1s)
+[2026-12-17T21:43:00]   route VIN_INPUT                      kind=wires  created=4 skipped=0 | wires=1 segs=9 flags=0 labels=1 | DRC=2 lint=0 netcheck=4 | fp=p14 f0 w1 s9 l1 hb271c45d (16.0s)
+[2026-12-17T21:43:16] FAILED NETLIST_DIFF at 03_route_VIN_INPUT_01_w: ["C1.2 target=GND actual=$1N41", "C2.2 target=GND actual=$1N41", "C3.2 target=GND actual=$1N41"]
+[2026-12-17T21:45:12] === board tps  planHash=6db618032634b3e2  executor=3.0.0  attempt=3  fresh=False ===
+[2026-12-17T21:45:17]   00_open: fp=p14 f0 w2 s15 l1 h5ceaacf counts={'parts': 14, 'flags': 0, 'wires': 2, 'segs': 15, 'labels': 1}
+[2026-12-17T21:45:17]   reconcile: actual state (fp=p14 f0 w2 s15 l1 h5ceaacf) equals the partial result of failed stage 03_route_VIN_INPUT_01_w -> resume from that stage
+[2026-12-17T21:45:17]   reconcile: actual state matches the last completed stage (03_route_VIN_INPUT_00_w) -> resume from first unfinished stage
+[2026-12-17T21:45:17]   clear skipped (checkpoint: already cleared for this plan/executor epoch)
+[2026-12-17T21:45:17] SKIP  02_place_CONVERTER                 checkpoint hit (fp=p1 f0 w0 s0 l0 hfbc9f80) -> 0 EDA invoke
+[2026-12-17T21:45:17] SKIP  02_place_VIN_INPUT                 checkpoint hit (fp=p4 f0 w0 s0 l0 hea5c2b8b) -> 0 EDA invoke
+[2026-12-17T21:45:17] SKIP  02_place_UVLO_EN                   checkpoint hit (fp=p6 f0 w0 s0 l0 hbacef061) -> 0 EDA invoke
+[2026-12-17T21:45:17] SKIP  02_place_BST                       checkpoint hit (fp=p7 f0 w0 s0 l0 h631c1e75) -> 0 EDA invoke
+[2026-12-17T21:45:17] SKIP  02_place_SOFT_START                checkpoint hit (fp=p8 f0 w0 s0 l0 h709d8a46) -> 0 EDA invoke
+[2026-12-17T21:45:17] SKIP  02_place_INDUCTOR                  checkpoint hit (fp=p9 f0 w0 s0 l0 hbca19923) -> 0 EDA invoke
+[2026-12-17T21:45:17] SKIP  02_place_OUTPUT                    checkpoint hit (fp=p11 f0 w0 s0 l0 h8310c958) -> 0 EDA invoke
+[2026-12-17T21:45:17] SKIP  02_place_FEEDBACK                  checkpoint hit (fp=p14 f0 w0 s0 l0 hb433c7b4) -> 0 EDA invoke
+[2026-12-17T21:45:17] SKIP  03_route_VIN_INPUT_00_w            checkpoint hit (fp=p14 f0 w1 s9 l1 hb271c45d) -> 0 EDA invoke
+[2026-12-17T21:45:28] FAILED DRC_LINT_FAIL at 03_route_VIN_INPUT_01_w: unexpected DRC={} lint={'WIRE-DANGLE': 1} after 03_route_VIN_INPUT_01_w
+[2026-12-17T21:46:30] === board tps  planHash=6db618032634b3e2  executor=3.0.0  attempt=4  fresh=False ===
+[2026-12-17T21:46:35]   00_open: fp=p14 f0 w2 s15 l1 h5ceaacf counts={'parts': 14, 'flags': 0, 'wires': 2, 'segs': 15, 'labels': 1}
+[2026-12-17T21:46:35]   reconcile: actual state (fp=p14 f0 w2 s15 l1 h5ceaacf) equals the partial result of failed stage 03_route_VIN_INPUT_01_w -> resume from that stage
+[2026-12-17T21:46:35]   reconcile: actual state matches the last completed stage (03_route_VIN_INPUT_00_w) -> resume from first unfinished stage
+[2026-12-17T21:46:35]   clear skipped (checkpoint: already cleared for this plan/executor epoch)
+[2026-12-17T21:46:35] SKIP  02_place_CONVERTER                 checkpoint hit (fp=p1 f0 w0 s0 l0 hfbc9f80) -> 0 EDA invoke
+[2026-12-17T21:46:35] SKIP  02_place_VIN_INPUT                 checkpoint hit (fp=p4 f0 w0 s0 l0 hea5c2b8b) -> 0 EDA invoke
+[2026-12-17T21:46:35] SKIP  02_place_UVLO_EN                   checkpoint hit (fp=p6 f0 w0 s0 l0 hbacef061) -> 0 EDA invoke
+[2026-12-17T21:46:35] SKIP  02_place_BST                       checkpoint hit (fp=p7 f0 w0 s0 l0 h631c1e75) -> 0 EDA invoke
+[2026-12-17T21:46:35] SKIP  02_place_SOFT_START                checkpoint hit (fp=p8 f0 w0 s0 l0 h709d8a46) -> 0 EDA invoke
+[2026-12-17T21:46:35] SKIP  02_place_INDUCTOR                  checkpoint hit (fp=p9 f0 w0 s0 l0 hbca19923) -> 0 EDA invoke
+[2026-12-17T21:46:35] SKIP  02_place_OUTPUT                    checkpoint hit (fp=p11 f0 w0 s0 l0 h8310c958) -> 0 EDA invoke
+[2026-12-17T21:46:35] SKIP  02_place_FEEDBACK                  checkpoint hit (fp=p14 f0 w0 s0 l0 hb433c7b4) -> 0 EDA invoke
+[2026-12-17T21:46:35] SKIP  03_route_VIN_INPUT_00_w            checkpoint hit (fp=p14 f0 w1 s9 l1 hb271c45d) -> 0 EDA invoke
+[2026-12-17T21:46:46]   route VIN_INPUT                      kind=wires  created=0 skipped=4 | wires=2 segs=15 flags=0 labels=1 | DRC=2 lint=1 netcheck=0 | fp=p14 f0 w2 s15 l1 h5ceaacf (11.1s)
+[2026-12-17T21:46:59]   route VIN_INPUT                      kind=wires  created=1 skipped=0 | wires=2 segs=16 flags=0 labels=1 | DRC=2 lint=1 netcheck=0 | fp=p14 f0 w2 s16 l1 hba6b7bb8 (13.0s)
+[2026-12-17T21:47:11]   route VIN_INPUT                      kind=flags  created=1 skipped=0 | wires=2 segs=16 flags=1 labels=1 | DRC=2 lint=0 netcheck=0 | fp=p14 f1 w2 s16 l1 he4d1cf92 (12.0s)
+[2026-12-17T21:47:18]   check VIN_INPUT      pins=2 mismatch=0 DRC=2 lint=0 (7.0s)
+[2026-12-17T21:47:34]   route UVLO_EN                        kind=wires  created=4 skipped=0 | wires=4 segs=24 flags=1 labels=2 | DRC=3 lint=1 netcheck=5 | fp=p14 f1 w4 s24 l2 h5fe5c6f8 (16.0s)
+[2026-12-17T21:47:51]   route UVLO_EN                        kind=flags  created=1 skipped=0 | wires=4 segs=24 flags=2 labels=2 | DRC=2 lint=0 netcheck=0 | fp=p14 f2 w4 s24 l2 he3039129 (16.6s)
+[2026-12-17T21:47:58]   check UVLO_EN        pins=2 mismatch=0 DRC=2 lint=0 (7.2s)
+[2026-12-17T21:48:48] === board tps  planHash=6db618032634b3e2  executor=3.0.0  attempt=5  fresh=False ===
+[2026-12-17T21:48:53]   00_open: fp=p14 f2 w5 s28 l2 hf15ec1d counts={'parts': 14, 'flags': 2, 'wires': 5, 'segs': 28, 'labels': 2}
+[2026-12-17T21:48:53] FAILED STATE_CONFLICT at : actual state fp=p14 f2 w5 s28 l2 hf15ec1d matches no checkpoint stage (last recorded fp=p14 f2 w4 s24 l2 he3039129); stopping without writing
+[2026-12-17T21:50:41] === board tps  planHash=6db618032634b3e2  executor=3.0.0  attempt=6  fresh=False ===
+[2026-12-17T21:50:46]   00_open: fp=p14 f2 w5 s28 l2 hf15ec1d counts={'parts': 14, 'flags': 2, 'wires': 5, 'segs': 28, 'labels': 2}
+[2026-12-17T21:50:46]   reconcile: checkpoint says stage 03_route_CONVERTER_00_w was in flight when interrupted; actual fp=p14 f2 w5 s28 l2 hf15ec1d is ahead/partial -> re-run that idempotent stage
+[2026-12-17T21:50:46]   reconcile: actual state matches the last completed stage (03_route_UVLO_EN_01_f) -> resume from first unfinished stage
+[2026-12-17T21:50:46]   clear skipped (checkpoint: already cleared for this plan/executor epoch)
+[2026-12-17T21:50:46] SKIP  02_place_CONVERTER                 checkpoint hit (fp=p1 f0 w0 s0 l0 hfbc9f80) -> 0 EDA invoke
+[2026-12-17T21:50:46] SKIP  02_place_VIN_INPUT                 checkpoint hit (fp=p4 f0 w0 s0 l0 hea5c2b8b) -> 0 EDA invoke
+[2026-12-17T21:50:46] SKIP  02_place_UVLO_EN                   checkpoint hit (fp=p6 f0 w0 s0 l0 hbacef061) -> 0 EDA invoke
+[2026-12-17T21:50:46] SKIP  02_place_BST                       checkpoint hit (fp=p7 f0 w0 s0 l0 h631c1e75) -> 0 EDA invoke
+[2026-12-17T21:50:46] SKIP  02_place_SOFT_START                checkpoint hit (fp=p8 f0 w0 s0 l0 h709d8a46) -> 0 EDA invoke
+[2026-12-17T21:50:46] SKIP  02_place_INDUCTOR                  checkpoint hit (fp=p9 f0 w0 s0 l0 hbca19923) -> 0 EDA invoke
+[2026-12-17T21:50:46] SKIP  02_place_OUTPUT                    checkpoint hit (fp=p11 f0 w0 s0 l0 h8310c958) -> 0 EDA invoke
+[2026-12-17T21:50:46] SKIP  02_place_FEEDBACK                  checkpoint hit (fp=p14 f0 w0 s0 l0 hb433c7b4) -> 0 EDA invoke
+[2026-12-17T21:50:46] SKIP  03_route_VIN_INPUT_00_w            checkpoint hit (fp=p14 f0 w1 s9 l1 hb271c45d) -> 0 EDA invoke
+[2026-12-17T21:50:46] SKIP  03_route_VIN_INPUT_01_w            checkpoint hit (fp=p14 f0 w2 s15 l1 h5ceaacf) -> 0 EDA invoke
+[2026-12-17T21:50:46] SKIP  03_route_VIN_INPUT_02_w            checkpoint hit (fp=p14 f0 w2 s16 l1 hba6b7bb8) -> 0 EDA invoke
+[2026-12-17T21:50:46] SKIP  03_route_VIN_INPUT_03_f            checkpoint hit (fp=p14 f1 w2 s16 l1 he4d1cf92) -> 0 EDA invoke
+[2026-12-17T21:50:53] FAILED DRC_LINT_FAIL at 03_check_VIN_INPUT: unexpected DRC={} lint={'WIRE-DANGLE': 1} after block VIN_INPUT
+[2026-12-17T21:52:34] === board tps  planHash=6db618032634b3e2  executor=3.0.0  attempt=7  fresh=False ===
+[2026-12-17T21:52:39]   00_open: fp=p14 f2 w5 s28 l2 hf15ec1d counts={'parts': 14, 'flags': 2, 'wires': 5, 'segs': 28, 'labels': 2}
+[2026-12-17T21:52:39]   reconcile: checkpoint says stage 03_route_CONVERTER_00_w was in flight when interrupted; actual fp=p14 f2 w5 s28 l2 hf15ec1d is ahead/partial -> re-run that idempotent stage
+[2026-12-17T21:52:39]   reconcile: actual state matches the last completed stage (03_route_UVLO_EN_01_f) -> resume from first unfinished stage
+[2026-12-17T21:52:39]   clear skipped (checkpoint: already cleared for this plan/executor epoch)
+[2026-12-17T21:52:39] SKIP  02_place_CONVERTER                 assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:52:39] SKIP  02_place_VIN_INPUT                 assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:52:39] SKIP  02_place_UVLO_EN                   assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:52:39] SKIP  02_place_BST                       assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:52:39] SKIP  02_place_SOFT_START                assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:52:39] SKIP  02_place_INDUCTOR                  assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:52:39] SKIP  02_place_OUTPUT                    assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:52:39] SKIP  02_place_FEEDBACK                  assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:52:39] SKIP  03_route_VIN_INPUT_00_w            assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:52:39] SKIP  03_route_VIN_INPUT_01_w            assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:52:39] SKIP  03_route_VIN_INPUT_02_w            assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:52:39] SKIP  03_route_VIN_INPUT_03_f            assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:52:39] SKIP  03_check_VIN_INPUT                 assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:52:39] SKIP  03_route_UVLO_EN_00_w              assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:52:39] SKIP  03_route_UVLO_EN_01_f              assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:52:39] SKIP  03_check_UVLO_EN                   assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:52:50]   route CONVERTER                      kind=wires  created=0 skipped=1 | wires=5 segs=28 flags=2 labels=2 | DRC=3 lint=1 netcheck=0 | fp=p14 f2 w5 s28 l2 hf15ec1d (11.1s)
+[2026-12-17T21:53:02]   route CONVERTER                      kind=flags  created=1 skipped=0 | wires=5 segs=28 flags=3 labels=2 | DRC=2 lint=0 netcheck=0 | fp=p14 f3 w5 s28 l2 hafe33106 (12.0s)
+[2026-12-17T21:53:09]   check CONVERTER      pins=1 mismatch=0 DRC=2 lint=0 (6.9s)
+[2026-12-17T21:53:25]   route SW_VOUT                        kind=wires  created=4 skipped=0 | wires=7 segs=34 flags=3 labels=4 | DRC=2 lint=0 netcheck=4 | fp=p14 f3 w7 s34 l4 h7bbf4e4 (16.1s)
+[2026-12-17T21:53:41] FAILED DRC_LINT_FAIL at 03_route_SW_VOUT_01_w: unexpected DRC={'SHOWFLOATING': 1} lint={'ORPHAN-WIRE': 1} after 03_route_SW_VOUT_01_w
+[2026-12-17T21:53:58] === board tps  planHash=6db618032634b3e2  executor=3.0.0  attempt=8  fresh=False ===
+[2026-12-17T21:54:03]   00_open: fp=p14 f3 w8 s40 l4 h2ca024f counts={'parts': 14, 'flags': 3, 'wires': 8, 'segs': 40, 'labels': 4}
+[2026-12-17T21:54:03]   reconcile: actual state (fp=p14 f3 w8 s40 l4 h2ca024f) equals the partial result of failed stage 03_route_SW_VOUT_01_w -> resume from that stage
+[2026-12-17T21:54:03]   reconcile: actual state matches the last completed stage (03_route_SW_VOUT_00_w) -> resume from first unfinished stage
+[2026-12-17T21:54:03]   clear skipped (checkpoint: already cleared for this plan/executor epoch)
+[2026-12-17T21:54:03] SKIP  02_place_CONVERTER                 assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  02_place_VIN_INPUT                 assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  02_place_UVLO_EN                   assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  02_place_BST                       assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  02_place_SOFT_START                assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  02_place_INDUCTOR                  assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  02_place_OUTPUT                    assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  02_place_FEEDBACK                  assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  03_route_VIN_INPUT_00_w            assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  03_route_VIN_INPUT_01_w            assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  03_route_VIN_INPUT_02_w            assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  03_route_VIN_INPUT_03_f            assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  03_check_VIN_INPUT                 assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  03_route_UVLO_EN_00_w              assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  03_route_UVLO_EN_01_f              assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  03_check_UVLO_EN                   assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  03_route_CONVERTER_00_w            assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  03_route_CONVERTER_01_f            assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  03_check_CONVERTER                 assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:03] SKIP  03_route_SW_VOUT_00_w              assumed done (state was ahead of checkpoint after interrupted in-flight stage)
+[2026-12-17T21:54:14]   route SW_VOUT                        kind=wires  created=0 skipped=4 | wires=8 segs=40 flags=3 labels=4 | DRC=3 lint=3 netcheck=0 | fp=p14 f3 w8 s40 l4 h2ca024f (11.1s)
+[2026-12-17T21:54:29]   route SW_VOUT                        kind=wires  created=3 skipped=0 | wires=8 segs=45 flags=3 labels=4 | DRC=2 lint=2 netcheck=2 | fp=p14 f3 w8 s45 l4 h27105482 (15.0s)
+[2026-12-17T21:54:42]   route SW_VOUT                        kind=flags  created=2 skipped=0 | wires=8 segs=45 flags=5 labels=4 | DRC=2 lint=0 netcheck=0 | fp=p14 f5 w8 s45 l4 h8422c52f (12.9s)
+[2026-12-17T21:54:49]   check SW_VOUT        pins=9 mismatch=0 DRC=2 lint=0 (7.0s)
+[2026-12-17T21:55:03]   route BST                            kind=wires  created=2 skipped=0 | wires=9 segs=50 flags=5 labels=5 | DRC=2 lint=0 netcheck=3 | fp=p14 f5 w9 s50 l5 h685eb008 (14.0s)
+[2026-12-17T21:55:10]   check BST            pins=3 mismatch=0 DRC=2 lint=0 (7.0s)
+[2026-12-17T21:55:24]   route SOFT_START                     kind=wires  created=2 skipped=0 | wires=11 segs=54 flags=5 labels=6 | DRC=3 lint=1 netcheck=3 | fp=p14 f5 w11 s54 l6 hfc0dd608 (14.0s)
+[2026-12-17T21:55:36]   route SOFT_START                     kind=flags  created=1 skipped=0 | wires=11 segs=54 flags=6 labels=6 | DRC=2 lint=0 netcheck=0 | fp=p14 f6 w11 s54 l6 h387c42c2 (12.0s)
+[2026-12-17T21:55:43]   check SOFT_START     pins=3 mismatch=0 DRC=2 lint=0 (7.0s)
+[2026-12-17T21:55:59]   route FEEDBACK                       kind=wires  created=4 skipped=0 | wires=13 segs=63 flags=6 labels=7 | DRC=3 lint=1 netcheck=5 | fp=p14 f6 w13 s63 l7 h9703e99 (16.0s)
+[2026-12-17T21:56:11]   route FEEDBACK                       kind=flags  created=1 skipped=0 | wires=13 segs=63 flags=7 labels=7 | DRC=2 lint=0 netcheck=0 | fp=p14 f7 w13 s63 l7 hfa27fe1f (12.0s)
+[2026-12-17T21:56:20]   check FEEDBACK       pins=5 mismatch=0 DRC=2 lint=0 (9.0s)
+[2026-12-17T21:56:28]   nc  04_nc_00                 done=1 skipped=0 ncOk=1 fp=p14 f7 w13 s63 l7 hfa27fe1f (7.9s)
+[2026-12-17T21:59:06]   attr 04_attr_00              changed=15 skipped=0 noValue=['U1'] fp=p14 f7 w13 s63 l7 hfa27fe1f (157.9s)
+[2026-12-17T22:00:06]   attr 04_attr_01              changed=12 skipped=0 noValue=[] fp=p14 f7 w13 s63 l7 hfa27fe1f (60.0s)
+[2026-12-17T22:00:30]   final: parts=14 flags=7 wires=13 segs=63 labels=7 DRC=0 lint=0 texts=89 fp=p14 f7 w13 s63 l7 hfa27fe1f (24.1s)
+[2026-12-17T22:00:30] GATE PASS_WITH_BLOCKED  drawing_pass=True  selection=BLOCKED
+[2026-12-17T22:00:30]    PASS plan_hash_matches_build_input          planHash=6db618032634b3e2
+[2026-12-17T22:00:30]    PASS parts_count                            14/14
+[2026-12-17T22:00:30]    PASS parts_coords_rot_match_plan            
+[2026-12-17T22:00:30]    PASS flags_count                            7/7
+[2026-12-17T22:00:30]    PASS flags_anchors_match_plan               
+[2026-12-17T22:00:30]    PASS labels_match_plan                      plan_labels=0 rb_name_on_wire=7 bad=[]
+[2026-12-17T22:00:30]    PASS wires_cover_plan                       
+[2026-12-17T22:00:30]    PASS wire_total_length_match                plan=2790 rb=2790
+[2026-12-17T22:00:30]    PASS nc_list_matches_plan                   plan=1 rb=1 diff=[]
+[2026-12-17T22:00:30]    PASS attrs_name_eq_value_hidden_value_shown  | no-Value-attr parts (Name hidden only): U1
+[2026-12-17T22:00:30]    PASS netlist_diff_zero                      diffs=0 []
+[2026-12-17T22:00:30]    PASS drc_zero                               {}
+[2026-12-17T22:00:30]    PASS lint_zero                              {}
+[2026-12-17T22:00:30]    PASS text_bbox_overlap_zero                 []
+[2026-12-17T22:00:30]    PASS final_screenshot_exists                C:\Users\Administrator\Documents\deepseek-harness\default-workspace\1217生成器改造验收\12-执行器提速与模型无关扩展包\04-TPS完整fresh\tps\shots\05_final_export.png (405892 bytes)
+[2026-12-17T22:00:30]    PASS final_screenshot_nonblank              final screenshot variance/pixels non-blank: True
+[2026-12-17T22:00:30]    PASS batch_screenshots_exist                n=26

@@ -1,0 +1,841 @@
+{
+ "schema": "tps62933f-calculations/1",
+ "board": "TPS62933F 12V->5V/3A DCDC",
+ "generatedAt": "2026-12-17",
+ "designConditions": {
+  "VIN": {
+   "nominal_V": 12.0,
+   "min_V": null,
+   "max_V": null,
+   "note": "任务书只给 12 V 标称；min/max 未指定 → 未虚构（见 VIN_RANGE BLOCKED）"
+  },
+  "VOUT_V": 5.0,
+  "IOUT_A": 3.0,
+  "FSW_kHz": 500.0,
+  "RT": "floating (NC)",
+  "ripple_targets": {
+   "deltaIL_K_target": "20%-60% (datasheet recommends ~40%)",
+   "VOUT_ripple_mV": 30,
+   "transient": "1.5 A step, 5% x VOUT (datasheet example condition)"
+  },
+  "temperature_assumption": "计算按 25°C 典型值；未做温度/容差最坏情况",
+  "tolerance_assumption": "Rtop/Rbot 1% 标称，未做最坏情况分析",
+  "dc_bias_assumption": "DC-bias 有效容值未核（BLOCKED）；见 COUT_EFFECTIVE / CIN_EFFECTIVE"
+ },
+ "items": [
+  {
+   "id": "VIN_RANGE",
+   "category": "conditions",
+   "formula": "VIN min / nominal / max",
+   "inputs": {
+    "vin_nom_V": 12.0,
+    "vin_min_V": null,
+    "vin_max_V": null
+   },
+   "result": {
+    "value": 12.0,
+    "unit": "V"
+   },
+   "requirement": "任务书只给 12 V 标称输入；最小/最大值未指定",
+   "status": "BLOCKED",
+   "assumptions": [
+    "任务书仅给出“输入：12V”；VIN_min/VIN_max 未给出 → 未虚构范围；本轮按 12 V 标称做计算，输入范围待用户确认"
+   ],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "10.1 / 任务书",
+    "page": null,
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "FSW_CONFIG",
+   "category": "conditions",
+   "formula": "RT floating -> fSW = 500 kHz (Table 7-1 pin 1)",
+   "inputs": {
+    "RT": "floating"
+   },
+   "result": {
+    "value": 500.0,
+    "unit": "kHz"
+   },
+   "requirement": "RT 悬空 = 500 kHz；U1.1 RT 打 NC（悬空）",
+   "status": "PASS",
+   "assumptions": [],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "7 Pin Functions Table 7-1 (pin 1) / 10.2.2.3",
+    "page": null,
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "DELTA_IL",
+   "category": "inductor",
+   "formula": "deltaIL = VOUT*(VIN-VOUT)/(VIN*L*fSW)",
+   "inputs": {
+    "Vout_V": 5.0,
+    "Vin_V": 12.0,
+    "L_H": 6.8e-06,
+    "fsw_Hz": 500000.0
+   },
+   "result": {
+    "value": 0.857843,
+    "unit": "A"
+   },
+   "requirement": "K = deltaIL/IOUT 应在手册建议 20%~60% 内",
+   "status": "PASS",
+   "assumptions": [
+    "按 12 V 标称输入计算；VIN 范围未定（见 VIN_RANGE BLOCKED）"
+   ],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "10.2.2.7 Eq.(15)",
+    "page": 30,
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "K_RIPPLE",
+   "category": "inductor",
+   "formula": "K = deltaIL / IOUT",
+   "inputs": {
+    "deltaIL_A": 0.857843,
+    "Iout_A": 3.0
+   },
+   "result": {
+    "value": 0.285948,
+    "unit": "1"
+   },
+   "requirement": "20% <= K <= 60% (datasheet recommends 40% as best)",
+   "status": "PASS",
+   "assumptions": [],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "10.2.2.7",
+    "page": 30,
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "L_PEAK_CURRENT",
+   "category": "inductor",
+   "formula": "Ipeak = Iout + deltaIL / 2",
+   "inputs": {
+    "Iout_A": 3.0,
+    "deltaIL_A": 0.857843
+   },
+   "result": {
+    "value": 3.428922,
+    "unit": "A"
+   },
+   "requirement": "Manufacturer Isat and converter current-limit margin must be checked",
+   "status": "PASS",
+   "assumptions": [],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "10.2.2.7 Eq.(17)",
+    "page": 30,
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "L_RMS_CURRENT",
+   "category": "inductor",
+   "formula": "IL,rms = sqrt(Iout^2 + deltaIL^2/12)",
+   "inputs": {
+    "Iout_A": 3.0,
+    "deltaIL_A": 0.857843
+   },
+   "result": {
+    "value": 3.0102,
+    "unit": "A"
+   },
+   "requirement": "Manufacturer Irms (temperature-rise current) must be >= IL,rms",
+   "status": "PASS",
+   "assumptions": [],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "10.2.2.7 Eq.(18)",
+    "page": 30,
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "L_ISAT_MARGIN",
+   "category": "inductor",
+   "formula": "Isat_margin = Isat / max(Ipeak, IHS_LIMIT_max)",
+   "inputs": {
+    "Isat_A": 10.0,
+    "Ipeak_A": 3.4289,
+    "IHS_LIMIT_max_A": 5.8
+   },
+   "result": {
+    "value": 1.724,
+    "unit": "1"
+   },
+   "requirement": "datasheet: Isat >= IHS_LIMIT(max) = 5.8 A (and >= Ipeak)",
+   "status": "PASS",
+   "assumptions": [
+    "Isat=10 A 来自 Würth 规格书数值（经 TI 手册 §10.2.2.7 示例与 EDA 综合库属性交叉确认）"
+   ],
+   "source": {
+    "manufacturer": "Wurth Elektronik",
+    "document": "74439346068 datasheet (we-online)",
+    "revision": null,
+    "section": null,
+    "page": null,
+    "url": "https://www.we-online.com/components/products/datasheet/74439346068.pdf",
+    "note": "URL 本轮 HTTP 403 无法取原文；Isat/Irms 数值取自 TI SLUSEA4D §10.2.2.7 对同型号的描述 + EDA 综合库属性"
+   }
+  },
+  {
+   "id": "L_IRMS_MARGIN",
+   "category": "inductor",
+   "formula": "Irms_margin = Irms / IL,rms",
+   "inputs": {
+    "Irms_A": 6.5,
+    "IL_rms_A": 3.0102
+   },
+   "result": {
+    "value": 2.159,
+    "unit": "1"
+   },
+   "requirement": "Irms >= IL,rms",
+   "status": "PASS",
+   "assumptions": [
+    "Irms=6.5 A 来自 TI 手册 §10.2.2.7 对 74439346068 的描述 + EDA 综合库属性"
+   ],
+   "source": {
+    "manufacturer": "Wurth Elektronik",
+    "document": "74439346068 datasheet",
+    "revision": null,
+    "section": null,
+    "page": null,
+    "url": "https://www.we-online.com/components/products/datasheet/74439346068.pdf"
+   }
+  },
+  {
+   "id": "L_DCR",
+   "category": "inductor",
+   "formula": "DCR (max, manufacturer datasheet, with test condition)",
+   "inputs": {
+    "part": "74439346068",
+    "eda_library_attr_DCR_mOhm": 17.6
+   },
+   "result": {
+    "value": 0.0176,
+    "unit": "ohm"
+   },
+   "requirement": "采用制造商规格书最大值并注明测试条件",
+   "status": "BLOCKED",
+   "assumptions": [
+    "17.6 mΩ 来自 EDA 综合库属性 \"DC Resistance(DCR)\"（立创/嘉立创库，标注制造商 Würth）；本轮 we-online.com 规格书 HTTP 403 无法访问 → 未能确认“规格书最大值/测试条件” → 该 DCR 只作为估算输入，不作制造商数据引用"
+   ],
+   "source": {
+    "manufacturer": "Wurth Elektronik",
+    "document": "74439346068 datasheet",
+    "revision": null,
+    "section": null,
+    "page": null,
+    "url": "https://www.we-online.com/components/products/datasheet/74439346068.pdf",
+    "note": "fetch attempt 2026-12-17: HTTP 403 Access Denied"
+   }
+  },
+  {
+   "id": "L_COPPER_LOSS",
+   "category": "inductor",
+   "formula": "Pcu ~= IL,rms^2 * DCR",
+   "inputs": {
+    "IL_rms_A": 3.0102,
+    "DCR_ohm": 0.0176
+   },
+   "result": {
+    "value": 0.1595,
+    "unit": "W"
+   },
+   "requirement": "估算值，不等同整机效率/温落实测",
+   "status": "BLOCKED",
+   "assumptions": [
+    "DCR 为 EDA 库值（未由 Würth 规格书确认）→ 估算；未计入磁芯损耗、开关损耗；不是效率/温升测试结果"
+   ],
+   "source": {
+    "manufacturer": "Wurth Elektronik",
+    "document": "74439346068 datasheet",
+    "revision": null,
+    "section": null,
+    "page": null,
+    "url": "https://www.we-online.com/components/products/datasheet/74439346068.pdf"
+   }
+  },
+  {
+   "id": "COUT_REQUIRED",
+   "category": "output_capacitor",
+   "formula": "datasheet example: transient 1.5 A step, dVOUT = 5%*VOUT = 250 mV -> COUT,min ~= 25 uF effective; Table 10-2: 5V/500kHz typical effective 20 uF, min 10 uF",
+   "inputs": {
+    "Vout_V": 5.0,
+    "dIout_A": 1.5,
+    "dVout_V": 0.25,
+    "fsw_Hz": 500000.0,
+    "K": 0.2859
+   },
+   "result": {
+    "value": 25.0,
+    "unit": "uF"
+   },
+   "requirement": "输出电容有效值应满足所用瞬态/纹波目标",
+   "status": "PASS",
+   "assumptions": [
+    "本设计沿用 TI 示例的瞬态判据（1.5 A 阶跃、5% 过冲）作为 COUT 目标 25 uF；纹波目标 30 mV 亦沿用示例"
+   ],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "10.2.2.8 Eq.(19)(20)(21) / Table 10-2",
+    "page": "31-32",
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "COUT_EFFECTIVE",
+   "category": "output_capacitor",
+   "formula": "Ceff(5V DC bias) of C3216X5R1V226M160AC x2 (from TDK DC-bias curve)",
+   "inputs": {
+    "part": "C3216X5R1V226M160AC",
+    "count": 2,
+    "dc_bias_V": 5.0,
+    "temperature": null,
+    "test_freq": null
+   },
+   "result": {
+    "value": null,
+    "unit": "uF"
+   },
+   "requirement": "两只合计有效容值 >= 25 uF（或至少 >= Table 10-2 的 10 uF 最小有效值）",
+   "status": "BLOCKED",
+   "assumptions": [
+    "TDK DC-bias 曲线未能取得（TDK 官网 HTTP 403；立创 datasheet 页为 JS 渲染，未拿到曲线数据）→ 无法核验 5 V 偏压下的单只/合计有效容值，不得写 PASS"
+   ],
+   "source": {
+    "manufacturer": "TDK",
+    "document": "C3216X5R1V226M160AC datasheet",
+    "revision": null,
+    "section": null,
+    "page": null,
+    "url": "https://item.szlcsc.com/datasheet/C3216X5R1V226M160AC/70729.html",
+    "note": "TDK product page HTTP 403; szlcsc page returned only title (JS-rendered)"
+   }
+  },
+  {
+   "id": "VOUT_RIPPLE",
+   "category": "output_capacitor",
+   "formula": "dVOUT ~= dVOUT_C + dVOUT_ESR = deltaIL/(8*fsw*Cout_eff) + deltaIL*ESR",
+   "inputs": {
+    "deltaIL_A": 0.857843,
+    "fsw_Hz": 500000.0,
+    "Cout_eff_uF_assumed": 25.0,
+    "ESR_ohm_assumed": 0.005
+   },
+   "result": {
+    "value": 12.87,
+    "unit": "mV"
+   },
+   "requirement": "<= 30 mV (datasheet example target)",
+   "status": "BLOCKED",
+   "assumptions": [
+    "条件估算：假设 Cout_eff=25 uF、ESR=5 mΩ（均为假设，非制造商实测/曲线值）；dVOUT_C=8.58 mV, dVOUT_ESR=4.29 mV；Cout 有效值与 ESR 均待核 → 仅作条件估算，不写 PASS"
+   ],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "10.2.2.8 Eq.(19)(20)",
+    "page": "31",
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "COUT_RIPPLE_CURRENT",
+   "category": "output_capacitor",
+   "formula": "capacitor ripple-current capability vs application ripple current",
+   "inputs": {
+    "part": "C3216X5R1V226M160AC"
+   },
+   "result": {
+    "value": null,
+    "unit": "A"
+   },
+   "requirement": "制造商额定纹波电流应 >= 应用纹波电流",
+   "status": "BLOCKED",
+   "assumptions": [
+    "TDK 规格书未取得 → 无纹波电流额定值；未用假设值替代"
+   ],
+   "source": {
+    "manufacturer": "TDK",
+    "document": "C3216X5R1V226M160AC datasheet",
+    "revision": null,
+    "section": null,
+    "page": null,
+    "url": "https://item.szlcsc.com/datasheet/C3216X5R1V226M160AC/70729.html"
+   }
+  },
+  {
+   "id": "DUTY_CYCLE",
+   "category": "input_capacitor",
+   "formula": "D = VOUT / VIN",
+   "inputs": {
+    "Vout_V": 5.0,
+    "Vin_V": 12.0
+   },
+   "result": {
+    "value": 0.416667,
+    "unit": "1"
+   },
+   "requirement": "用于输入电容 RMS 估算",
+   "status": "PASS",
+   "assumptions": [
+    "按 12 V 标称输入"
+   ],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "10.2.2.9 Eq.(22)",
+    "page": "32",
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "CIN_RMS_CURRENT",
+   "category": "input_capacitor",
+   "formula": "ICIN,rms ~= IOUT * sqrt(D*(1-D))",
+   "inputs": {
+    "Iout_A": 3.0,
+    "D": 0.416667
+   },
+   "result": {
+    "value": 1.479,
+    "unit": "A"
+   },
+   "requirement": "输入电容纹波电流能力应 >= ICIN,rms；估算假设各并联电容按容值/ESR 分流（非理想均分）",
+   "status": "PASS",
+   "assumptions": [
+    "估算式假设输入纹波电流全部由输入电容承担（忽略源阻抗）；多只并联时电流按阻抗分配，不是理想均分 → 需逐只额定纹波电流与布局阻抗评估"
+   ],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "10.2.2.9 Eq.(22)",
+    "page": "32",
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "CIN_VOLTAGE_RATING",
+   "category": "input_capacitor",
+   "formula": "cap voltage rating > max VIN",
+   "inputs": {
+    "cap_rating_V": 50,
+    "vin_max_known_V": null,
+    "vin_nom_V": 12
+   },
+   "result": {
+    "value": 50,
+    "unit": "V"
+   },
+   "requirement": "耐压 > 最大输入电压（器件最大 30 V）",
+   "status": "PASS",
+   "assumptions": [
+    "50 V 额定 > 器件最大 30 V 与 12 V 标称；但 VIN_max 未指定 → 输入范围本身 BLOCKED"
+   ],
+   "source": {
+    "manufacturer": "TDK",
+    "document": "CGA5L1X7R1H106K160AC datasheet / EDA 综合库属性",
+    "revision": null,
+    "section": null,
+    "page": null,
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20210430/BD8671736ED62E65BA506F30C3AAED50.pdf"
+   }
+  },
+  {
+   "id": "CIN_EFFECTIVE",
+   "category": "input_capacitor",
+   "formula": "Ceff(12V DC bias) of CGA5L1X7R1H106K160AC x2 (from TDK DC-bias curve)",
+   "inputs": {
+    "part": "CGA5L1X7R1H106K160AC",
+    "count": 2,
+    "dc_bias_V": 12.0
+   },
+   "result": {
+    "value": null,
+    "unit": "uF"
+   },
+   "requirement": "12 V 偏压下有效容值（及输入纹波电压）需可核",
+   "status": "BLOCKED",
+   "assumptions": [
+    "TDK DC-bias 曲线未取得 → 无法核验 12 V 下的有效容值；TI 示例给出 24 V 下每只 3.45 uF，但不是 12 V、不是本设计实测 → 不引用为 PASS"
+   ],
+   "source": {
+    "manufacturer": "TDK",
+    "document": "CGA5L1X7R1H106K160AC datasheet",
+    "revision": null,
+    "section": null,
+    "page": null,
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20210430/BD8671736ED62E65BA506F30C3AAED50.pdf"
+   }
+  },
+  {
+   "id": "C3_HF_BYPASS",
+   "category": "input_capacitor",
+   "formula": "100 nF X7R 0603 from VIN to GND (high-frequency bypass)",
+   "inputs": {
+    "part": "2F01MC104X3M0D0",
+    "C_nF": 100,
+    "rating_V": 100
+   },
+   "result": {
+    "value": 100,
+    "unit": "nF"
+   },
+   "requirement": "手册建议 VIN 到 GND 额外 0.1 uF 高频旁路；耐压 > VIN",
+   "status": "PASS",
+   "assumptions": [
+    "EDA 库标注 100 V X7R"
+   ],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "10.2.2.9",
+    "page": "32",
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "VOUT_FB",
+   "category": "feedback",
+   "formula": "VOUT = VFB * (1 + Rtop/Rbot)",
+   "inputs": {
+    "VFB_V": 0.8,
+    "Rtop_ohm": 53600.0,
+    "Rbot_ohm": 10200.0
+   },
+   "result": {
+    "value": 5.0039,
+    "unit": "V"
+   },
+   "requirement": "目标 5 V（±1% 目标）→ 误差 +0.08%",
+   "status": "PASS",
+   "assumptions": [
+    "VFB 取 25°C 典型 0.8 V；电阻 1% 容差未做最坏情况分析"
+   ],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "10.2.2.2 Eq.(14)",
+    "page": "29",
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "UVLO_THRESHOLDS",
+   "category": "enable",
+   "formula": "VSTART = VEN_RISE*(R1+R2)/R2 - R1*Ip ; VSTOP = VEN_FALL*(R1+R2)/R2 - R1*(Ip+Ih)  (inverted from Eq.(4)(5))",
+   "inputs": {
+    "R1_ohm": 511000.0,
+    "R2_ohm": 80600.0,
+    "VEN_RISE_V": 1.21,
+    "VEN_FALL_V": 1.17,
+    "Ip_A": 7e-07,
+    "Ih_A": 1.4e-06
+   },
+   "result": {
+    "value": 8.524,
+    "unit": "V",
+    "value2": 7.515,
+    "unit2": "V"
+   },
+   "requirement": "按手册 Eq.(3)(4)(5) 与参数 Ip=0.7uA, Ih=1.4uA, VEN_RISE=1.21V, VEN_FALL=1.17V 复算",
+   "status": "PASS",
+   "assumptions": [
+    "注意：数据手册 §10.2.2.6 示例称 511k/80.7k 可得 8.00V/7.00V，但按同手册 Eq.(3)-(5) 与其给定参数复算，511k/80.7k 得 8.51V/7.51V（本设计 511k/80.6k 得 8.52/7.51V）。手册示例文字与公式不一致 → 以公式复算为准，记录差异。"
+   ],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "9.3.6 Eq.(3)(4)(5) / 10.2.2.6",
+    "page": "21, 30",
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "UVLO_DESIGN_CALC",
+   "category": "enable",
+   "formula": "R1 = (VSTART*VEN_FALL/VEN_RISE - VSTOP)/(Ip*(1-VEN_FALL/VEN_RISE)+Ih); R2 = R1*VEN_FALL/(VSTOP-VEN_FALL+R1*(Ip+Ih))  for 8.00V/7.00V target",
+   "inputs": {
+    "VSTART_V": 8,
+    "VSTOP_V": 7,
+    "VEN_RISE_V": 1.21,
+    "VEN_FALL_V": 1.17,
+    "Ip_A": 7e-07,
+    "Ih_A": 1.4e-06
+   },
+   "result": {
+    "value": 516.8,
+    "unit": "kohm",
+    "value2": 87.4,
+    "unit2": "kohm"
+   },
+   "requirement": "按 8.00V/7.00V 目标算得 R1≈516.8k, R2≈87.4k；实选 511k/80.6k（E24/E96）→ 实际阈值见 UVLO_THRESHOLDS",
+   "status": "PASS",
+   "assumptions": [
+    "所选 511k/80.6k 与公式目标值有偏差（80.6k vs 87.4k）→ 实际阈值 8.52/7.52V；未改动电阻值以保持图纸与目标网表不变"
+   ],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "9.3.6 Eq.(3)(4)",
+    "page": "21",
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "UVLO_HYSTERESIS",
+   "category": "enable",
+   "formula": "hysteresis = VSTART - VSTOP",
+   "inputs": {
+    "VSTART_V": 8.524,
+    "VSTOP_V": 7.515
+   },
+   "result": {
+    "value": 1.009,
+    "unit": "V"
+   },
+   "requirement": "手册 §9.3.6：建议外部分压迟滞 > 500 mV",
+   "status": "PASS",
+   "assumptions": [],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "9.3.6",
+    "page": "21",
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "UVLO_VEN_MAX",
+   "category": "enable",
+   "formula": "VEN = (R2*VIN + R1*R2*(Ip+Ih))/(R1+R2)  (Eq.(5))",
+   "inputs": {
+    "R1_ohm": 511000.0,
+    "R2_ohm": 80600.0,
+    "VIN_V": 12.0,
+    "Ip_A": 7e-07,
+    "Ih_A": 1.4e-06
+   },
+   "result": {
+    "value": 1.781,
+    "unit": "V"
+   },
+   "requirement": "Eq.(5) 要求 VEN 低于 5.5 V（以最大 VIN）；本设计 12 V 时 1.78 V",
+   "status": "PASS",
+   "assumptions": [
+    "VIN_max 未指定 → 只按 12 V 标称校核；器件 EN 耐压 5.5 V"
+   ],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "9.3.6 Eq.(5)",
+    "page": "21",
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "SS_TIME",
+   "category": "soft_start",
+   "formula": "tSS ~= 5 ms for CSS = 33 nF (datasheet example, Eq.(6))",
+   "inputs": {
+    "CSS_nF": 33
+   },
+   "result": {
+    "value": 5.0,
+    "unit": "ms"
+   },
+   "requirement": "SS 脚不可悬空，最小 6.8 nF；33 nF ≥ 6.8 nF",
+   "status": "PASS",
+   "assumptions": [
+    "tSS≈5 ms 取自手册 §10.2.2.4 对 33 nF 的示例值（Eq.(6) 图像未单独核读，按示例文字）"
+   ],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "10.2.2.4 / 9.3.7",
+    "page": "29",
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "BST_CAP",
+   "category": "bootstrap",
+   "formula": "CBST = 100 nF ceramic >= 16 V between BST and SW",
+   "inputs": {
+    "C_nF": 100,
+    "rating_V": 100
+   },
+   "result": {
+    "value": 100,
+    "unit": "nF"
+   },
+   "requirement": "手册 §10.2.2.5：100 nF，X5R 或更好，>=16 V，接 BST–SW",
+   "status": "PASS",
+   "assumptions": [
+    "选用 2F01MC104X3M0D0：100 nF 100 V X7R 0603（EDA 库属性）"
+   ],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "10.2.2.5 / Table 7-1 pin 6",
+    "page": "29",
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "CFF",
+   "category": "feedback",
+   "formula": "CFF = 10 pF across Rtop (VOUT to FB)",
+   "inputs": {
+    "CFF_pF": 10
+   },
+   "result": {
+    "value": 10,
+    "unit": "pF"
+   },
+   "requirement": "手册 §10.2.2.10 示例：10 pF 可挂接以改善负载瞬态/相位裕度（Rtop>100k 时尤其需要）",
+   "status": "PASS",
+   "assumptions": [
+    "按手册示例保留；未做环路/瞬态实测"
+   ],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "10.2.2.10",
+    "page": "33",
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  },
+  {
+   "id": "INDUCTOR_SELECTION",
+   "category": "inductor",
+   "formula": "choose nearest standard L to minimum L from Eq.(16)",
+   "inputs": {
+    "L_min_for_K40_uH": 6.94,
+    "chosen_uH": 6.8
+   },
+   "result": {
+    "value": 6.8,
+    "unit": "uH"
+   },
+   "requirement": "手册示例（VIN_MAX=30V, K=0.4）算得 6.94 uH → 选 6.8 uH；本设计 12V 下 K=28.6%（20–60% 内）",
+   "status": "PASS",
+   "assumptions": [
+    "手册示例的 6.94 uH 是 30 V 最坏输入下的最小电感；本设计输入范围未定，按 12 V 标称校核"
+   ],
+   "source": {
+    "manufacturer": "TI",
+    "document": "SLUSEA4D",
+    "revision": "AUGUST 2022",
+    "section": "10.2.2.7 Eq.(16)",
+    "page": "30-31",
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps62933f.pdf",
+    "local": "inputs/docs/tps62933f.pdf"
+   }
+  }
+ ],
+ "selectionVerdict": {
+  "overall": "BLOCKED",
+  "reason": "DCR 制造商最大值/测试条件、COUT 与 CIN 的 DC-bias 有效容值、电容纹波电流额定值、VIN 范围 均未核实 → 选型不能写“全部通过”",
+  "blockedIds": [
+   "VIN_RANGE",
+   "L_DCR",
+   "L_COPPER_LOSS",
+   "COUT_EFFECTIVE",
+   "VOUT_RIPPLE",
+   "COUT_RIPPLE_CURRENT",
+   "CIN_EFFECTIVE"
+  ],
+  "passIds": [
+   "FSW_CONFIG",
+   "DELTA_IL",
+   "K_RIPPLE",
+   "L_PEAK_CURRENT",
+   "L_RMS_CURRENT",
+   "L_ISAT_MARGIN",
+   "L_IRMS_MARGIN",
+   "COUT_REQUIRED",
+   "DUTY_CYCLE",
+   "CIN_RMS_CURRENT",
+   "CIN_VOLTAGE_RATING",
+   "C3_HF_BYPASS",
+   "VOUT_FB",
+   "UVLO_THRESHOLDS",
+   "UVLO_DESIGN_CALC",
+   "UVLO_HYSTERESIS",
+   "UVLO_VEN_MAX",
+   "SS_TIME",
+   "BST_CAP",
+   "CFF",
+   "INDUCTOR_SELECTION"
+  ]
+ },
+ "derivedFacts": {
+  "UVLO": {
+   "VSTART_V": 8.524,
+   "VSTOP_V": 7.515,
+   "VSTART_TEXT": "8.52",
+   "VSTOP_TEXT": "7.51",
+   "text_short": "EN 分压（UVLO）：511 kΩ 上 / 80.6 kΩ 下 → VSTART≈8.52 V / VSTOP≈7.51 V（按手册 Eq.(3)-(5) 复算；手册 §10.2.2.6 示例文字与公式不一致）",
+   "note": "手册 §10.2.2.6 示例文字称 511 kΩ/80.7 kΩ 可得 8.00 V/7.00 V；按同手册 Eq.(3)-(5) 与 p.21 参数复算为 8.51 V/7.51 V；本设计 511 kΩ/80.6 kΩ 按公式得 VSTART≈8.52 V / VSTOP≈7.51 V。"
+  }
+ }
+}

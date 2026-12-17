@@ -1,0 +1,25 @@
+{
+ "at": "2026-12-17T22:34:34",
+ "executorVersion": "3.0.0",
+ "session": "ebb9e7b8-a7cd-455a-89c0-b8d2e88dc4b3",
+ "boards": [
+  "f407"
+ ],
+ "gates": {
+  "f407": {
+   "status": "FAIL",
+   "drawing_gate_pass": false,
+   "selection_status": null,
+   "selection_blocked": null,
+   "planHash": null,
+   "errorCode": "STATE_CONFLICT",
+   "failedStage": "",
+   "failedMessage": "no checkpoint for this plan in this out dir; run with --fresh to start a new run (no auto clear)"
+  }
+ },
+ "drawing_pass": false,
+ "status": "FAIL",
+ "errorCodes": [
+  "STATE_CONFLICT"
+ ]
+}

@@ -1,0 +1,1190 @@
+{
+ "runId": "R20261217-223439",
+ "board": "f407",
+ "planHash": "d3efab450f8c2b62760f6f2e95d77b020970aad7de3c57974a00c884084d087d",
+ "executorVersion": "3.0.0",
+ "createdAt": "2026-12-17T22:34:39",
+ "updatedAt": "2026-12-17T22:44:26",
+ "status": "done",
+ "cleared": true,
+ "clearedFp": "p0 f0 w0 s0 l0 h13fe3a3b",
+ "order": [
+  "01_clear_00",
+  "01_clear_finalize",
+  "02_place_MCU",
+  "02_place_HSE",
+  "02_place_VCAP",
+  "02_place_RESET",
+  "02_place_BOOT",
+  "02_place_LED",
+  "02_place_LSE",
+  "02_place_LDO",
+  "02_place_DECOUPLING",
+  "02_place_SWD",
+  "02_place_PWR_IN",
+  "03_route_HSE_00_w",
+  "03_route_HSE_01_w",
+  "03_route_HSE_02_f",
+  "03_route_HSE_03_f",
+  "03_check_HSE",
+  "03_route_VCAP_00_w",
+  "03_route_VCAP_01_f",
+  "03_check_VCAP",
+  "03_route_RESET_00_w",
+  "03_route_RESET_01_f",
+  "03_route_RESET_02_l",
+  "03_check_RESET",
+  "03_route_BOOT_00_w",
+  "03_route_BOOT_01_f",
+  "03_check_BOOT",
+  "03_route_LED_00_w",
+  "03_route_LED_01_f",
+  "03_route_LED_02_l",
+  "03_check_LED",
+  "03_route_LSE_00_w",
+  "03_route_LSE_01_w",
+  "03_route_LSE_02_f",
+  "03_check_LSE",
+  "03_route_LDO_00_w",
+  "03_route_LDO_01_w",
+  "03_route_LDO_02_f",
+  "03_route_LDO_03_f",
+  "03_route_LDO_04_l",
+  "03_check_LDO",
+  "03_route_DECOUPLING_00_w",
+  "03_route_DECOUPLING_01_w",
+  "03_route_DECOUPLING_02_w",
+  "03_route_DECOUPLING_03_w",
+  "03_route_DECOUPLING_04_w",
+  "03_route_DECOUPLING_05_w",
+  "03_route_DECOUPLING_06_w",
+  "03_route_DECOUPLING_07_f",
+  "03_route_DECOUPLING_08_l",
+  "03_check_DECOUPLING",
+  "03_route_SWD_00_w",
+  "03_route_SWD_01_f",
+  "03_route_SWD_02_l",
+  "03_route_SWD_03_l",
+  "03_route_SWD_04_l",
+  "03_check_SWD",
+  "03_route_PWR_IN_00_w",
+  "03_route_PWR_IN_01_f",
+  "03_route_PWR_IN_02_l",
+  "03_check_PWR_IN",
+  "03_route_MCU_VSS_00_w",
+  "03_route_MCU_VSS_01_w",
+  "03_route_MCU_VSS_02_f",
+  "03_check_MCU_VSS",
+  "04_nc_00",
+  "04_nc_01",
+  "04_nc_02",
+  "04_nc_03",
+  "04_nc_04",
+  "04_attr_00",
+  "04_attr_01",
+  "04_attr_02",
+  "04_attr_03",
+  "05_final_read"
+ ],
+ "stages": {
+  "01_clear_00": {
+   "status": "done",
+   "at": "2026-12-17T22:35:04",
+   "elapsed": 20.1,
+   "fp": null
+  },
+  "01_clear_finalize": {
+   "status": "done",
+   "at": "2026-12-17T22:35:12",
+   "elapsed": 7.7,
+   "fp": "p0 f0 w0 s0 l0 h13fe3a3b",
+   "shot": null,
+   "export": null
+  },
+  "02_place_MCU": {
+   "status": "done",
+   "at": "2026-12-17T22:35:17",
+   "elapsed": 4.6,
+   "fp": "p1 f0 w0 s0 l0 hb7f23451",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\02_place_MCU.png",
+   "export": null
+  },
+  "02_place_HSE": {
+   "status": "done",
+   "at": "2026-12-17T22:35:22",
+   "elapsed": 5.1,
+   "fp": "p4 f0 w0 s0 l0 h51306f87",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\02_place_HSE.png",
+   "export": null
+  },
+  "02_place_VCAP": {
+   "status": "done",
+   "at": "2026-12-17T22:35:26",
+   "elapsed": 4.7,
+   "fp": "p6 f0 w0 s0 l0 h9a93072e",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\02_place_VCAP.png",
+   "export": null
+  },
+  "02_place_RESET": {
+   "status": "done",
+   "at": "2026-12-17T22:35:31",
+   "elapsed": 4.8,
+   "fp": "p8 f0 w0 s0 l0 he1645c15",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\02_place_RESET.png",
+   "export": null
+  },
+  "02_place_BOOT": {
+   "status": "done",
+   "at": "2026-12-17T22:35:36",
+   "elapsed": 4.8,
+   "fp": "p9 f0 w0 s0 l0 hb7355b3d",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\02_place_BOOT.png",
+   "export": null
+  },
+  "02_place_LED": {
+   "status": "done",
+   "at": "2026-12-17T22:35:41",
+   "elapsed": 4.8,
+   "fp": "p11 f0 w0 s0 l0 hd8077e90",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\02_place_LED.png",
+   "export": null
+  },
+  "02_place_LSE": {
+   "status": "done",
+   "at": "2026-12-17T22:35:46",
+   "elapsed": 5.0,
+   "fp": "p14 f0 w0 s0 l0 h2e06d921",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\02_place_LSE.png",
+   "export": null
+  },
+  "02_place_LDO": {
+   "status": "done",
+   "at": "2026-12-17T22:35:51",
+   "elapsed": 5.2,
+   "fp": "p17 f0 w0 s0 l0 h85e99237",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\02_place_LDO.png",
+   "export": null
+  },
+  "02_place_DECOUPLING": {
+   "status": "done",
+   "at": "2026-12-17T22:35:57",
+   "elapsed": 6.2,
+   "fp": "p25 f0 w0 s0 l0 h8995d16e",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\02_place_DECOUPLING.png",
+   "export": null
+  },
+  "02_place_SWD": {
+   "status": "done",
+   "at": "2026-12-17T22:36:03",
+   "elapsed": 5.3,
+   "fp": "p26 f0 w0 s0 l0 h8f9a765c",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\02_place_SWD.png",
+   "export": null
+  },
+  "02_place_PWR_IN": {
+   "status": "done",
+   "at": "2026-12-17T22:36:08",
+   "elapsed": 5.4,
+   "fp": "p27 f0 w0 s0 l0 hf040e170",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\02_place_PWR_IN.png",
+   "export": null
+  },
+  "03_route_HSE_00_w": {
+   "status": "done",
+   "at": "2026-12-17T22:36:18",
+   "elapsed": 10.1,
+   "fp": "p27 f0 w2 s11 l2 h1f81b7e6",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_HSE_00_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 4,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 0,
+    "wires": 2,
+    "segs": 11,
+    "labels": 2
+   }
+  },
+  "03_route_HSE_01_w": {
+   "status": "done",
+   "at": "2026-12-17T22:36:33",
+   "elapsed": 15.1,
+   "fp": "p27 f0 w6 s18 l2 hb6e696ee",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_HSE_01_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 4,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 0,
+    "wires": 6,
+    "segs": 18,
+    "labels": 2
+   }
+  },
+  "03_route_HSE_02_f": {
+   "status": "done",
+   "at": "2026-12-17T22:36:45",
+   "elapsed": 11.9,
+   "fp": "p27 f2 w6 s18 l2 h52840a43",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_HSE_02_f.png",
+   "export": null,
+   "kind": "flags",
+   "created": 2,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 2,
+    "wires": 6,
+    "segs": 18,
+    "labels": 2
+   }
+  },
+  "03_route_HSE_03_f": {
+   "status": "done",
+   "at": "2026-12-17T22:36:54",
+   "elapsed": 9.0,
+   "fp": "p27 f4 w6 s18 l2 hb6e9c40f",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_HSE_03_f.png",
+   "export": null,
+   "kind": "flags",
+   "created": 2,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 4,
+    "wires": 6,
+    "segs": 18,
+    "labels": 2
+   }
+  },
+  "03_check_HSE": {
+   "status": "done",
+   "at": "2026-12-17T22:36:59",
+   "elapsed": 4.3,
+   "fp": "p27 f4 w6 s18 l2 hb6e9c40f",
+   "shot": null,
+   "export": null,
+   "block": "HSE",
+   "checked": 10
+  },
+  "03_route_VCAP_00_w": {
+   "status": "done",
+   "at": "2026-12-17T22:37:05",
+   "elapsed": 6.4,
+   "fp": "p27 f4 w10 s26 l4 hcae8d4c4",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_VCAP_00_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 4,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 4,
+    "wires": 10,
+    "segs": 26,
+    "labels": 4
+   }
+  },
+  "03_route_VCAP_01_f": {
+   "status": "done",
+   "at": "2026-12-17T22:37:13",
+   "elapsed": 7.7,
+   "fp": "p27 f6 w10 s26 l4 h266acd06",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_VCAP_01_f.png",
+   "export": null,
+   "kind": "flags",
+   "created": 2,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 6,
+    "wires": 10,
+    "segs": 26,
+    "labels": 4
+   }
+  },
+  "03_check_VCAP": {
+   "status": "done",
+   "at": "2026-12-17T22:37:17",
+   "elapsed": 4.1,
+   "fp": "p27 f6 w10 s26 l4 h266acd06",
+   "shot": null,
+   "export": null,
+   "block": "VCAP",
+   "checked": 6
+  },
+  "03_route_RESET_00_w": {
+   "status": "done",
+   "at": "2026-12-17T22:37:23",
+   "elapsed": 6.0,
+   "fp": "p27 f6 w12 s32 l5 h4b2f844e",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_RESET_00_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 3,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 6,
+    "wires": 12,
+    "segs": 32,
+    "labels": 5
+   }
+  },
+  "03_route_RESET_01_f": {
+   "status": "done",
+   "at": "2026-12-17T22:37:29",
+   "elapsed": 5.7,
+   "fp": "p27 f7 w12 s32 l5 h57420625",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_RESET_01_f.png",
+   "export": null,
+   "kind": "flags",
+   "created": 1,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 7,
+    "wires": 12,
+    "segs": 32,
+    "labels": 5
+   }
+  },
+  "03_route_RESET_02_l": {
+   "status": "done",
+   "at": "2026-12-17T22:37:35",
+   "elapsed": 6.3,
+   "fp": "p27 f7 w13 s33 l6 h36447bae",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_RESET_02_l.png",
+   "export": null,
+   "kind": "labels",
+   "created": 1,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 7,
+    "wires": 13,
+    "segs": 33,
+    "labels": 6
+   }
+  },
+  "03_check_RESET": {
+   "status": "done",
+   "at": "2026-12-17T22:37:39",
+   "elapsed": 4.5,
+   "fp": "p27 f7 w13 s33 l6 h36447bae",
+   "shot": null,
+   "export": null,
+   "block": "RESET",
+   "checked": 5
+  },
+  "03_route_BOOT_00_w": {
+   "status": "done",
+   "at": "2026-12-17T22:37:46",
+   "elapsed": 6.0,
+   "fp": "p27 f7 w15 s38 l7 h77565bba",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_BOOT_00_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 2,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 7,
+    "wires": 15,
+    "segs": 38,
+    "labels": 7
+   }
+  },
+  "03_route_BOOT_01_f": {
+   "status": "done",
+   "at": "2026-12-17T22:37:51",
+   "elapsed": 5.5,
+   "fp": "p27 f8 w15 s38 l7 ha66a2adc",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_BOOT_01_f.png",
+   "export": null,
+   "kind": "flags",
+   "created": 1,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 8,
+    "wires": 15,
+    "segs": 38,
+    "labels": 7
+   }
+  },
+  "03_check_BOOT": {
+   "status": "done",
+   "at": "2026-12-17T22:37:55",
+   "elapsed": 3.8,
+   "fp": "p27 f8 w15 s38 l7 ha66a2adc",
+   "shot": null,
+   "export": null,
+   "block": "BOOT",
+   "checked": 3
+  },
+  "03_route_LED_00_w": {
+   "status": "done",
+   "at": "2026-12-17T22:38:01",
+   "elapsed": 6.6,
+   "fp": "p27 f8 w17 s41 l8 h8c23dfb3",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_LED_00_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 2,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 8,
+    "wires": 17,
+    "segs": 41,
+    "labels": 8
+   }
+  },
+  "03_route_LED_01_f": {
+   "status": "done",
+   "at": "2026-12-17T22:38:08",
+   "elapsed": 6.1,
+   "fp": "p27 f9 w17 s41 l8 hfb4573ee",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_LED_01_f.png",
+   "export": null,
+   "kind": "flags",
+   "created": 1,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 9,
+    "wires": 17,
+    "segs": 41,
+    "labels": 8
+   }
+  },
+  "03_route_LED_02_l": {
+   "status": "done",
+   "at": "2026-12-17T22:38:14",
+   "elapsed": 6.1,
+   "fp": "p27 f9 w18 s42 l9 hcb99e01b",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_LED_02_l.png",
+   "export": null,
+   "kind": "labels",
+   "created": 1,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 9,
+    "wires": 18,
+    "segs": 42,
+    "labels": 9
+   }
+  },
+  "03_check_LED": {
+   "status": "done",
+   "at": "2026-12-17T22:38:18",
+   "elapsed": 4.3,
+   "fp": "p27 f9 w18 s42 l9 hcb99e01b",
+   "shot": null,
+   "export": null,
+   "block": "LED",
+   "checked": 4
+  },
+  "03_route_LSE_00_w": {
+   "status": "done",
+   "at": "2026-12-17T22:38:25",
+   "elapsed": 6.7,
+   "fp": "p27 f9 w20 s50 l11 h5c16bef4",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_LSE_00_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 4,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 9,
+    "wires": 20,
+    "segs": 50,
+    "labels": 11
+   }
+  },
+  "03_route_LSE_01_w": {
+   "status": "done",
+   "at": "2026-12-17T22:38:31",
+   "elapsed": 6.4,
+   "fp": "p27 f9 w22 s53 l11 h5727e47d",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_LSE_01_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 2,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 9,
+    "wires": 22,
+    "segs": 53,
+    "labels": 11
+   }
+  },
+  "03_route_LSE_02_f": {
+   "status": "done",
+   "at": "2026-12-17T22:38:37",
+   "elapsed": 6.1,
+   "fp": "p27 f11 w22 s53 l11 h10b8fb90",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_LSE_02_f.png",
+   "export": null,
+   "kind": "flags",
+   "created": 2,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 11,
+    "wires": 22,
+    "segs": 53,
+    "labels": 11
+   }
+  },
+  "03_check_LSE": {
+   "status": "done",
+   "at": "2026-12-17T22:38:42",
+   "elapsed": 4.3,
+   "fp": "p27 f11 w22 s53 l11 h10b8fb90",
+   "shot": null,
+   "export": null,
+   "block": "LSE",
+   "checked": 8
+  },
+  "03_route_LDO_00_w": {
+   "status": "done",
+   "at": "2026-12-17T22:38:49",
+   "elapsed": 7.0,
+   "fp": "p27 f11 w26 s61 l13 h8cbd088a",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_LDO_00_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 4,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 11,
+    "wires": 26,
+    "segs": 61,
+    "labels": 13
+   }
+  },
+  "03_route_LDO_01_w": {
+   "status": "done",
+   "at": "2026-12-17T22:38:58",
+   "elapsed": 9.5,
+   "fp": "p27 f11 w27 s63 l13 h19a44bba",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_LDO_01_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 1,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 11,
+    "wires": 27,
+    "segs": 63,
+    "labels": 13
+   }
+  },
+  "03_route_LDO_02_f": {
+   "status": "done",
+   "at": "2026-12-17T22:39:04",
+   "elapsed": 5.6,
+   "fp": "p27 f13 w27 s63 l13 hbef7fe33",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_LDO_02_f.png",
+   "export": null,
+   "kind": "flags",
+   "created": 2,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 13,
+    "wires": 27,
+    "segs": 63,
+    "labels": 13
+   }
+  },
+  "03_route_LDO_03_f": {
+   "status": "done",
+   "at": "2026-12-17T22:39:10",
+   "elapsed": 6.0,
+   "fp": "p27 f14 w27 s63 l13 h5ab69bc1",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_LDO_03_f.png",
+   "export": null,
+   "kind": "flags",
+   "created": 1,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 14,
+    "wires": 27,
+    "segs": 63,
+    "labels": 13
+   }
+  },
+  "03_route_LDO_04_l": {
+   "status": "done",
+   "at": "2026-12-17T22:39:16",
+   "elapsed": 6.1,
+   "fp": "p27 f14 w28 s64 l14 hcaac0ad3",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_LDO_04_l.png",
+   "export": null,
+   "kind": "labels",
+   "created": 1,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 14,
+    "wires": 28,
+    "segs": 64,
+    "labels": 14
+   }
+  },
+  "03_check_LDO": {
+   "status": "done",
+   "at": "2026-12-17T22:39:20",
+   "elapsed": 4.1,
+   "fp": "p27 f14 w28 s64 l14 hcaac0ad3",
+   "shot": null,
+   "export": null,
+   "block": "LDO",
+   "checked": 8
+  },
+  "03_route_DECOUPLING_00_w": {
+   "status": "done",
+   "at": "2026-12-17T22:39:27",
+   "elapsed": 6.7,
+   "fp": "p27 f14 w29 s70 l15 h518b3944",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_DECOUPLING_00_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 4,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 14,
+    "wires": 29,
+    "segs": 70,
+    "labels": 15
+   }
+  },
+  "03_route_DECOUPLING_01_w": {
+   "status": "done",
+   "at": "2026-12-17T22:39:33",
+   "elapsed": 6.5,
+   "fp": "p27 f14 w29 s78 l15 h4e2cacc8",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_DECOUPLING_01_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 4,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 14,
+    "wires": 29,
+    "segs": 78,
+    "labels": 15
+   }
+  },
+  "03_route_DECOUPLING_02_w": {
+   "status": "done",
+   "at": "2026-12-17T22:39:39",
+   "elapsed": 6.2,
+   "fp": "p27 f14 w29 s85 l15 h1f31ce5",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_DECOUPLING_02_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 4,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 14,
+    "wires": 29,
+    "segs": 85,
+    "labels": 15
+   }
+  },
+  "03_route_DECOUPLING_03_w": {
+   "status": "done",
+   "at": "2026-12-17T22:39:46",
+   "elapsed": 6.4,
+   "fp": "p27 f14 w29 s92 l15 h75699c7c",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_DECOUPLING_03_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 4,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 14,
+    "wires": 29,
+    "segs": 92,
+    "labels": 15
+   }
+  },
+  "03_route_DECOUPLING_04_w": {
+   "status": "done",
+   "at": "2026-12-17T22:39:52",
+   "elapsed": 6.6,
+   "fp": "p27 f14 w30 s98 l15 hebfbac7a",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_DECOUPLING_04_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 4,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 14,
+    "wires": 30,
+    "segs": 98,
+    "labels": 15
+   }
+  },
+  "03_route_DECOUPLING_05_w": {
+   "status": "done",
+   "at": "2026-12-17T22:39:59",
+   "elapsed": 6.9,
+   "fp": "p27 f14 w30 s106 l15 h664acac6",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_DECOUPLING_05_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 4,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 14,
+    "wires": 30,
+    "segs": 106,
+    "labels": 15
+   }
+  },
+  "03_route_DECOUPLING_06_w": {
+   "status": "done",
+   "at": "2026-12-17T22:40:06",
+   "elapsed": 6.8,
+   "fp": "p27 f14 w30 s108 l15 h102a42bc",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_DECOUPLING_06_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 1,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 14,
+    "wires": 30,
+    "segs": 108,
+    "labels": 15
+   }
+  },
+  "03_route_DECOUPLING_07_f": {
+   "status": "done",
+   "at": "2026-12-17T22:40:13",
+   "elapsed": 6.4,
+   "fp": "p27 f15 w30 s108 l15 h243421b8",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_DECOUPLING_07_f.png",
+   "export": null,
+   "kind": "flags",
+   "created": 1,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 15,
+    "wires": 30,
+    "segs": 108,
+    "labels": 15
+   }
+  },
+  "03_route_DECOUPLING_08_l": {
+   "status": "done",
+   "at": "2026-12-17T22:40:19",
+   "elapsed": 6.7,
+   "fp": "p27 f15 w32 s110 l17 h84300bcd",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_DECOUPLING_08_l.png",
+   "export": null,
+   "kind": "labels",
+   "created": 2,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 15,
+    "wires": 32,
+    "segs": 110,
+    "labels": 17
+   }
+  },
+  "03_check_DECOUPLING": {
+   "status": "done",
+   "at": "2026-12-17T22:40:24",
+   "elapsed": 4.8,
+   "fp": "p27 f15 w32 s110 l17 h84300bcd",
+   "shot": null,
+   "export": null,
+   "block": "DECOUPLING",
+   "checked": 25
+  },
+  "03_route_SWD_00_w": {
+   "status": "done",
+   "at": "2026-12-17T22:40:31",
+   "elapsed": 6.8,
+   "fp": "p27 f15 w33 s111 l17 hac7bece",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_SWD_00_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 1,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 15,
+    "wires": 33,
+    "segs": 111,
+    "labels": 17
+   }
+  },
+  "03_route_SWD_01_f": {
+   "status": "done",
+   "at": "2026-12-17T22:40:37",
+   "elapsed": 6.3,
+   "fp": "p27 f16 w33 s111 l17 hdc570492",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_SWD_01_f.png",
+   "export": null,
+   "kind": "flags",
+   "created": 1,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 16,
+    "wires": 33,
+    "segs": 111,
+    "labels": 17
+   }
+  },
+  "03_route_SWD_02_l": {
+   "status": "done",
+   "at": "2026-12-17T22:40:45",
+   "elapsed": 7.4,
+   "fp": "p27 f16 w35 s113 l19 h94a4a3fd",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_SWD_02_l.png",
+   "export": null,
+   "kind": "labels",
+   "created": 2,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 16,
+    "wires": 35,
+    "segs": 113,
+    "labels": 19
+   }
+  },
+  "03_route_SWD_03_l": {
+   "status": "done",
+   "at": "2026-12-17T22:40:51",
+   "elapsed": 6.9,
+   "fp": "p27 f16 w37 s115 l21 hedc159a8",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_SWD_03_l.png",
+   "export": null,
+   "kind": "labels",
+   "created": 2,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 16,
+    "wires": 37,
+    "segs": 115,
+    "labels": 21
+   }
+  },
+  "03_route_SWD_04_l": {
+   "status": "done",
+   "at": "2026-12-17T22:40:58",
+   "elapsed": 6.8,
+   "fp": "p27 f16 w38 s116 l22 h312fd1fc",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_SWD_04_l.png",
+   "export": null,
+   "kind": "labels",
+   "created": 1,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 16,
+    "wires": 38,
+    "segs": 116,
+    "labels": 22
+   }
+  },
+  "03_check_SWD": {
+   "status": "done",
+   "at": "2026-12-17T22:41:04",
+   "elapsed": 5.4,
+   "fp": "p27 f16 w38 s116 l22 h312fd1fc",
+   "shot": null,
+   "export": null,
+   "block": "SWD",
+   "checked": 6
+  },
+  "03_route_PWR_IN_00_w": {
+   "status": "done",
+   "at": "2026-12-17T22:41:12",
+   "elapsed": 8.7,
+   "fp": "p27 f16 w39 s120 l22 haef440c8",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_PWR_IN_00_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 3,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 16,
+    "wires": 39,
+    "segs": 120,
+    "labels": 22
+   }
+  },
+  "03_route_PWR_IN_01_f": {
+   "status": "done",
+   "at": "2026-12-17T22:41:21",
+   "elapsed": 8.3,
+   "fp": "p27 f17 w39 s120 l22 hc80659dd",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_PWR_IN_01_f.png",
+   "export": null,
+   "kind": "flags",
+   "created": 1,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 17,
+    "wires": 39,
+    "segs": 120,
+    "labels": 22
+   }
+  },
+  "03_route_PWR_IN_02_l": {
+   "status": "done",
+   "at": "2026-12-17T22:41:31",
+   "elapsed": 10.0,
+   "fp": "p27 f17 w41 s122 l24 he867a288",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_PWR_IN_02_l.png",
+   "export": null,
+   "kind": "labels",
+   "created": 2,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 17,
+    "wires": 41,
+    "segs": 122,
+    "labels": 24
+   }
+  },
+  "03_check_PWR_IN": {
+   "status": "done",
+   "at": "2026-12-17T22:41:38",
+   "elapsed": 7.6,
+   "fp": "p27 f17 w41 s122 l24 he867a288",
+   "shot": null,
+   "export": null,
+   "block": "PWR_IN",
+   "checked": 4
+  },
+  "03_route_MCU_VSS_00_w": {
+   "status": "done",
+   "at": "2026-12-17T22:41:53",
+   "elapsed": 14.6,
+   "fp": "p27 f17 w42 s128 l24 ha7038c0a",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_MCU_VSS_00_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 4,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 17,
+    "wires": 42,
+    "segs": 128,
+    "labels": 24
+   }
+  },
+  "03_route_MCU_VSS_01_w": {
+   "status": "done",
+   "at": "2026-12-17T22:42:12",
+   "elapsed": 18.7,
+   "fp": "p27 f17 w42 s132 l24 h2bbd5ee2",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_MCU_VSS_01_w.png",
+   "export": null,
+   "kind": "wires",
+   "created": 2,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 17,
+    "wires": 42,
+    "segs": 132,
+    "labels": 24
+   }
+  },
+  "03_route_MCU_VSS_02_f": {
+   "status": "done",
+   "at": "2026-12-17T22:42:35",
+   "elapsed": 22.9,
+   "fp": "p27 f18 w42 s132 l24 h88c9325f",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\03_route_MCU_VSS_02_f.png",
+   "export": null,
+   "kind": "flags",
+   "created": 1,
+   "skipped": 0,
+   "counts": {
+    "parts": 27,
+    "flags": 18,
+    "wires": 42,
+    "segs": 132,
+    "labels": 24
+   }
+  },
+  "03_check_MCU_VSS": {
+   "status": "done",
+   "at": "2026-12-17T22:42:49",
+   "elapsed": 14.1,
+   "fp": "p27 f18 w42 s132 l24 h88c9325f",
+   "shot": null,
+   "export": null,
+   "block": "MCU_VSS",
+   "checked": 5
+  },
+  "04_nc_00": {
+   "status": "done",
+   "at": "2026-12-17T22:43:03",
+   "elapsed": 14.1,
+   "fp": "p27 f18 w42 s132 l24 h88c9325f",
+   "shot": null,
+   "export": null,
+   "done": 16,
+   "skipped": 0,
+   "ncCount": 16
+  },
+  "04_nc_01": {
+   "status": "done",
+   "at": "2026-12-17T22:43:21",
+   "elapsed": 17.9,
+   "fp": "p27 f18 w42 s132 l24 h88c9325f",
+   "shot": null,
+   "export": null,
+   "done": 16,
+   "skipped": 0,
+   "ncCount": 16
+  },
+  "04_nc_02": {
+   "status": "done",
+   "at": "2026-12-17T22:43:39",
+   "elapsed": 18.2,
+   "fp": "p27 f18 w42 s132 l24 h88c9325f",
+   "shot": null,
+   "export": null,
+   "done": 16,
+   "skipped": 0,
+   "ncCount": 16
+  },
+  "04_nc_03": {
+   "status": "done",
+   "at": "2026-12-17T22:43:46",
+   "elapsed": 6.6,
+   "fp": "p27 f18 w42 s132 l24 h88c9325f",
+   "shot": null,
+   "export": null,
+   "done": 16,
+   "skipped": 0,
+   "ncCount": 16
+  },
+  "04_nc_04": {
+   "status": "done",
+   "at": "2026-12-17T22:43:50",
+   "elapsed": 4.6,
+   "fp": "p27 f18 w42 s132 l24 h88c9325f",
+   "shot": null,
+   "export": null,
+   "done": 12,
+   "skipped": 0,
+   "ncCount": 12
+  },
+  "04_attr_00": {
+   "status": "done",
+   "at": "2026-12-17T22:43:57",
+   "elapsed": 6.4,
+   "fp": "p27 f18 w42 s132 l24 h88c9325f",
+   "shot": null,
+   "export": null,
+   "changed": 15,
+   "skipped": 0,
+   "noValue": [
+    "U1"
+   ]
+  },
+  "04_attr_01": {
+   "status": "done",
+   "at": "2026-12-17T22:44:02",
+   "elapsed": 5.7,
+   "fp": "p27 f18 w42 s132 l24 h88c9325f",
+   "shot": null,
+   "export": null,
+   "changed": 13,
+   "skipped": 0,
+   "noValue": [
+    "D1",
+    "J1",
+    "J2"
+   ]
+  },
+  "04_attr_02": {
+   "status": "done",
+   "at": "2026-12-17T22:44:08",
+   "elapsed": 5.5,
+   "fp": "p27 f18 w42 s132 l24 h88c9325f",
+   "shot": null,
+   "export": null,
+   "changed": 14,
+   "skipped": 1,
+   "noValue": [
+    "U2"
+   ]
+  },
+  "04_attr_03": {
+   "status": "done",
+   "at": "2026-12-17T22:44:12",
+   "elapsed": 4.4,
+   "fp": "p27 f18 w42 s132 l24 h88c9325f",
+   "shot": null,
+   "export": null,
+   "changed": 6,
+   "skipped": 0,
+   "noValue": []
+  },
+  "05_final_read": {
+   "status": "done",
+   "at": "2026-12-17T22:44:25",
+   "elapsed": 13.1,
+   "fp": "p27 f18 w42 s132 l24 h88c9325f",
+   "shot": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\05_final_read.png",
+   "export": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\05_final_export.png"
+  }
+ },
+ "attempts": 0,
+ "open": {
+  "at": "2026-12-17T22:34:44",
+  "fp": "p27 f18 w42 s132 l24 h88c9325f",
+  "counts": {
+   "parts": 27,
+   "flags": 18,
+   "wires": 42,
+   "segs": 132,
+   "labels": 24
+  }
+ },
+ "lastFp": "p27 f18 w42 s132 l24 h88c9325f",
+ "finalExport": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\05_final_export.png",
+ "gateStatus": "PASS",
+ "gateAt": "2026-12-17T22:44:26"
+}

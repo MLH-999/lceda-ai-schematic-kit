@@ -1,0 +1,37 @@
+{
+ "at": "2026-12-17T22:33:46",
+ "executorVersion": "3.0.0",
+ "session": "ebb9e7b8-a7cd-455a-89c0-b8d2e88dc4b3",
+ "boards": [
+  "f407",
+  "tps"
+ ],
+ "gates": {
+  "f407": {
+   "status": "FAIL",
+   "drawing_gate_pass": false,
+   "selection_status": null,
+   "selection_blocked": null,
+   "planHash": null,
+   "errorCode": "EXECUTION_FAIL",
+   "failedStage": "",
+   "failedMessage": "'NoneType' object does not support item assignment"
+  },
+  "tps": {
+   "status": "FAIL",
+   "drawing_gate_pass": false,
+   "selection_status": null,
+   "selection_blocked": null,
+   "planHash": null,
+   "errorCode": "EXECUTION_FAIL",
+   "failedStage": "",
+   "failedMessage": "'NoneType' object does not support item assignment"
+  }
+ },
+ "drawing_pass": false,
+ "status": "FAIL",
+ "errorCodes": [
+  "EXECUTION_FAIL",
+  "EXECUTION_FAIL"
+ ]
+}

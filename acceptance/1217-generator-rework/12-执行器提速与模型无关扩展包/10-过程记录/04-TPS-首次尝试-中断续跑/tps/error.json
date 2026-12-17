@@ -1,0 +1,6 @@
+{
+ "code": "DRC_LINT_FAIL",
+ "message": "unexpected DRC={'SHOWFLOATING': 1} lint={'ORPHAN-WIRE': 1} after 03_route_SW_VOUT_01_w",
+ "stage": "03_route_SW_VOUT_01_w",
+ "at": "2026-12-17T21:53:41"
+}

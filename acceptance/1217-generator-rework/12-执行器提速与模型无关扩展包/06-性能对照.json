@@ -1,0 +1,157 @@
+{
+ "f407": {
+  "v3": {
+   "wallSec": 586.7,
+   "invokes": 77,
+   "timeouts": 0,
+   "recoveries": 0,
+   "skippedStages": 0,
+   "attempts": 0,
+   "fresh": true,
+   "stages": 76,
+   "categorySec": {
+    "clear": 27.8,
+    "place": 55.9,
+    "route": 338.5,
+    "blockcheck": 61.3,
+    "nc": 61.4,
+    "attr": 22.0,
+    "final": 13.1
+   },
+   "categoryCount": {
+    "clear": 2,
+    "place": 11,
+    "route": 42,
+    "blockcheck": 11,
+    "nc": 5,
+    "attr": 4,
+    "final": 1
+   },
+   "gateStatus": "PASS",
+   "drawingGatePass": true,
+   "checksOk": 17,
+   "checksTotal": 17,
+   "selectionBlocked": []
+  },
+  "noopResume": {
+   "wallSec": 19.9,
+   "invokes": 1,
+   "skippedStages": 74,
+   "timeouts": 0
+  }
+ },
+ "tps": {
+  "v3": {
+   "wallSec": 326.0,
+   "invokes": 39,
+   "timeouts": 0,
+   "recoveries": 0,
+   "skippedStages": 0,
+   "attempts": 0,
+   "fresh": true,
+   "stages": 38,
+   "categorySec": {
+    "clear": 16.6,
+    "place": 39.4,
+    "route": 165.7,
+    "blockcheck": 43.0,
+    "nc": 10.1,
+    "attr": 22.2,
+    "final": 20.9
+   },
+   "categoryCount": {
+    "clear": 2,
+    "place": 8,
+    "route": 17,
+    "blockcheck": 7,
+    "nc": 1,
+    "attr": 2,
+    "final": 1
+   },
+   "gateStatus": "PASS_WITH_BLOCKED",
+   "drawingGatePass": true,
+   "checksOk": 17,
+   "checksTotal": 17,
+   "selectionBlocked": [
+    "VIN_RANGE",
+    "L_DCR",
+    "L_COPPER_LOSS",
+    "COUT_EFFECTIVE",
+    "VOUT_RIPPLE",
+    "COUT_RIPPLE_CURRENT",
+    "CIN_EFFECTIVE"
+   ]
+  },
+  "noopResume": {
+   "wallSec": 13.6,
+   "invokes": 1,
+   "skippedStages": 36,
+   "timeouts": 0
+  }
+ },
+ "v2Baseline": {
+  "note": "v2 = 1217_final_clean_repro（第 3 轮 canonical，executor v2：每批 close/open + 单一大 invoke）。TPS 为完整 fresh 一轮（20:12:42→20:26:39）；F407 的 v2 fresh 从未跑完（DECOUPLING 420s 超时 ×2），故 F407 只取同口径「清空→放置→布线到 LDO 检查完」的 19:13:09→19:26:52 段（823s）。",
+  "tpsCompleteFresh": {
+   "wallSec": 837,
+   "stageSumSec": 837.6,
+   "categorySec": {
+    "open": 11.7,
+    "clear": 174.6,
+    "place": 140.5,
+    "route": 193.9,
+    "ncattr": 298.0,
+    "final": 18.9
+   },
+   "categoryCount": {
+    "open": 1,
+    "clear": 7,
+    "place": 8,
+    "route": 7,
+    "ncattr": 1,
+    "final": 1
+   }
+  },
+  "f407SameScopeClearToLDO": {
+   "wallSec": 823,
+   "stageSumSec": 823.2,
+   "categorySec": {
+    "open": 14.4,
+    "clear": 291.9,
+    "place": 254.0,
+    "route": 262.9
+   },
+   "stageCount": 32,
+   "note": "v2 F407 fresh 在 03_route_DECOUPLING 超时（19:33:53），此后靠重启会话/续跑/小 invoke 补线才到 PASS（19:13:09→20:12:34，3565s，含 2 次 420s 超时、1 次 600s 超时、手工补线）"
+  },
+  "v2StageAverages": {
+   "placeBatchSec": "22–25",
+   "routeBatchSec": "25–30",
+   "ncAttrSec": "TPS 298s（1 invoke）/ F407 600s 超时（1 invoke）",
+   "finalSec": "19–25"
+  },
+  "v3StageAverages": {
+   "f407": {
+    "place": 5.1,
+    "route": 8.1,
+    "blockCheck": 5.6,
+    "ncBatch": 12.3,
+    "attrBatch": 5.5,
+    "final": 13.1
+   },
+   "tps": {
+    "place": 4.9,
+    "route": 9.7,
+    "blockCheck": 6.1,
+    "ncBatch": 10.1,
+    "attrBatch": 11.1,
+    "final": 20.9
+   }
+  },
+  "speedup": {
+   "tpsCompleteFresh": 2.57,
+   "f407SameScopeClearToLDO": 2.93,
+   "note": "TPS 837s → 326s ≈ 2.6×；F407 同口径 823s → 281s ≈ 2.9×。v2 的 F407 还没算超时后的补救时间。"
+  }
+ },
+ "v3F407ClearToLDOWallSec": 281.0
+}

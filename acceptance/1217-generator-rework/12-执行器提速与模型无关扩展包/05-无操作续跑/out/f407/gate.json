@@ -1,0 +1,99 @@
+{
+ "board": "F407",
+ "status": "PASS",
+ "drawing_gate_pass": true,
+ "selection_blocked": [],
+ "selection_status": "NOT_CHECKED",
+ "checks": [
+  {
+   "name": "plan_hash_matches_build_input",
+   "ok": true,
+   "detail": "planHash=d3efab450f8c2b62"
+  },
+  {
+   "name": "parts_count",
+   "ok": true,
+   "detail": "27/27"
+  },
+  {
+   "name": "parts_coords_rot_match_plan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "flags_count",
+   "ok": true,
+   "detail": "18/18"
+  },
+  {
+   "name": "flags_anchors_match_plan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "labels_match_plan",
+   "ok": true,
+   "detail": "plan_labels=12 rb_name_on_wire=24 bad=[]"
+  },
+  {
+   "name": "wires_cover_plan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wire_total_length_match",
+   "ok": true,
+   "detail": "plan=5190 rb=5190"
+  },
+  {
+   "name": "nc_list_matches_plan",
+   "ok": true,
+   "detail": "plan=76 rb=76 diff=[]"
+  },
+  {
+   "name": "attrs_name_eq_value_hidden_value_shown",
+   "ok": true,
+   "detail": " | no-Value-attr parts (Name hidden only): D1,J1,J2,U1,U2"
+  },
+  {
+   "name": "netlist_diff_zero",
+   "ok": true,
+   "detail": "diffs=0 []"
+  },
+  {
+   "name": "drc_zero",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "lint_zero",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "text_bbox_overlap_zero",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "final_screenshot_exists",
+   "ok": true,
+   "detail": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\05_final_export.png (510411 bytes)"
+  },
+  {
+   "name": "final_screenshot_nonblank",
+   "ok": true,
+   "detail": "final screenshot variance/pixels non-blank: True"
+  },
+  {
+   "name": "batch_screenshots_exist",
+   "ok": true,
+   "detail": "n=54"
+  }
+ ],
+ "planHash": "d3efab450f8c2b62760f6f2e95d77b020970aad7de3c57974a00c884084d087d",
+ "executorVersion": "3.0.0",
+ "at": "2026-12-17T22:50:29",
+ "finalExport": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\1217生成器改造验收\\12-执行器提速与模型无关扩展包\\_final_fresh_out\\f407\\shots\\05_final_export.png",
+ "finalNonblank": true
+}

@@ -1,0 +1,96 @@
+[2026-12-17T22:34:39] === board f407  planHash=d3efab450f8c2b62  executor=3.0.0  attempt=0  fresh=True ===
+[2026-12-17T22:34:44]   00_open: fp=p27 f18 w42 s132 l24 h88c9325f counts={'parts': 27, 'flags': 18, 'wires': 42, 'segs': 132, 'labels': 24}
+[2026-12-17T22:35:04]   clear batch 00: delW=42 delP=45 left wires=0 parts=0 (20.1s)
+[2026-12-17T22:35:12]   cleared: {"parts": 0, "flags": 0, "wires": 0, "fp": "p0 f0 w0 s0 l0 h13fe3a3b"}
+[2026-12-17T22:35:17]   place MCU            added=1 skipped=0 partsNow=1 fp=p1 f0 w0 s0 l0 hb7f23451 (4.6s)
+[2026-12-17T22:35:22]   place HSE            added=3 skipped=0 partsNow=4 fp=p4 f0 w0 s0 l0 h51306f87 (5.1s)
+[2026-12-17T22:35:26]   place VCAP           added=2 skipped=0 partsNow=6 fp=p6 f0 w0 s0 l0 h9a93072e (4.7s)
+[2026-12-17T22:35:31]   place RESET          added=2 skipped=0 partsNow=8 fp=p8 f0 w0 s0 l0 he1645c15 (4.8s)
+[2026-12-17T22:35:36]   place BOOT           added=1 skipped=0 partsNow=9 fp=p9 f0 w0 s0 l0 hb7355b3d (4.8s)
+[2026-12-17T22:35:41]   place LED            added=2 skipped=0 partsNow=11 fp=p11 f0 w0 s0 l0 hd8077e90 (4.8s)
+[2026-12-17T22:35:46]   place LSE            added=3 skipped=0 partsNow=14 fp=p14 f0 w0 s0 l0 h2e06d921 (5.0s)
+[2026-12-17T22:35:51]   place LDO            added=3 skipped=0 partsNow=17 fp=p17 f0 w0 s0 l0 h85e99237 (5.2s)
+[2026-12-17T22:35:57]   place DECOUPLING     added=8 skipped=0 partsNow=25 fp=p25 f0 w0 s0 l0 h8995d16e (6.2s)
+[2026-12-17T22:36:03]   place SWD            added=1 skipped=0 partsNow=26 fp=p26 f0 w0 s0 l0 h8f9a765c (5.3s)
+[2026-12-17T22:36:08]   place PWR_IN         added=1 skipped=0 partsNow=27 fp=p27 f0 w0 s0 l0 hf040e170 (5.4s)
+[2026-12-17T22:36:18]   route HSE                            kind=wires  created=4 skipped=0 | wires=2 segs=11 flags=0 labels=2 | DRC=7 lint=1 netcheck=6 | fp=p27 f0 w2 s11 l2 h1f81b7e6 (10.1s)
+[2026-12-17T22:36:33]   route HSE                            kind=wires  created=4 skipped=0 | wires=6 segs=18 flags=0 labels=2 | DRC=10 lint=5 netcheck=4 | fp=p27 f0 w6 s18 l2 hb6e696ee (15.1s)
+[2026-12-17T22:36:45]   route HSE                            kind=flags  created=2 skipped=0 | wires=6 segs=18 flags=2 labels=2 | DRC=8 lint=3 netcheck=0 | fp=p27 f2 w6 s18 l2 h52840a43 (11.9s)
+[2026-12-17T22:36:54]   route HSE                            kind=flags  created=2 skipped=0 | wires=6 segs=18 flags=4 labels=2 | DRC=6 lint=1 netcheck=0 | fp=p27 f4 w6 s18 l2 hb6e9c40f (9.0s)
+[2026-12-17T22:36:59]   check HSE            pins=10 mismatch=0 DRC=6 lint=1 (4.3s)
+[2026-12-17T22:37:05]   route VCAP                           kind=wires  created=4 skipped=0 | wires=10 segs=26 flags=4 labels=4 | DRC=8 lint=3 netcheck=6 | fp=p27 f4 w10 s26 l4 hcae8d4c4 (6.4s)
+[2026-12-17T22:37:13]   route VCAP                           kind=flags  created=2 skipped=0 | wires=10 segs=26 flags=6 labels=4 | DRC=6 lint=1 netcheck=0 | fp=p27 f6 w10 s26 l4 h266acd06 (7.7s)
+[2026-12-17T22:37:17]   check VCAP           pins=6 mismatch=0 DRC=6 lint=1 (4.1s)
+[2026-12-17T22:37:23]   route RESET                          kind=wires  created=3 skipped=0 | wires=12 segs=32 flags=6 labels=5 | DRC=7 lint=2 netcheck=4 | fp=p27 f6 w12 s32 l5 h4b2f844e (6.0s)
+[2026-12-17T22:37:29]   route RESET                          kind=flags  created=1 skipped=0 | wires=12 segs=32 flags=7 labels=5 | DRC=6 lint=1 netcheck=0 | fp=p27 f7 w12 s32 l5 h57420625 (5.7s)
+[2026-12-17T22:37:35]   route RESET                          kind=labels created=1 skipped=0 | wires=13 segs=33 flags=7 labels=6 | DRC=7 lint=1 netcheck=1 | fp=p27 f7 w13 s33 l6 h36447bae (6.3s)
+[2026-12-17T22:37:39]   check RESET          pins=5 mismatch=0 DRC=7 lint=1 (4.5s)
+[2026-12-17T22:37:46]   route BOOT                           kind=wires  created=2 skipped=0 | wires=15 segs=38 flags=7 labels=7 | DRC=8 lint=2 netcheck=3 | fp=p27 f7 w15 s38 l7 h77565bba (6.0s)
+[2026-12-17T22:37:51]   route BOOT                           kind=flags  created=1 skipped=0 | wires=15 segs=38 flags=8 labels=7 | DRC=7 lint=1 netcheck=0 | fp=p27 f8 w15 s38 l7 ha66a2adc (5.5s)
+[2026-12-17T22:37:55]   check BOOT           pins=3 mismatch=0 DRC=7 lint=1 (3.8s)
+[2026-12-17T22:38:01]   route LED                            kind=wires  created=2 skipped=0 | wires=17 segs=41 flags=8 labels=8 | DRC=8 lint=2 netcheck=3 | fp=p27 f8 w17 s41 l8 h8c23dfb3 (6.6s)
+[2026-12-17T22:38:08]   route LED                            kind=flags  created=1 skipped=0 | wires=17 segs=41 flags=9 labels=8 | DRC=7 lint=1 netcheck=0 | fp=p27 f9 w17 s41 l8 hfb4573ee (6.1s)
+[2026-12-17T22:38:14]   route LED                            kind=labels created=1 skipped=0 | wires=18 segs=42 flags=9 labels=9 | DRC=6 lint=1 netcheck=1 | fp=p27 f9 w18 s42 l9 hcb99e01b (6.1s)
+[2026-12-17T22:38:18]   check LED            pins=4 mismatch=0 DRC=6 lint=1 (4.3s)
+[2026-12-17T22:38:25]   route LSE                            kind=wires  created=4 skipped=0 | wires=20 segs=50 flags=9 labels=11 | DRC=6 lint=1 netcheck=6 | fp=p27 f9 w20 s50 l11 h5c16bef4 (6.7s)
+[2026-12-17T22:38:31]   route LSE                            kind=wires  created=2 skipped=0 | wires=22 segs=53 flags=9 labels=11 | DRC=8 lint=3 netcheck=2 | fp=p27 f9 w22 s53 l11 h5727e47d (6.4s)
+[2026-12-17T22:38:37]   route LSE                            kind=flags  created=2 skipped=0 | wires=22 segs=53 flags=11 labels=11 | DRC=6 lint=1 netcheck=0 | fp=p27 f11 w22 s53 l11 h10b8fb90 (6.1s)
+[2026-12-17T22:38:42]   check LSE            pins=8 mismatch=0 DRC=6 lint=1 (4.3s)
+[2026-12-17T22:38:49]   route LDO                            kind=wires  created=4 skipped=0 | wires=26 segs=61 flags=11 labels=13 | DRC=7 lint=3 netcheck=6 | fp=p27 f11 w26 s61 l13 h8cbd088a (7.0s)
+[2026-12-17T22:38:58]   route LDO                            kind=wires  created=1 skipped=0 | wires=27 segs=63 flags=11 labels=13 | DRC=8 lint=4 netcheck=1 | fp=p27 f11 w27 s63 l13 h19a44bba (9.5s)
+[2026-12-17T22:39:04]   route LDO                            kind=flags  created=2 skipped=0 | wires=27 segs=63 flags=13 labels=13 | DRC=6 lint=2 netcheck=0 | fp=p27 f13 w27 s63 l13 hbef7fe33 (5.6s)
+[2026-12-17T22:39:10]   route LDO                            kind=flags  created=1 skipped=0 | wires=27 segs=63 flags=14 labels=13 | DRC=5 lint=1 netcheck=0 | fp=p27 f14 w27 s63 l13 h5ab69bc1 (6.0s)
+[2026-12-17T22:39:16]   route LDO                            kind=labels created=1 skipped=0 | wires=28 segs=64 flags=14 labels=14 | DRC=5 lint=1 netcheck=1 | fp=p27 f14 w28 s64 l14 hcaac0ad3 (6.1s)
+[2026-12-17T22:39:20]   check LDO            pins=8 mismatch=0 DRC=5 lint=1 (4.1s)
+[2026-12-17T22:39:27]   route DECOUPLING                     kind=wires  created=4 skipped=0 | wires=29 segs=70 flags=14 labels=15 | DRC=5 lint=1 netcheck=3 | fp=p27 f14 w29 s70 l15 h518b3944 (6.7s)
+[2026-12-17T22:39:33]   route DECOUPLING                     kind=wires  created=4 skipped=0 | wires=29 segs=78 flags=14 labels=15 | DRC=5 lint=1 netcheck=4 | fp=p27 f14 w29 s78 l15 h4e2cacc8 (6.5s)
+[2026-12-17T22:39:39]   route DECOUPLING                     kind=wires  created=4 skipped=0 | wires=29 segs=85 flags=14 labels=15 | DRC=5 lint=1 netcheck=4 | fp=p27 f14 w29 s85 l15 h1f31ce5 (6.2s)
+[2026-12-17T22:39:46]   route DECOUPLING                     kind=wires  created=4 skipped=0 | wires=29 segs=92 flags=14 labels=15 | DRC=5 lint=1 netcheck=4 | fp=p27 f14 w29 s92 l15 h75699c7c (6.4s)
+[2026-12-17T22:39:52]   route DECOUPLING                     kind=wires  created=4 skipped=0 | wires=30 segs=98 flags=14 labels=15 | DRC=5 lint=2 netcheck=3 | fp=p27 f14 w30 s98 l15 hebfbac7a (6.6s)
+[2026-12-17T22:39:59]   route DECOUPLING                     kind=wires  created=4 skipped=0 | wires=30 segs=106 flags=14 labels=15 | DRC=5 lint=2 netcheck=4 | fp=p27 f14 w30 s106 l15 h664acac6 (6.9s)
+[2026-12-17T22:40:06]   route DECOUPLING                     kind=wires  created=1 skipped=0 | wires=30 segs=108 flags=14 labels=15 | DRC=5 lint=2 netcheck=1 | fp=p27 f14 w30 s108 l15 h102a42bc (6.8s)
+[2026-12-17T22:40:13]   route DECOUPLING                     kind=flags  created=1 skipped=0 | wires=30 segs=108 flags=15 labels=15 | DRC=5 lint=1 netcheck=0 | fp=p27 f15 w30 s108 l15 h243421b8 (6.4s)
+[2026-12-17T22:40:19]   route DECOUPLING                     kind=labels created=2 skipped=0 | wires=32 segs=110 flags=15 labels=17 | DRC=5 lint=1 netcheck=2 | fp=p27 f15 w32 s110 l17 h84300bcd (6.7s)
+[2026-12-17T22:40:24]   check DECOUPLING     pins=25 mismatch=0 DRC=5 lint=1 (4.8s)
+[2026-12-17T22:40:31]   route SWD                            kind=wires  created=1 skipped=0 | wires=33 segs=111 flags=15 labels=17 | DRC=5 lint=2 netcheck=1 | fp=p27 f15 w33 s111 l17 hac7bece (6.8s)
+[2026-12-17T22:40:37]   route SWD                            kind=flags  created=1 skipped=0 | wires=33 segs=111 flags=16 labels=17 | DRC=4 lint=1 netcheck=0 | fp=p27 f16 w33 s111 l17 hdc570492 (6.3s)
+[2026-12-17T22:40:45]   route SWD                            kind=labels created=2 skipped=0 | wires=35 segs=113 flags=16 labels=19 | DRC=6 lint=1 netcheck=2 | fp=p27 f16 w35 s113 l19 h94a4a3fd (7.4s)
+[2026-12-17T22:40:51]   route SWD                            kind=labels created=2 skipped=0 | wires=37 segs=115 flags=16 labels=21 | DRC=4 lint=1 netcheck=2 | fp=p27 f16 w37 s115 l21 hedc159a8 (6.9s)
+[2026-12-17T22:40:58]   route SWD                            kind=labels created=1 skipped=0 | wires=38 segs=116 flags=16 labels=22 | DRC=4 lint=1 netcheck=1 | fp=p27 f16 w38 s116 l22 h312fd1fc (6.8s)
+[2026-12-17T22:41:04]   check SWD            pins=6 mismatch=0 DRC=4 lint=1 (5.4s)
+[2026-12-17T22:41:12]   route PWR_IN                         kind=wires  created=3 skipped=0 | wires=39 segs=120 flags=16 labels=22 | DRC=4 lint=2 netcheck=2 | fp=p27 f16 w39 s120 l22 haef440c8 (8.7s)
+[2026-12-17T22:41:21]   route PWR_IN                         kind=flags  created=1 skipped=0 | wires=39 segs=120 flags=17 labels=22 | DRC=4 lint=1 netcheck=0 | fp=p27 f17 w39 s120 l22 hc80659dd (8.3s)
+[2026-12-17T22:41:31]   route PWR_IN                         kind=labels created=2 skipped=0 | wires=41 segs=122 flags=17 labels=24 | DRC=4 lint=1 netcheck=2 | fp=p27 f17 w41 s122 l24 he867a288 (10.0s)
+[2026-12-17T22:41:38]   check PWR_IN         pins=4 mismatch=0 DRC=4 lint=1 (7.6s)
+[2026-12-17T22:41:53]   route MCU_VSS                        kind=wires  created=4 skipped=0 | wires=42 segs=128 flags=17 labels=24 | DRC=4 lint=2 netcheck=3 | fp=p27 f17 w42 s128 l24 ha7038c0a (14.6s)
+[2026-12-17T22:42:12]   route MCU_VSS                        kind=wires  created=2 skipped=0 | wires=42 segs=132 flags=17 labels=24 | DRC=4 lint=2 netcheck=2 | fp=p27 f17 w42 s132 l24 h2bbd5ee2 (18.7s)
+[2026-12-17T22:42:35]   route MCU_VSS                        kind=flags  created=1 skipped=0 | wires=42 segs=132 flags=18 labels=24 | DRC=4 lint=1 netcheck=0 | fp=p27 f18 w42 s132 l24 h88c9325f (22.9s)
+[2026-12-17T22:42:49]   check MCU_VSS        pins=5 mismatch=0 DRC=4 lint=1 (14.1s)
+[2026-12-17T22:43:03]   nc  04_nc_00                 done=16 skipped=0 ncOk=16 fp=p27 f18 w42 s132 l24 h88c9325f (14.1s)
+[2026-12-17T22:43:21]   nc  04_nc_01                 done=16 skipped=0 ncOk=16 fp=p27 f18 w42 s132 l24 h88c9325f (17.9s)
+[2026-12-17T22:43:39]   nc  04_nc_02                 done=16 skipped=0 ncOk=16 fp=p27 f18 w42 s132 l24 h88c9325f (18.2s)
+[2026-12-17T22:43:46]   nc  04_nc_03                 done=16 skipped=0 ncOk=16 fp=p27 f18 w42 s132 l24 h88c9325f (6.6s)
+[2026-12-17T22:43:50]   nc  04_nc_04                 done=12 skipped=0 ncOk=12 fp=p27 f18 w42 s132 l24 h88c9325f (4.6s)
+[2026-12-17T22:43:57]   attr 04_attr_00              changed=15 skipped=0 noValue=['U1'] fp=p27 f18 w42 s132 l24 h88c9325f (6.4s)
+[2026-12-17T22:44:02]   attr 04_attr_01              changed=13 skipped=0 noValue=['D1', 'J1', 'J2'] fp=p27 f18 w42 s132 l24 h88c9325f (5.7s)
+[2026-12-17T22:44:08]   attr 04_attr_02              changed=14 skipped=1 noValue=['U2'] fp=p27 f18 w42 s132 l24 h88c9325f (5.5s)
+[2026-12-17T22:44:12]   attr 04_attr_03              changed=6 skipped=0 noValue=[] fp=p27 f18 w42 s132 l24 h88c9325f (4.4s)
+[2026-12-17T22:44:25]   final: parts=27 flags=18 wires=42 segs=132 labels=24 DRC=0 lint=0 texts=340 fp=p27 f18 w42 s132 l24 h88c9325f (13.1s)
+[2026-12-17T22:44:26] GATE PASS  drawing_pass=True  selection=NOT_CHECKED
+[2026-12-17T22:44:26]    PASS plan_hash_matches_build_input          planHash=d3efab450f8c2b62
+[2026-12-17T22:44:26]    PASS parts_count                            27/27
+[2026-12-17T22:44:26]    PASS parts_coords_rot_match_plan            
+[2026-12-17T22:44:26]    PASS flags_count                            18/18
+[2026-12-17T22:44:26]    PASS flags_anchors_match_plan               
+[2026-12-17T22:44:26]    PASS labels_match_plan                      plan_labels=12 rb_name_on_wire=24 bad=[]
+[2026-12-17T22:44:26]    PASS wires_cover_plan                       
+[2026-12-17T22:44:26]    PASS wire_total_length_match                plan=5190 rb=5190
+[2026-12-17T22:44:26]    PASS nc_list_matches_plan                   plan=76 rb=76 diff=[]
+[2026-12-17T22:44:26]    PASS attrs_name_eq_value_hidden_value_shown  | no-Value-attr parts (Name hidden only): D1,J1,J2,U1,U2
+[2026-12-17T22:44:26]    PASS netlist_diff_zero                      diffs=0 []
+[2026-12-17T22:44:26]    PASS drc_zero                               {}
+[2026-12-17T22:44:26]    PASS lint_zero                              {}
+[2026-12-17T22:44:26]    PASS text_bbox_overlap_zero                 []
+[2026-12-17T22:44:26]    PASS final_screenshot_exists                C:\Users\Administrator\Documents\deepseek-harness\default-workspace\1217生成器改造验收\12-执行器提速与模型无关扩展包\_final_fresh_out\f407\shots\05_final_export.png (510411 bytes)
+[2026-12-17T22:44:26]    PASS final_screenshot_nonblank              final screenshot variance/pixels non-blank: True
+[2026-12-17T22:44:26]    PASS batch_screenshots_exist                n=54

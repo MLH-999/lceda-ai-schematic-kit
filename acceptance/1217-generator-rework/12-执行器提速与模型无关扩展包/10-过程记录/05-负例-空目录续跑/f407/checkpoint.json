@@ -1,0 +1,22 @@
+{
+ "runId": "R20261217-223434",
+ "board": "f407",
+ "planHash": "d3efab450f8c2b62760f6f2e95d77b020970aad7de3c57974a00c884084d087d",
+ "executorVersion": "3.0.0",
+ "createdAt": "2026-12-17T22:34:34",
+ "updatedAt": "2026-12-17T22:34:34",
+ "status": "failed",
+ "cleared": false,
+ "clearedFp": null,
+ "order": [],
+ "stages": {},
+ "attempts": 0,
+ "error": {
+  "code": "STATE_CONFLICT",
+  "message": "no checkpoint for this plan in this out dir; run with --fresh to start a new run (no auto clear)",
+  "stage": "",
+  "at": "2026-12-17T22:34:34"
+ },
+ "failedStage": "",
+ "failedMessage": "no checkpoint for this plan in this out dir; run with --fresh to start a new run (no auto clear)"
+}

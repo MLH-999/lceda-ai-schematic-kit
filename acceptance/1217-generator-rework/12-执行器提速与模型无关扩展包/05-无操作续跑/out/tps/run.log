@@ -1,0 +1,116 @@
+[2026-12-17T22:44:26] === board tps  planHash=6db618032634b3e2  executor=3.0.0  attempt=0  fresh=True ===
+[2026-12-17T22:44:34]   00_open: fp=p14 f7 w13 s63 l7 hfa27fe1f counts={'parts': 14, 'flags': 7, 'wires': 13, 'segs': 63, 'labels': 7}
+[2026-12-17T22:44:42]   clear batch 00: delW=13 delP=21 left wires=0 parts=0 (8.3s)
+[2026-12-17T22:44:50]   cleared: {"parts": 0, "flags": 0, "wires": 0, "fp": "p0 f0 w0 s0 l0 h13fe3a3b"}
+[2026-12-17T22:44:57]   place CONVERTER      added=1 skipped=0 partsNow=1 fp=p1 f0 w0 s0 l0 hfbc9f80 (6.7s)
+[2026-12-17T22:45:02]   place VIN_INPUT      added=3 skipped=0 partsNow=4 fp=p4 f0 w0 s0 l0 hea5c2b8b (4.8s)
+[2026-12-17T22:45:06]   place UVLO_EN        added=2 skipped=0 partsNow=6 fp=p6 f0 w0 s0 l0 hbacef061 (4.7s)
+[2026-12-17T22:45:11]   place BST            added=1 skipped=0 partsNow=7 fp=p7 f0 w0 s0 l0 h631c1e75 (4.4s)
+[2026-12-17T22:45:15]   place SOFT_START     added=1 skipped=0 partsNow=8 fp=p8 f0 w0 s0 l0 h709d8a46 (4.4s)
+[2026-12-17T22:45:20]   place INDUCTOR       added=1 skipped=0 partsNow=9 fp=p9 f0 w0 s0 l0 hbca19923 (4.4s)
+[2026-12-17T22:45:24]   place OUTPUT         added=2 skipped=0 partsNow=11 fp=p11 f0 w0 s0 l0 h8310c958 (4.6s)
+[2026-12-17T22:45:30]   place FEEDBACK       added=3 skipped=0 partsNow=14 fp=p14 f0 w0 s0 l0 hb433c7b4 (5.4s)
+[2026-12-17T22:45:35]   route VIN_INPUT                      kind=wires  created=4 skipped=0 | wires=1 segs=9 flags=0 labels=1 | DRC=2 lint=0 netcheck=4 | fp=p14 f0 w1 s9 l1 hb271c45d (5.5s)
+[2026-12-17T22:45:41]   route VIN_INPUT                      kind=wires  created=4 skipped=0 | wires=2 segs=15 flags=0 labels=1 | DRC=2 lint=1 netcheck=3 | fp=p14 f0 w2 s15 l1 h5ceaacf (6.2s)
+[2026-12-17T22:45:47]   route VIN_INPUT                      kind=wires  created=1 skipped=0 | wires=2 segs=16 flags=0 labels=1 | DRC=2 lint=1 netcheck=0 | fp=p14 f0 w2 s16 l1 hba6b7bb8 (5.3s)
+[2026-12-17T22:45:52]   route VIN_INPUT                      kind=flags  created=1 skipped=0 | wires=2 segs=16 flags=1 labels=1 | DRC=2 lint=0 netcheck=0 | fp=p14 f1 w2 s16 l1 he4d1cf92 (5.1s)
+[2026-12-17T22:45:55]   check VIN_INPUT      pins=7 mismatch=0 DRC=2 lint=0 (3.5s)
+[2026-12-17T22:46:02]   route UVLO_EN                        kind=wires  created=4 skipped=0 | wires=4 segs=24 flags=1 labels=2 | DRC=3 lint=1 netcheck=5 | fp=p14 f1 w4 s24 l2 h5fe5c6f8 (6.4s)
+[2026-12-17T22:46:07]   route UVLO_EN                        kind=flags  created=1 skipped=0 | wires=4 segs=24 flags=2 labels=2 | DRC=2 lint=0 netcheck=0 | fp=p14 f2 w4 s24 l2 he3039129 (5.4s)
+[2026-12-17T22:46:11]   check UVLO_EN        pins=5 mismatch=0 DRC=2 lint=0 (3.7s)
+[2026-12-17T22:46:17]   route CONVERTER                      kind=wires  created=1 skipped=0 | wires=5 segs=28 flags=2 labels=2 | DRC=3 lint=1 netcheck=1 | fp=p14 f2 w5 s28 l2 hf15ec1d (6.1s)
+[2026-12-17T22:46:23]   route CONVERTER                      kind=flags  created=1 skipped=0 | wires=5 segs=28 flags=3 labels=2 | DRC=2 lint=0 netcheck=0 | fp=p14 f3 w5 s28 l2 hafe33106 (5.8s)
+[2026-12-17T22:46:27]   check CONVERTER      pins=1 mismatch=0 DRC=2 lint=0 (4.3s)
+[2026-12-17T22:46:36]   route SW_VOUT                        kind=wires  created=4 skipped=0 | wires=7 segs=34 flags=3 labels=4 | DRC=2 lint=0 netcheck=4 | fp=p14 f3 w7 s34 l4 h7bbf4e4 (8.7s)
+[2026-12-17T22:46:52]   route SW_VOUT                        kind=wires  created=4 skipped=0 | wires=8 segs=40 flags=3 labels=4 | DRC=3 lint=3 netcheck=3 | fp=p14 f3 w8 s40 l4 h2ca024f (16.2s)
+[2026-12-17T22:47:04]   route SW_VOUT                        kind=wires  created=3 skipped=0 | wires=8 segs=45 flags=3 labels=4 | DRC=2 lint=2 netcheck=2 | fp=p14 f3 w8 s45 l4 h27105482 (12.0s)
+[2026-12-17T22:47:20]   route SW_VOUT                        kind=flags  created=2 skipped=0 | wires=8 segs=45 flags=5 labels=4 | DRC=2 lint=0 netcheck=0 | fp=p14 f5 w8 s45 l4 h8422c52f (16.4s)
+[2026-12-17T22:47:26]   check SW_VOUT        pins=9 mismatch=0 DRC=2 lint=0 (5.9s)
+[2026-12-17T22:47:37]   route BST                            kind=wires  created=2 skipped=0 | wires=9 segs=50 flags=5 labels=5 | DRC=2 lint=0 netcheck=3 | fp=p14 f5 w9 s50 l5 h685eb008 (11.3s)
+[2026-12-17T22:47:44]   check BST            pins=3 mismatch=0 DRC=2 lint=0 (6.7s)
+[2026-12-17T22:47:57]   route SOFT_START                     kind=wires  created=2 skipped=0 | wires=11 segs=54 flags=5 labels=6 | DRC=3 lint=1 netcheck=3 | fp=p14 f5 w11 s54 l6 hfc0dd608 (12.9s)
+[2026-12-17T22:48:08]   route SOFT_START                     kind=flags  created=1 skipped=0 | wires=11 segs=54 flags=6 labels=6 | DRC=2 lint=0 netcheck=0 | fp=p14 f6 w11 s54 l6 h387c42c2 (11.5s)
+[2026-12-17T22:48:18]   check SOFT_START     pins=3 mismatch=0 DRC=2 lint=0 (9.1s)
+[2026-12-17T22:48:34]   route FEEDBACK                       kind=wires  created=4 skipped=0 | wires=13 segs=63 flags=6 labels=7 | DRC=3 lint=1 netcheck=5 | fp=p14 f6 w13 s63 l7 h9703e99 (16.1s)
+[2026-12-17T22:48:48]   route FEEDBACK                       kind=flags  created=1 skipped=0 | wires=13 segs=63 flags=7 labels=7 | DRC=2 lint=0 netcheck=0 | fp=p14 f7 w13 s63 l7 hfa27fe1f (14.8s)
+[2026-12-17T22:48:58]   check FEEDBACK       pins=5 mismatch=0 DRC=2 lint=0 (9.8s)
+[2026-12-17T22:49:08]   nc  04_nc_00                 done=1 skipped=0 ncOk=1 fp=p14 f7 w13 s63 l7 hfa27fe1f (10.1s)
+[2026-12-17T22:49:20]   attr 04_attr_00              changed=15 skipped=0 noValue=['U1'] fp=p14 f7 w13 s63 l7 hfa27fe1f (11.9s)
+[2026-12-17T22:49:31]   attr 04_attr_01              changed=12 skipped=0 noValue=[] fp=p14 f7 w13 s63 l7 hfa27fe1f (10.3s)
+[2026-12-17T22:49:51]   final: parts=14 flags=7 wires=13 segs=63 labels=7 DRC=0 lint=0 texts=89 fp=p14 f7 w13 s63 l7 hfa27fe1f (20.9s)
+[2026-12-17T22:49:52] GATE PASS_WITH_BLOCKED  drawing_pass=True  selection=BLOCKED
+[2026-12-17T22:49:52]    PASS plan_hash_matches_build_input          planHash=6db618032634b3e2
+[2026-12-17T22:49:52]    PASS parts_count                            14/14
+[2026-12-17T22:49:52]    PASS parts_coords_rot_match_plan            
+[2026-12-17T22:49:52]    PASS flags_count                            7/7
+[2026-12-17T22:49:52]    PASS flags_anchors_match_plan               
+[2026-12-17T22:49:52]    PASS labels_match_plan                      plan_labels=0 rb_name_on_wire=7 bad=[]
+[2026-12-17T22:49:52]    PASS wires_cover_plan                       
+[2026-12-17T22:49:52]    PASS wire_total_length_match                plan=2790 rb=2790
+[2026-12-17T22:49:52]    PASS nc_list_matches_plan                   plan=1 rb=1 diff=[]
+[2026-12-17T22:49:52]    PASS attrs_name_eq_value_hidden_value_shown  | no-Value-attr parts (Name hidden only): U1
+[2026-12-17T22:49:52]    PASS netlist_diff_zero                      diffs=0 []
+[2026-12-17T22:49:52]    PASS drc_zero                               {}
+[2026-12-17T22:49:52]    PASS lint_zero                              {}
+[2026-12-17T22:49:52]    PASS text_bbox_overlap_zero                 []
+[2026-12-17T22:49:52]    PASS final_screenshot_exists                C:\Users\Administrator\Documents\deepseek-harness\default-workspace\1217生成器改造验收\12-执行器提速与模型无关扩展包\_final_fresh_out\tps\shots\05_final_export.png (405892 bytes)
+[2026-12-17T22:49:52]    PASS final_screenshot_nonblank              final screenshot variance/pixels non-blank: True
+[2026-12-17T22:49:52]    PASS batch_screenshots_exist                n=26
+[2026-12-17T22:50:29] === board tps  planHash=6db618032634b3e2  executor=3.0.0  attempt=1  fresh=False ===
+[2026-12-17T22:50:43]   00_open: fp=p14 f7 w13 s63 l7 hfa27fe1f counts={'parts': 14, 'flags': 7, 'wires': 13, 'segs': 63, 'labels': 7}
+[2026-12-17T22:50:43]   reconcile: actual state matches the last completed stage (05_final_read) -> resume from first unfinished stage
+[2026-12-17T22:50:43]   clear skipped (checkpoint: already cleared for this plan/executor epoch)
+[2026-12-17T22:50:43] SKIP  02_place_CONVERTER                 checkpoint hit (fp=p1 f0 w0 s0 l0 hfbc9f80) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  02_place_VIN_INPUT                 checkpoint hit (fp=p4 f0 w0 s0 l0 hea5c2b8b) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  02_place_UVLO_EN                   checkpoint hit (fp=p6 f0 w0 s0 l0 hbacef061) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  02_place_BST                       checkpoint hit (fp=p7 f0 w0 s0 l0 h631c1e75) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  02_place_SOFT_START                checkpoint hit (fp=p8 f0 w0 s0 l0 h709d8a46) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  02_place_INDUCTOR                  checkpoint hit (fp=p9 f0 w0 s0 l0 hbca19923) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  02_place_OUTPUT                    checkpoint hit (fp=p11 f0 w0 s0 l0 h8310c958) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  02_place_FEEDBACK                  checkpoint hit (fp=p14 f0 w0 s0 l0 hb433c7b4) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_route_VIN_INPUT_00_w            checkpoint hit (fp=p14 f0 w1 s9 l1 hb271c45d) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_route_VIN_INPUT_01_w            checkpoint hit (fp=p14 f0 w2 s15 l1 h5ceaacf) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_route_VIN_INPUT_02_w            checkpoint hit (fp=p14 f0 w2 s16 l1 hba6b7bb8) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_route_VIN_INPUT_03_f            checkpoint hit (fp=p14 f1 w2 s16 l1 he4d1cf92) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_check_VIN_INPUT                 checkpoint hit (fp=p14 f1 w2 s16 l1 he4d1cf92) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_route_UVLO_EN_00_w              checkpoint hit (fp=p14 f1 w4 s24 l2 h5fe5c6f8) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_route_UVLO_EN_01_f              checkpoint hit (fp=p14 f2 w4 s24 l2 he3039129) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_check_UVLO_EN                   checkpoint hit (fp=p14 f2 w4 s24 l2 he3039129) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_route_CONVERTER_00_w            checkpoint hit (fp=p14 f2 w5 s28 l2 hf15ec1d) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_route_CONVERTER_01_f            checkpoint hit (fp=p14 f3 w5 s28 l2 hafe33106) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_check_CONVERTER                 checkpoint hit (fp=p14 f3 w5 s28 l2 hafe33106) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_route_SW_VOUT_00_w              checkpoint hit (fp=p14 f3 w7 s34 l4 h7bbf4e4) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_route_SW_VOUT_01_w              checkpoint hit (fp=p14 f3 w8 s40 l4 h2ca024f) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_route_SW_VOUT_02_w              checkpoint hit (fp=p14 f3 w8 s45 l4 h27105482) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_route_SW_VOUT_03_f              checkpoint hit (fp=p14 f5 w8 s45 l4 h8422c52f) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_check_SW_VOUT                   checkpoint hit (fp=p14 f5 w8 s45 l4 h8422c52f) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_route_BST_00_w                  checkpoint hit (fp=p14 f5 w9 s50 l5 h685eb008) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_check_BST                       checkpoint hit (fp=p14 f5 w9 s50 l5 h685eb008) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_route_SOFT_START_00_w           checkpoint hit (fp=p14 f5 w11 s54 l6 hfc0dd608) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_route_SOFT_START_01_f           checkpoint hit (fp=p14 f6 w11 s54 l6 h387c42c2) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_check_SOFT_START                checkpoint hit (fp=p14 f6 w11 s54 l6 h387c42c2) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_route_FEEDBACK_00_w             checkpoint hit (fp=p14 f6 w13 s63 l7 h9703e99) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_route_FEEDBACK_01_f             checkpoint hit (fp=p14 f7 w13 s63 l7 hfa27fe1f) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  03_check_FEEDBACK                  checkpoint hit (fp=p14 f7 w13 s63 l7 hfa27fe1f) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  04_nc_00                           checkpoint hit (fp=p14 f7 w13 s63 l7 hfa27fe1f) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  04_attr_00                         checkpoint hit (fp=p14 f7 w13 s63 l7 hfa27fe1f) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  04_attr_01                         checkpoint hit (fp=p14 f7 w13 s63 l7 hfa27fe1f) -> 0 EDA invoke
+[2026-12-17T22:50:43] SKIP  05_final_read                      checkpoint hit (fp=p14 f7 w13 s63 l7 hfa27fe1f) -> 0 EDA invoke
+[2026-12-17T22:50:43] GATE PASS_WITH_BLOCKED  drawing_pass=True  selection=BLOCKED
+[2026-12-17T22:50:43]    PASS plan_hash_matches_build_input          planHash=6db618032634b3e2
+[2026-12-17T22:50:43]    PASS parts_count                            14/14
+[2026-12-17T22:50:43]    PASS parts_coords_rot_match_plan            
+[2026-12-17T22:50:43]    PASS flags_count                            7/7
+[2026-12-17T22:50:43]    PASS flags_anchors_match_plan               
+[2026-12-17T22:50:43]    PASS labels_match_plan                      plan_labels=0 rb_name_on_wire=7 bad=[]
+[2026-12-17T22:50:43]    PASS wires_cover_plan                       
+[2026-12-17T22:50:43]    PASS wire_total_length_match                plan=2790 rb=2790
+[2026-12-17T22:50:43]    PASS nc_list_matches_plan                   plan=1 rb=1 diff=[]
+[2026-12-17T22:50:43]    PASS attrs_name_eq_value_hidden_value_shown  | no-Value-attr parts (Name hidden only): U1
+[2026-12-17T22:50:43]    PASS netlist_diff_zero                      diffs=0 []
+[2026-12-17T22:50:43]    PASS drc_zero                               {}
+[2026-12-17T22:50:43]    PASS lint_zero                              {}
+[2026-12-17T22:50:43]    PASS text_bbox_overlap_zero                 []
+[2026-12-17T22:50:43]    PASS final_screenshot_exists                C:\Users\Administrator\Documents\deepseek-harness\default-workspace\1217生成器改造验收\12-执行器提速与模型无关扩展包\_final_fresh_out\tps\shots\05_final_export.png (405892 bytes)
+[2026-12-17T22:50:43]    PASS final_screenshot_nonblank              final screenshot variance/pixels non-blank: True
+[2026-12-17T22:50:43]    PASS batch_screenshots_exist                n=26

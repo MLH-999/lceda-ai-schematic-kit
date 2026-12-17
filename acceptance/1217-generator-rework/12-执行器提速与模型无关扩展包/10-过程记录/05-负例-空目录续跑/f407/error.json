@@ -1,0 +1,6 @@
+{
+ "code": "STATE_CONFLICT",
+ "message": "no checkpoint for this plan in this out dir; run with --fresh to start a new run (no auto clear)",
+ "stage": "",
+ "at": "2026-12-17T22:34:34"
+}

@@ -266,3 +266,20 @@
 - **离线复现**：`run_offline.py --out <dir>` 自动建目录并把 `offline_result.json` 写进去；干净副本（无回读）**20 PASS / 0 FAIL**；有双图最终回读时 **22 PASS / 0 FAIL**（README 如实写清）。
 - **新空目录复跑**：`C:\Users\Administrator\Documents\deepseek-harness\default-workspace\1217_final_clean_repro`；`gate_summary.status = PASS_WITH_BLOCKED`、`drawing_pass=true`：**F407 gate PASS 17/17**、**TPS gate PASS_WITH_BLOCKED 17/17**（7 个 BLOCKED 保留）；网表 0 差 / DRC 0 / lint 0；`05_final_export.png` 2400×1711 非空（F407 510,411 B stddev 36.51；TPS 405,892 B stddev 30.97）。
 - **过程如实**：TPS 一次干净 fresh 跑通；F407 fresh 从空页清空→放置→布线到 LDO 由 canonical 完成，后段因本机 EDA 反复卡死（invoke 超时 / DOCUMENT_NOT_ACTIVE）改由同 plan 的小直接 invoke 补齐（`finish_f407_wiring.py`）后再走 canonical 的 `--only-nc-final` / `--only-final` 出 gate；细节与失败日志见 `11-最终闭环返修/README.md`「过程如实」与 `03-EDA复跑日志/`。
+
+
+---
+
+## 2026-12-17 第 4 轮执行器提速与模型无关扩展包
+
+> 证据：`acceptance/1217-generator-rework/12-执行器提速与模型无关扩展包/`；最新 canonical：`generator/repro/`（= `12-.../canonical/`，executor v3）。
+
+- **检查点真正跳过**：`checkpoint.json` 每阶段记 `planHash + executorVersion(3.0.0) + stageId + fp（状态指纹）+ elapsed + shot/export`；`00_open` 只读对账（一致→续；落后→截断重跑；`partial`/`inFlight`→幂等重跑；其它→`STATE_CONFLICT` 停手不清空）；已完成且 fp 匹配 → `SKIP`，**0 EDA invoke**。`--fresh` 新 run，不混旧 shots/gate。
+- **普通批不关/不开**：写入→save→waitForAllDocsConsistent→回读→网表→DRC/lint→截图→checkpoint；close/open 只在 clear-finalize、final-read、读失败兜底。
+- **子批**：route ≤4 线/≤2 地/≤2 标签 + 块级只读 check；NC ≤16 脚；属性 ≤8 件（`config.json.batchLimits`）；`05_final_read` 全量回读。中间态白名单只到 route 子批 + 中间态；最终 gate 无白名单。
+- **超时协议**：`REQUEST_TIMEOUT` → 等 → 只读 `00_open` 探测 → 有进展重发幂等子批；连续 2 次无进展 → `EDA_TIMEOUT_NO_PROGRESS`（不记 done）。
+- **最终 fresh（单 attempt、0 超时）**：F407 **PASS 17/17**（586.7s，77 invokes）；TPS **PASS_WITH_BLOCKED 17/17**（326.0s，39 invokes；7 项选型 BLOCKED 保留）；`gate_summary.status=PASS_WITH_BLOCKED`、`drawing_pass=true`。
+- **无操作续跑**：F407 1 invoke（仅 `00_open`）/ 74 阶段 SKIP / 19.9s；TPS 1 invoke / 36 SKIP / 13.6s。
+- **性能**：TPS 完整 fresh 837s→326s（2.57×）；F407 同口径 823s→281s（2.93×）；place 22–25s→~5s/批；route 25–30s→~6–8s/批；`04_nc_attrs` 298s/600s 超时→~40s。
+- **离线/测试**：干净副本 20 PASS、有回读 22 PASS；`tests/test_executor.py` 31 PASS（FakeEda：续跑 0 invoke、planHash 变不跳过、STATE_CONFLICT、超时协议、拆分不改变计划内容、无 LLM 依赖）。
+- **未验证**：未知电路泛化（留待签收后另测）；v3 开发中 `executorVersion` 未随语义递增（已在 `09-未决项.md` 记录）。

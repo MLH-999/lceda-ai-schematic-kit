@@ -1,0 +1,30 @@
+{
+ "at": "2026-12-17T22:00:30",
+ "executorVersion": "3.0.0",
+ "session": "83783e6b-19d2-42a7-93f1-c3b8e40ff6dc",
+ "boards": [
+  "tps"
+ ],
+ "gates": {
+  "tps": {
+   "status": "PASS_WITH_BLOCKED",
+   "drawing_gate_pass": true,
+   "selection_status": "BLOCKED",
+   "selection_blocked": [
+    "VIN_RANGE",
+    "L_DCR",
+    "L_COPPER_LOSS",
+    "COUT_EFFECTIVE",
+    "VOUT_RIPPLE",
+    "COUT_RIPPLE_CURRENT",
+    "CIN_EFFECTIVE"
+   ],
+   "planHash": "6db618032634b3e2cd2fffff57936b4921326e86d0be4a34f1bcf138494bc2f3",
+   "errorCode": null,
+   "failedStage": null,
+   "failedMessage": null
+  }
+ },
+ "drawing_pass": true,
+ "status": "PASS_WITH_BLOCKED"
+}

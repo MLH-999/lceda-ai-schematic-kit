@@ -1,0 +1,161 @@
+{
+ "pass": 31,
+ "fail": 0,
+ "results": [
+  {
+   "name": "1. Python 编译检查（canonical 全部 .py）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "2. 干净副本 run_offline.py → 20 PASS / 0 FAIL",
+   "ok": true,
+   "detail": "offline_result -> C:\\Users\\Administrator\\AppData\\Local\\Temp\\dsh_offline_u15fb3nt\\repro\\out\\offline_result.json"
+  },
+  {
+   "name": "2b. 干净副本写 out/offline_result.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "2c. 干净副本 offline_result: 20 passes / 0 fails",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "3. 加入交付回读后 run_offline.py → 22 PASS / 0 FAIL",
+   "ok": true,
+   "detail": "offline_result -> C:\\Users\\Administrator\\AppData\\Local\\Temp\\dsh_offline_u15fb3nt\\repro\\out\\offline_result.json"
+  },
+  {
+   "name": "3b. run_offline.py --out <新目录> 自动创建并把结果写入该目录",
+   "ok": true,
+   "detail": "offline_result -> C:\\Users\\Administrator\\AppData\\Local\\Temp\\dsh_offline_u15fb3nt\\freshout\\nested\\offline_result.json"
+  },
+  {
+   "name": "4a. 空帧 png_nonblank=False",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "4b. 缺图 png_nonblank=False",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "4c. 不可读图 png_nonblank=False",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "4d. 有内容的图 png_nonblank=True",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "4e. 交付的真实导入图 png_nonblank=True",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "4f. gate：真实导出图 → drawing_gate_pass=True（F407 PASS）",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "4g. gate：空帧 → final_screenshot_nonblank FAIL → drawing_gate_pass=False",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "4h. gate：缺图 → final_screenshot_exists FAIL → drawing_gate_pass=False",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "5a. 首次 fresh（mock）走完所有阶段并发起 invoke",
+   "ok": true,
+   "detail": "invokes=77 stages=74"
+  },
+  {
+   "name": "5b. checkpoint 记录 planHash/executorVersion/stage/fp/耗时",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "5c. 第二次同计划续跑：已完成阶段 invoke 次数为 0（仅 00_open 读状态）",
+   "ok": true,
+   "detail": "calls=['00_open']"
+  },
+  {
+   "name": "5d. 第二次续跑 skippedStages == 全部阶段",
+   "ok": true,
+   "detail": "74/74"
+  },
+  {
+   "name": "5e. 续跑日志明确 SKIP 且无 EDA 写入",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "5f. planHash 改变后不得跳过（重新清空并跑全阶段）",
+   "ok": true,
+   "detail": "invokes=77"
+  },
+  {
+   "name": "5g. 状态落后于检查点：从匹配前缀之后继续（truncate + 重跑后续阶段）",
+   "ok": true,
+   "detail": "calls=73"
+  },
+  {
+   "name": "6a. 状态冲突 → errorCode=STATE_CONFLICT",
+   "ok": true,
+   "detail": "STATE_CONFLICT"
+  },
+  {
+   "name": "6b. 冲突时除 00_open 只读探测外不做任何 invoke（无写入、无自动清空）",
+   "ok": true,
+   "detail": "['00_open']"
+  },
+  {
+   "name": "6c. error.json 记录 code/at",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "6d. 冲突后 checkpoint.cleared 仍为 True（未清空页面）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "7a. 超时 1 次后按协议恢复并完成（counters.timeouts=1, recoveries=1）",
+   "ok": true,
+   "detail": "timeouts=1"
+  },
+  {
+   "name": "7b. 同一子批连续两次无进展 → BLOCKED EDA_TIMEOUT_NO_PROGRESS",
+   "ok": true,
+   "detail": "EDA_TIMEOUT_NO_PROGRESS"
+  },
+  {
+   "name": "7c. 超时的阶段不得记为 done",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "7d. 超时后状态探测次数受控（不无限循环）",
+   "ok": true,
+   "detail": "open probes=3"
+  },
+  {
+   "name": "8. 子批拆分不改变计划内容（顺序/坐标/网络/标签/NC/属性覆盖一致，批 ≤ limits）",
+   "ok": true,
+   "detail": "f407: wires=65 flags=18 labels=12 nc=76 attrs=27 maxBatch=4/2/2 | tps: wires=33 flags=7 labels=0 nc=1 attrs=14 maxBatch=4/2/0"
+  },
+  {
+   "name": "9. 静态搜索：canonical 核心脚本无 LLM API / API Key / DeepSeek / Kimi 依赖",
+   "ok": true,
+   "detail": "[]"
+  }
+ ]
+}

@@ -1,8 +1,18 @@
 {
  "cli": "G:\\工作\\JLCDFMApp-setup-x86_64-3.1.6\\lceda-pro\\lceda-pro.exe",
- "sessionId": "83783e6b-19d2-42a7-93f1-c3b8e40ff6dc",
- "timeoutSec": 420,
+ "sessionId": "ebb9e7b8-a7cd-455a-89c0-b8d2e88dc4b3",
+ "timeoutSec": 180,
  "outDir": "out",
+ "executorVersion": "3.0.0",
+ "batchLimits": {
+  "clearWires": 64,
+  "clearParts": 64,
+  "routeWires": 4,
+  "routeFlags": 2,
+  "routeLabels": 2,
+  "ncPins": 16,
+  "attrParts": 8
+ },
  "boards": {
   "f407": {
    "plan": "plans/f407.json"

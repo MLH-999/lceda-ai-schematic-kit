@@ -1,0 +1,52 @@
+{
+ "board": "tps",
+ "executorVersion": "3.0.0",
+ "planHash": "6db618032634b3e2cd2fffff57936b4921326e86d0be4a34f1bcf138494bc2f3",
+ "fresh": false,
+ "onlyFinal": false,
+ "at": "2026-12-17T22:00:30",
+ "wallSec": 392.1,
+ "counters": {
+  "invokes": 17,
+  "skippedStages": 20,
+  "timeouts": 0,
+  "recoveries": 0,
+  "closeOpen": 0,
+  "stageDurations": {
+   "03_route_SW_VOUT_01_w": 11.1,
+   "03_route_SW_VOUT_02_w": 15.0,
+   "03_route_SW_VOUT_03_f": 12.9,
+   "03_check_SW_VOUT": 7.0,
+   "03_route_BST_00_w": 14.0,
+   "03_check_BST": 7.0,
+   "03_route_SOFT_START_00_w": 14.0,
+   "03_route_SOFT_START_01_f": 12.0,
+   "03_check_SOFT_START": 7.0,
+   "03_route_FEEDBACK_00_w": 16.0,
+   "03_route_FEEDBACK_01_f": 12.0,
+   "03_check_FEEDBACK": 9.0,
+   "04_nc_00": 7.9,
+   "04_attr_00": 157.9,
+   "04_attr_01": 60.0,
+   "05_final_read": 24.1
+  }
+ },
+ "timings": {
+  "03_route_SW_VOUT_01_w": 11.1,
+  "03_route_SW_VOUT_02_w": 15.0,
+  "03_route_SW_VOUT_03_f": 12.9,
+  "03_check_SW_VOUT": 7.0,
+  "03_route_BST_00_w": 14.0,
+  "03_check_BST": 7.0,
+  "03_route_SOFT_START_00_w": 14.0,
+  "03_route_SOFT_START_01_f": 12.0,
+  "03_check_SOFT_START": 7.0,
+  "03_route_FEEDBACK_00_w": 16.0,
+  "03_route_FEEDBACK_01_f": 12.0,
+  "03_check_FEEDBACK": 9.0,
+  "04_nc_00": 7.9,
+  "04_attr_00": 157.9,
+  "04_attr_01": 60.0,
+  "05_final_read": 24.1
+ }
+}

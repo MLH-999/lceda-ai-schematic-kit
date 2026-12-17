@@ -1,6 +1,16 @@
 # CHANGELOG
 
 
+## 2026-12-17 第 4 轮执行器提速与模型无关扩展包（executor v3.0.0）
+
+- `run_eda.py`：checkpoint 以 `planHash+executorVersion+stageId+fp` 为准，已完成阶段续跑 **0 invoke**；`00_open` 状态对账（STATE_CONFLICT / partial / inFlight / assumedDone）；`--fresh` 新 run。
+- `lib/jsgen.py`：普通批不 close/open（save→wait consistent→回读→netcheck→DRC/lint→截图）；route 子批 ≤4 线/≤2 地/≤2 标签；`stage_block_check` 块级只读检查；`stage_nc`/`stage_attr` 分批；`stateFp()` 状态指纹；`stage_clear_batch` 用 `delete(ids[])` 批量数组删除。
+- 超时协议：`REQUEST_TIMEOUT` → 只读探测 → 有进展重发幂等子批 / 连续 2 次无进展 `EDA_TIMEOUT_NO_PROGRESS`。
+- `tests/test_executor.py`：31 PASS（FakeEda mock：续跑 0 invoke、planHash 变不跳过、STATE_CONFLICT、超时协议、拆分不改计划、无 LLM 依赖、空帧 gate FAIL）。
+- 结果：F407 PASS 17/17、TPS PASS_WITH_BLOCKED 17/17（7 BLOCKED 保留）；单 attempt fresh 586.7s / 326.0s（v2: 837s TPS、F407 同口径 823s→281s）；无操作续跑 1 invoke / 74+36 SKIP。
+- 证据目录：`acceptance/1217-generator-rework/12-执行器提速与模型无关扩展包/`。
+
+
 ## 2026-12-17 第 3 轮最终闭环返修
 
 - `generator/repro`：`stage_final_read` 增加 `getPngFile(2400)` 导出（`pngExport` → `shots/05_final_export.png`）；`run_eda.py::_gate()` 用本轮导出图 + PIL `png_nonblank()` 真实计算 `final_nonblank`；空帧 FAIL；`config.timeoutSec=420`。
