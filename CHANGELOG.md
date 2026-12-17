@@ -1,6 +1,18 @@
 # CHANGELOG
 
 
+## 2026-12-17 第 5 轮 v3.1.0-rc1 其他 LLM 试用版扩展包（executor v3.1.0-rc1，仅离线/mock）
+
+- 通用 `--plan` 入口（run_offline / run_eda / plan_tool init|validate|hash）；`--fresh` 需 `--allow-clear`；pageIdentity 校验；非 fresh 只续跑。
+- 原子任务：两脚器件两侧 → 一次本地检查 → 一个检查点；IC 按目标网络；标签按 net；rail 先写；side1 失败不写 side2。
+- 分层 DRC：F407 54→12、TPS 25→8 次全量 DRC；原子只做局部检查；异常诊断 +1 次。
+- `lib/plancheck.py` + `plan.schema.json` + `plan.example.json` + `LLM_GUIDE.md` + `PROMPT.md` + `examples/minimal-atomic/`。
+- perf.json 新字段（write/read/total invokes、fullDrcCalls/TriggerStages、atomicTaskCount/checkpointCount、closeOpen/timeout/recovery、各段 wall、llmCallsDuringReplay、evidence mock|real）。
+- tests 112 PASS / 0 FAIL（含包外 zip 解压复跑）；修复 5b/3b 恒真断言。
+- release zip：`acceptance/1217-generator-rework/13-其他LLM试用版扩展包/release/lceda-ai-schematic-kit-v3.1.0-rc1.zip`。
+- 未重跑真实 EDA；新电路真机与泛化未验证。
+
+
 ## 2026-12-17 第 4 轮执行器提速与模型无关扩展包（executor v3.0.0）
 
 - `run_eda.py`：checkpoint 以 `planHash+executorVersion+stageId+fp` 为准，已完成阶段续跑 **0 invoke**；`00_open` 状态对账（STATE_CONFLICT / partial / inFlight / assumedDone）；`--fresh` 新 run。

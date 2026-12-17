@@ -1,0 +1,11 @@
+plan: plan.example.json
+stats: {"parts": 3, "wires": 2, "flags": 2, "labels": 4, "nc": 0, "routeBlocks": 2, "placeBatches": 2, "issues": 0}
+PASS plan schema & field structure
+PASS plan geometry problems == 0
+PASS connectivity simulation diff == 0
+PASS planHash == recomputed (meta.planHash)
+PASS atomic coverage (every wire/flag/label in exactly one device-connection task)  POWER:2 atoms SIG:1 atoms
+INFO blocked (1): EXAMPLE_LCSC_UNVERIFIED
+
+==== run_offline --plan: 5 PASS, 0 FAIL ====
+offline_result -> C:\Users\Administrator\AppData\Local\Temp\rc1_ev_o8_z72qd\o1\offline_result.json

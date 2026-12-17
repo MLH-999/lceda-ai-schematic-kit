@@ -283,3 +283,20 @@
 - **性能**：TPS 完整 fresh 837s→326s（2.57×）；F407 同口径 823s→281s（2.93×）；place 22–25s→~5s/批；route 25–30s→~6–8s/批；`04_nc_attrs` 298s/600s 超时→~40s。
 - **离线/测试**：干净副本 20 PASS、有回读 22 PASS；`tests/test_executor.py` 31 PASS（FakeEda：续跑 0 invoke、planHash 变不跳过、STATE_CONFLICT、超时协议、拆分不改变计划内容、无 LLM 依赖）。
 - **未验证**：未知电路泛化（留待签收后另测）；v3 开发中 `executorVersion` 未随语义递增（已在 `09-未决项.md` 记录）。
+
+
+---
+
+## 2026-12-17 第 5 轮 v3.1.0-rc1 其他 LLM 试用版扩展包（**只离线/mock，未重跑真实 EDA**）
+
+> 证据：`acceptance/1217-generator-rework/13-其他LLM试用版扩展包/`；最新 canonical：`generator/repro/`（= `13-.../canonical/`，executor **v3.1.0-rc1**）。
+
+- **通用入口**：`run_eda.py --plan <任意 plan.json> --session <id> --out <dir> [--fresh --allow-clear]`；`run_offline.py --plan ... --out ...`；`plan_tool.py init|validate|hash`。旧 `--board f407/tps/both` 仅样例兼容。
+- **页面安全**：`--fresh` 必须配 `--allow-clear`（否则 `CLEAR_NOT_ALLOWED`，0 invoke）；写前校验实际打开的 projectUuid+pageUuid（`pageIdentity()`）；不符/读不到 → `STATE_CONFLICT`；非 fresh 只续跑，epoch 不符/无 checkpoint/状态不符 → `STATE_CONFLICT` 不清空。
+- **原子任务**（`lib/atomic.py`）：两脚器件 = 两侧（导线+标签+地符号）一个 stage：side1 → side2 → 一次本地检查 → **一个检查点**；side1 失败不写 side2；多脚 IC 按目标网络分组；标签按 net；rail 先写；依赖排序。F407 40 原子 / TPS 22 原子；覆盖守恒。
+- **分层 DRC**：place 无 DRC；原子只做局部检查（网表 + 回读几何连通性/短路 + 几何 lint）；每块 1 次全量 DRC/lint；final 1 次（无白名单）；异常 +1 次诊断 DRC + `diagnostic_*.json`。**F407 12 / TPS 8** 次（旧 54 / 25）。
+- **契约/文档**：`canonical/plan.schema.json`、`plan.example.json`、`LLM_GUIDE.md`、`PROMPT.md`、`README.md`（§0 其他 AI 最短路径）、`08-扩展包CLI与数据契约.md`、`05-已知限制.md`；`examples/minimal-atomic/`。
+- **校验**：`lib/plancheck.py` + `plan_tool validate`：`{code, path, message, fix}`；负例 5 类 fail-closed（缺引脚/重复位号/非法 batch 索引/NC 不一致/hash 错）。
+- **测试**：`tests/test_executor.py` **112 PASS / 0 FAIL**（106 quick + 6 包外复跑）；含原子任务/分层 DRC/覆盖守恒/通用入口/页面安全/校验负例/包外 zip 解压复跑/无 LLM 依赖；5b、3b 假阳性已修。
+- **release**：`release/lceda-ai-schematic-kit-v3.1.0-rc1.zip`（4.46 MB，48 文件）+ `SHA256SUMS.txt`；解压到临时目录复跑通过、无审核机器路径。
+- **如实**：本轮只做离线 + mock（`evidence=mock/fake-eda`）；**新电路真实 EDA 未验证**、任意电路/任意 LLM 泛化未验证；旧 v3.0.0 F407/TPS 真机 fresh 仍是旧证据；TPS 7 项 BLOCKED 保留；F407/TPS plan 电气内容未改（planHash 不变，仅 meta.source 改为中性 `plans/<b>.json`）。

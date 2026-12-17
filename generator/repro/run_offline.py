@@ -137,11 +137,66 @@ def check_docs(plan, inputs_dir):
     return bad
 
 
+def plan_mode(plan_path, outroot):
+    """Generic entry: validate ANY plan JSON (schema/consistency/geometry/connectivity/hash/atomic coverage)."""
+    from lib import plancheck, atomic
+    plan = load(plan_path)
+    issues, stats = plancheck.validate_plan(plan)
+    print('plan: %s' % plan_path)
+    print('stats: %s' % json.dumps(stats, ensure_ascii=False))
+    has = lambda *pfx: any(it['code'].startswith(pfx) for it in issues)
+    ok('plan schema & field structure', not has('SCHEMA', 'BLOCK_', 'PART_', 'PINS_', 'BODY_', 'PINROT_', 'TARGET_', 'NC_', 'BATCH_', 'WIRE_', 'LABEL_', 'FLAG_', 'PLACE_', 'META_', 'BLOCKED_'))
+    ok('plan geometry problems == 0', not has('GEOMETRY'))
+    ok('connectivity simulation diff == 0', not has('CONNECTIVITY_SIM'))
+    ok('planHash == recomputed (meta.planHash)', not has('PLAN_HASH_MISMATCH'))
+    # atomic coverage: every route item in exactly one atom (union == block items), no dup inside an atom
+    cov_ok = True
+    cov_detail = []
+    try:
+        for rb in plan.get('batches', {}).get('route', []):
+            ats = atomic.build_block_atoms(plan, rb)
+            cw, cf, cl = set(), set(), set()
+            for a in ats:
+                seen = set()
+                for s in a['sides']:
+                    for it in s['items']:
+                        k = (it['t'], it['i'])
+                        if k in seen:
+                            cov_ok = False
+                        seen.add(k)
+                for t, i in seen:
+                    {'w': cw, 'f': cf, 'l': cl}[t].add(i)
+            if cw != set(rb.get('wires', [])) or cf != set(rb.get('flags', [])) or cl != set(rb.get('labels', [])):
+                cov_ok = False
+            cov_detail.append('%s:%d atoms' % (rb['name'], len(ats)))
+    except Exception as e:
+        cov_ok = False
+        cov_detail.append('error:%s' % str(e)[:80])
+    ok('atomic coverage (every wire/flag/label in exactly one device-connection task)', cov_ok, ' '.join(cov_detail[:12]))
+    blocked = plan.get('blocked') or []
+    print('INFO blocked (%d): %s' % (len(blocked), ', '.join((b.get('id') if isinstance(b, dict) else str(b)) for b in blocked) or '-'))
+    for it in issues:
+        print('ISSUE %-30s %-30s %s' % (it['code'], it['path'], it['message']))
+        if it.get('fix'):
+            print('      fix: %s' % it['fix'])
+    print('\n==== run_offline --plan: %d PASS, %d FAIL ====' % (len(PASSES), len(FAILS)))
+    os.makedirs(outroot, exist_ok=True)
+    json.dump({'mode': 'plan', 'plan': os.path.abspath(plan_path), 'planHash': plancheck.plan_hash(plan),
+               'passes': PASSES, 'fails': FAILS, 'issues': issues, 'ok': not FAILS},
+              open(os.path.join(outroot, 'offline_result.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('offline_result ->', os.path.join(outroot, 'offline_result.json'))
+    return 0 if not FAILS else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=None)
+    ap.add_argument('--plan', default=None, help='ANY plan JSON path (generic entry); omitted = legacy f407/tps sample checks')
     args = ap.parse_args()
     outroot = args.out or os.path.join(HERE, 'out')
+    if args.plan:
+        os.makedirs(outroot, exist_ok=True)
+        sys.exit(plan_mode(args.plan, outroot))
     os.makedirs(outroot, exist_ok=True)          # --out 目录自动创建
     inputs = os.path.join(HERE, 'inputs')
     plans = {}

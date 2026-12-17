@@ -1,0 +1,118 @@
+{
+ "f407": {
+  "gate": "PASS",
+  "drawing_gate_pass": true,
+  "counters": {
+   "edaWriteInvokes": 84,
+   "edaReadInvokes": 53,
+   "totalInvokes": 137,
+   "invokes": 137,
+   "fullDrcCalls": 12,
+   "fullDrcTriggerStages": [
+    "03_blockdrc_HSE",
+    "03_blockdrc_VCAP",
+    "03_blockdrc_RESET",
+    "03_blockdrc_BOOT",
+    "03_blockdrc_LED",
+    "03_blockdrc_LSE",
+    "03_blockdrc_LDO",
+    "03_blockdrc_DECOUPLING",
+    "03_blockdrc_SWD",
+    "03_blockdrc_PWR_IN",
+    "03_blockdrc_MCU_VSS",
+    "05_final_read"
+   ],
+   "atomicTaskCount": 40,
+   "atomicTaskDone": 40,
+   "checkpointCount": 74,
+   "closeOpenCount": 2,
+   "timeoutCount": 0,
+   "recoveryCount": 0,
+   "skippedStages": 0,
+   "llmCallsDuringReplay": 0
+  },
+  "walls": {
+   "totalWall": 1.0,
+   "placeWall": 0.0,
+   "routeWall": 0.0,
+   "blockCheckWall": 0.0,
+   "ncAttrWall": 0.0,
+   "finalWall": 0.0,
+   "clearWall": 0.0
+  },
+  "evidence": "mock/fake-eda"
+ },
+ "tps": {
+  "gate": "PASS_WITH_BLOCKED",
+  "drawing_gate_pass": true,
+  "counters": {
+   "edaWriteInvokes": 46,
+   "edaReadInvokes": 31,
+   "totalInvokes": 77,
+   "invokes": 77,
+   "fullDrcCalls": 8,
+   "fullDrcTriggerStages": [
+    "03_blockdrc_VIN_INPUT",
+    "03_blockdrc_UVLO_EN",
+    "03_blockdrc_CONVERTER",
+    "03_blockdrc_SW_VOUT",
+    "03_blockdrc_BST",
+    "03_blockdrc_SOFT_START",
+    "03_blockdrc_FEEDBACK",
+    "05_final_read"
+   ],
+   "atomicTaskCount": 22,
+   "atomicTaskDone": 22,
+   "checkpointCount": 43,
+   "closeOpenCount": 2,
+   "timeoutCount": 0,
+   "recoveryCount": 0,
+   "skippedStages": 0,
+   "llmCallsDuringReplay": 0
+  },
+  "walls": {
+   "totalWall": 0.3,
+   "placeWall": 0.0,
+   "routeWall": 0.0,
+   "blockCheckWall": 0.0,
+   "ncAttrWall": 0.0,
+   "finalWall": 0.0,
+   "clearWall": 0.0
+  },
+  "evidence": "mock/fake-eda"
+ },
+ "minimal-atomic": {
+  "gate": "PASS_WITH_BLOCKED",
+  "drawing_gate_pass": true,
+  "counters": {
+   "edaWriteInvokes": 11,
+   "edaReadInvokes": 7,
+   "totalInvokes": 18,
+   "invokes": 18,
+   "fullDrcCalls": 3,
+   "fullDrcTriggerStages": [
+    "03_blockdrc_POWER",
+    "03_blockdrc_SIG",
+    "05_final_read"
+   ],
+   "atomicTaskCount": 3,
+   "atomicTaskDone": 3,
+   "checkpointCount": 11,
+   "closeOpenCount": 2,
+   "timeoutCount": 0,
+   "recoveryCount": 0,
+   "skippedStages": 0,
+   "llmCallsDuringReplay": 0
+  },
+  "walls": {
+   "totalWall": 0.2,
+   "placeWall": 0.0,
+   "routeWall": 0.0,
+   "blockCheckWall": 0.0,
+   "ncAttrWall": 0.0,
+   "finalWall": 0.0,
+   "clearWall": 0.0
+  },
+  "evidence": "mock/fake-eda"
+ }
+}

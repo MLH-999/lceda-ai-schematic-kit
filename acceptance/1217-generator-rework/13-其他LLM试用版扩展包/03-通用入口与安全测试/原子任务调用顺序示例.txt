@@ -1,0 +1,90 @@
+原子任务调用顺序示例 — examples/minimal-atomic（FakeEda mock，非真机）
+==============================================================================
+plan: examples/minimal-atomic/plan.json  (board=minimal-atomic, planHash=225fff95272b0f6353615e11668e75b5e492c58444ad116bda783947f4dfe5d0)
+gate: PASS_WITH_BLOCKED  drawing_gate_pass=True  selection_blocked=['EXAMPLE_LCSC_UNVERIFIED']
+
+调用顺序（FakeEda.calls）：
+   1. 00_open
+   2. 01_clear_00
+   3. 01_clear_finalize
+   4. 02_place_POWER
+   5. 02_place_SIG
+   6. 03_atom_POWER_00/s0
+   7. 03_atom_POWER_00/s1
+   8. 03_atom_POWER_00/chk
+   9. 03_atom_POWER_01/s0
+  10. 03_atom_POWER_01/s1
+  11. 03_atom_POWER_01/chk
+  12. 03_blockdrc_POWER
+  13. 03_atom_SIG_00/s0
+  14. 03_atom_SIG_00/s1
+  15. 03_atom_SIG_00/chk
+  16. 03_blockdrc_SIG
+  17. 04_attr_00
+  18. 05_final_read
+
+checkpoint.order（每个原子只有一个 stage 记录；子步骤 /s0 /s1 /chk 不是检查点）：
+   1. 01_clear_00
+   2. 01_clear_finalize
+   3. 02_place_POWER
+   4. 02_place_SIG
+   5. 03_atom_POWER_00
+   6. 03_atom_POWER_01
+   7. 03_blockdrc_POWER
+   8. 03_atom_SIG_00
+   9. 03_blockdrc_SIG
+  10. 04_attr_00
+  11. 05_final_read
+
+原子任务记录（checkpoint.stages[03_atom_*]）：
+  03_atom_POWER_00  label=J1 kind=device2 sides=2
+      side0 chunk0 created=['l0'] skipped=[] elapsed=0.0s
+      side1 chunk0 created=['w0', 'f0'] skipped=[] elapsed=0.0s
+      checks={"netlist": "ok", "connectivity": "ok", "geometry": "ok"}  fp=p3 f1 w2 s3 l1 had74795e
+  03_atom_POWER_01  label=C1 kind=device2 sides=2
+      side0 chunk0 created=['l1'] skipped=[] elapsed=0.0s
+      side1 chunk0 created=['w1', 'f1'] skipped=[] elapsed=0.0s
+      checks={"netlist": "ok", "connectivity": "ok", "geometry": "ok"}  fp=p3 f2 w4 s6 l2 h62478968
+  03_atom_SIG_00  label=R1 kind=device2 sides=2
+      side0 chunk0 created=['l2'] skipped=[] elapsed=0.0s
+      side1 chunk0 created=['l3'] skipped=[] elapsed=0.0s
+      checks={"netlist": "ok", "connectivity": "ok", "geometry": "ok"}  fp=p3 f2 w6 s8 l4 h34e79726
+
+完整 run.log（节选）：
+  [2026-12-17T23:42:21] === board minimal-atomic  planHash=225fff95272b0f63  executor=3.1.0-rc1  attempt=0  fresh=True  allowClear=True  evidence=mock/fake-eda ===
+  [2026-12-17T23:42:21]   00_open: fp=p0 f0 w0 s0 l0 h789343cb counts={'parts': 0, 'flags': 0, 'wires': 0, 'segs': 0, 'labels': 0} identity={"projectUuid": "00000000-0000-0000-0000-000000000000", "pageUuid": "00000000-0000-0000-0000-000000000001", "pageName": "P1", "schematicName": "Schematic1"}
+  [2026-12-17T23:42:21]   clear batch 00: delW=0 delP=0 left wires=0 parts=0 (0.0s)
+  [2026-12-17T23:42:21]   cleared: {"parts": 0, "flags": 0, "wires": 0, "fp": "p0 f0 w0 s0 l0 h789343cb"}
+  [2026-12-17T23:42:21]   place POWER          added=2 skipped=0 partsNow=2 geom=ok (no DRC) fp=p2 f0 w0 s0 l0 h862a6522 (0.0s)
+  [2026-12-17T23:42:21]   place SIG            added=1 skipped=0 partsNow=3 geom=ok (no DRC) fp=p3 f0 w0 s0 l0 hcca90de8 (0.0s)
+  [2026-12-17T23:42:21]     atom-write 03_atom_POWER_00                   side0 chunk0 created=l0 skipped=- fp=p3 f0 w1 s1 l1 hce3d5149 (0.0s)
+  [2026-12-17T23:42:21]     atom-write 03_atom_POWER_00                   side1 chunk0 created=w0,f0 skipped=- fp=p3 f1 w2 s3 l1 had74795e (0.0s)
+  [2026-12-17T23:42:21]   atom J1                         [device2] sides=2 -> local checks ok (netlist/sim/geom; no DRC) fp=p3 f1 w2 s3 l1 had74795e (0.0s)
+  [2026-12-17T23:42:21]     atom-write 03_atom_POWER_01                   side0 chunk0 created=l1 skipped=- fp=p3 f1 w3 s4 l2 h30cf2858 (0.0s)
+  [2026-12-17T23:42:21]     atom-write 03_atom_POWER_01                   side1 chunk0 created=w1,f1 skipped=- fp=p3 f2 w4 s6 l2 h62478968 (0.0s)
+  [2026-12-17T23:42:21]   atom C1                         [device2] sides=2 -> local checks ok (netlist/sim/geom; no DRC) fp=p3 f2 w4 s6 l2 h62478968 (0.0s)
+  [2026-12-17T23:42:21]   block-drc POWER          pins=0 mismatch=0 DRC=0 lint=0 allowedIntermediate={"drc": {}, "lint": {}} fp=p3 f2 w4 s6 l2 h62478968 (0.0s)
+  [2026-12-17T23:42:21]     atom-write 03_atom_SIG_00                     side0 chunk0 created=l2 skipped=- fp=p3 f2 w5 s7 l3 h31905870 (0.0s)
+  [2026-12-17T23:42:21]     atom-write 03_atom_SIG_00                     side1 chunk0 created=l3 skipped=- fp=p3 f2 w6 s8 l4 h34e79726 (0.0s)
+  [2026-12-17T23:42:21]   atom R1                         [device2] sides=2 -> local checks ok (netlist/sim/geom; no DRC) fp=p3 f2 w6 s8 l4 h34e79726 (0.0s)
+  [2026-12-17T23:42:21]   block-drc SIG            pins=0 mismatch=0 DRC=0 lint=0 allowedIntermediate={"drc": {}, "lint": {}} fp=p3 f2 w6 s8 l4 h34e79726 (0.0s)
+  [2026-12-17T23:42:21]   attr 04_attr_00              changed=3 skipped=0 noValue=[] fp=p3 f2 w6 s8 l4 h34e79726 (0.0s)
+  [2026-12-17T23:42:21]   final: parts=3 flags=2 wires=6 segs=8 labels=4 DRC=0 lint=0 texts=0 fp=p3 f2 w6 s8 l4 h34e79726 (0.0s)
+  [2026-12-17T23:42:21] GATE PASS_WITH_BLOCKED  drawing_pass=True  selection=BLOCKED
+  [2026-12-17T23:42:21]    PASS plan_hash_matches_build_input          planHash=225fff95272b0f63
+  [2026-12-17T23:42:21]    PASS parts_count                            3/3
+  [2026-12-17T23:42:21]    PASS parts_coords_rot_match_plan            
+  [2026-12-17T23:42:21]    PASS flags_count                            2/2
+  [2026-12-17T23:42:21]    PASS flags_anchors_match_plan               
+  [2026-12-17T23:42:21]    PASS labels_match_plan                      plan_labels=4 rb_name_on_wire=4 bad=[]
+  [2026-12-17T23:42:21]    PASS wires_cover_plan                       
+  [2026-12-17T23:42:21]    PASS wire_total_length_match                plan=220 rb=220
+  [2026-12-17T23:42:21]    PASS nc_list_matches_plan                   plan=0 rb=0 diff=[]
+  [2026-12-17T23:42:21]    PASS attrs_name_eq_value_hidden_value_shown 
+  [2026-12-17T23:42:21]    PASS netlist_diff_zero                      diffs=0 []
+  [2026-12-17T23:42:21]    PASS drc_zero                               {}
+  [2026-12-17T23:42:21]    PASS lint_zero                              {}
+  [2026-12-17T23:42:21]    PASS text_bbox_overlap_zero                 []
+  [2026-12-17T23:42:21]    PASS final_screenshot_exists                C:\Users\Administrator\AppData\Local\Temp\rc1_ev_o8_z72qd\ex\minimal-atomic\shots\05_final_export.png (42800 bytes)
+  [2026-12-17T23:42:21]    PASS final_screenshot_nonblank              final screenshot variance/pixels non-blank: True
+  [2026-12-17T23:42:21]    PASS batch_screenshots_exist                n=6

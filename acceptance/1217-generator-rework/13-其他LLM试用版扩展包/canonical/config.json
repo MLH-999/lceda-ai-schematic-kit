@@ -1,0 +1,25 @@
+{
+ "cli": "",
+ "sessionId": "",
+ "timeoutSec": 180,
+ "outDir": "out",
+ "executorVersion": "3.1.0-rc1",
+ "batchLimits": {
+  "clearWires": 64,
+  "clearParts": 64,
+  "routeWires": 4,
+  "routeFlags": 2,
+  "routeLabels": 2,
+  "ncPins": 16,
+  "attrParts": 8,
+  "atomItems": 8
+ },
+ "boards": {
+  "f407": {
+   "plan": "plans/f407.json"
+  },
+  "tps": {
+   "plan": "plans/tps.json"
+  }
+ }
+}

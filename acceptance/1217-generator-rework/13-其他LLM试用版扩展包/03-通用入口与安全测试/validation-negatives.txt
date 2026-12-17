@@ -1,0 +1,40 @@
+校验负例（plan_tool validate；每条 = code + 字段路径 + 原因 + 修法）
+==============================================================================
+## missing pin (pins.C1.1 deleted)  (2 issues)
+   TARGET_NETLIST_PIN_UNKNOWN     targetNetlist.C1.1               targetNetlist references unknown pin 'C1.1'
+                                                                   fix: Key must be "REF.PIN" of a pin listed in pins
+   LABEL_PIN_MISSING              labels[1]                        label references unknown pin 'C1.1' (ref='C1' pin='1')
+                                                                   fix: labels[i].ref / .pin must name an existing part pin
+
+## duplicate ref (parts[1].ref=J1)  (8 issues)
+   PART_REF_DUPLICATE             parts[1].ref                     duplicate ref 'J1' (already at parts[0])
+                                                                   fix: Every part ref must be unique
+   BLOCK_REF_UNKNOWN              blocks[0].refs[1]                block references unknown part 'C1'
+                                                                   fix: 
+   PINS_EXTRA_REF                 pins.C1                          pins has 'C1' but there is no such part
+                                                                   fix: Remove pins.C1 or add the part
+   BODIES_EXTRA_REF               bodies.C1                        bodies has 'C1' but there is no such part
+                                                                   fix: 
+   TARGET_NETLIST_PIN_UNKNOWN     targetNetlist.C1.1               targetNetlist references unknown pin 'C1.1'
+                                                                   fix: Key must be "REF.PIN" of a pin listed in pins
+   TARGET_NETLIST_PIN_UNKNOWN     targetNetlist.C1.2               targetNetlist references unknown pin 'C1.2'
+                                                                   fix: Key must be "REF.PIN" of a pin listed in pins
+
+## illegal batch index (99)  (3 issues)
+   BATCH_INDEX_OUT_OF_RANGE       batches.route[0].wires[0]        index 99 out of range for wires (len=2)
+                                                                   fix: Use an integer index in 0..1
+   BATCH_COVERAGE_MISSING         batches.route                    wires indices not in any route batch: [0]
+                                                                   fix: Add them to a route block (each wire/flag/label exactly once)
+   WIRE_BATCH_FIELD               wires[0].batch                   wires[0].batch='POWER' != route batch None that lists it
+                                                                   fix: Keep wires[i].batch equal to the route block name that contains i
+
+## NC mismatch (R1.2 target "" but nc empty)  (2 issues)
+   NC_MISMATCH                    nc                               nc != pins with empty target net: missing=['R1.2'] extra=[]
+                                                                   fix: Set nc to exactly the pins whose targetNetlist value is "" (missing: ['R1.2']; extra: [])
+   LABEL_NET_MISMATCH             labels[3].net                    label net 'SIG' != targetNetlist[R1.2]=''
+                                                                   fix: Label net must equal the target net of its pin
+
+## hash error (meta.planHash=0*64)  (1 issues)
+   PLAN_HASH_MISMATCH             meta.planHash                    planHash mismatch: meta=0000000000000000 recomputed=225fff95272b0f63
+                                                                   fix: Recompute: python plan_tool.py hash --plan <file> (or delete meta.planHash and re-init). Do not hand-edit the hash.
+

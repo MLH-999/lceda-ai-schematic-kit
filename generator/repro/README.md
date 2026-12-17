@@ -1,135 +1,134 @@
-# 原理图生成器 · 执行器 v3（canonical，模型无关）
+# canonical/ — 原理图生成执行器 v3.1.0-rc1（模型无关 · 给其他 LLM 用的试用版）
 
-本目录自包含：**计划 + 输入/计算 + 只读检查器 + 离线检查 + 分批 EDA 执行器 + 统一闸门**。
-**不依赖任何 LLM / 在线 API**；`run_offline.py` 与 `run_eda.py` 是仅有的两个入口，纯 Python3 + Pillow（+ 本机 lceda-pro CLI）。
+> **状态：v3.1.0-rc1（release candidate）**。本轮只做了离线 / mock 验证，**没有重跑真实 EDA**（旧 v3.0.0 的 F407/TPS 真实 fresh 仍是旧版图纸证据，不能当 rc1 的真机证据）。
+> 其他 LLM 可以开始试用；**未验证**：新电路真实 EDA 重放、任意电路/任意模型泛化、真实 EDA 上的原子任务时序。
 
-> 由第 3 轮 canonical（executor v2）定点改造，执行器语义版本 **`EXECUTOR_VERSION = "3.0.0"`**。
-> 计划（plans/）、目标网表、坐标、导线、地符号、标签、NC 均未改变（F407 planHash `d3efab45…`，TPS `6db61803…`）。
-> TPS 选型 7 项 BLOCKED 保留（VIN_RANGE / L_DCR / L_COPPER_LOSS / COUT_EFFECTIVE / VOUT_RIPPLE / COUT_RIPPLE_CURRENT / CIN_EFFECTIVE）。
-
-## 两个入口
+## 0. 其他 AI 从这里开始（最短路径）
 
 ```powershell
-cd <this dir>
+# 0) 环境：Python 3.11 + Pillow；立创EDA 专业版 + 一个活着的 lceda-pro 会话（只有真机执行才需要）
+cd canonical
 
-python run_offline.py
-#  干净副本（无回读）：20 PASS / 0 FAIL → out/offline_result.json
-#  已有双图最终回读（run_eda 跑过之后）：22 PASS / 0 FAIL（多 2 条 readback gate）
-#  --out <dir> 自动创建；结果写 <dir>/offline_result.json
+# 1) 拿一个最小可校验示例，先跑离线校验（不需要 EDA、不需要 LLM）
+python run_offline.py --plan plan.example.json --out out_example
 
-python run_eda.py --board both --fresh
-#  --fresh：建立新 run/checkpoint（清空旧 shots/stages/final_readback/gate.json），清空授权页 → 分批重建 → 回读 → gate
-#  退出码 0 仅当 drawing_pass（PASS 或 PASS_WITH_BLOCKED）
-#  → <out>/<board>/checkpoint.json, run.log, stages/, shots/, final_readback.json, gate.json, perf.json
-#  → <out>/gate_summary.json
+# 2) 用模板起一个新 plan，按 plan.schema.json / LLM_GUIDE.md 填
+python plan_tool.py init --board myboard --out ..\myboard-plan.json
+python plan_tool.py validate --plan ..\myboard-plan.json      # 有错会给出 字段路径 + code + 修法
+
+# 3) 通过后，用户确认空白页与清页权限 → 真机执行（只在这一步需要 EDA 会话）
+python run_eda.py --plan ..\myboard-plan.json --session <id> --out ..\out-myboard --fresh --allow-clear
+#    之后重放同一 plan（不带 --fresh）只续跑；已完成阶段 0 次 EDA invoke
+python run_eda.py --plan ..\myboard-plan.json --session <id> --out ..\out-myboard
+
+# 4) 读结果：<out>/<board>/gate.json、perf.json、checkpoint.json、error.json、shots/05_final_export.png
 ```
 
-其它用法：
+**读什么**：`LLM_GUIDE.md`（怎么生成合法 plan）、`PROMPT.md`（通用提示词）、`plan.schema.json`、`plan.example.json`、`examples/minimal-atomic/`。
+**旧样例（兼容入口，不是新电路必需）**：`python run_eda.py --board both --fresh --allow-clear`（f407/tps 样例 plan 在 `plans/`）。
 
-```powershell
-python run_eda.py --board both              # 续跑：已完成阶段直接 SKIP（0 次 invoke）；状态对不上 → STATE_CONFLICT 停手（不自动清空）
-python run_eda.py --board both --only-final # 只重做最终回读 + gate（不跳过状态校验：仅用于已完成的图）
-python run_eda.py --session <id> --out D:\x\out --timeout 180
-```
+## 1. 两个入口 + 一个工具
 
-`config.json`：`cli`（lceda-pro.exe 绝对路径）、`sessionId`（默认会话；可 `--session` / 环境变量 `LCEDA_SESSION` 覆盖）、`timeoutSec`（默认 180）、
-`batchLimits`（见下）、`outDir`。**EDA 会话要先活着**：`lceda-pro session list` 中 `status=alive`；否则退出码 2 / `EDA_UNAVAILABLE`。
-（`--only-final` 不改变"计算 `final_nonblank`"的规则：仍用本轮 `getPngFile` 导出图实测。）
-
-## 执行器 v3 的 5 个机制
-
-### 1. 检查点真正跳过已完成阶段（`checkpoint.json`）
-
-每个阶段记录：`planHash`、`executorVersion`(3.0.0)、`stageId`、`status`、**状态指纹 `fp`**（parts+坐标+旋转 / 地符号锚点 / 每段导线 net+坐标 / 标签锚点 的 fnv 哈希）、`elapsed`、`shot`/`export` 路径、`at`、必要警告（`kind`/`created`/`skipped`/`counts` 等）。
-`checkpoint.json` 另含 `order`（完成顺序）、`cleared`/`clearedFp`、`runId`、`attempts`、`inFlight`、`partial`、`assumedDone`、`finalExport`、`gateStatus`。**每阶段完成后立即原子写**（tmp + `os.replace`）。
-
-续跑（不带 `--fresh`）：
-
-- `00_open` 先只读拿实际 `fp`，与 checkpoint 比对：
-  - 等于某已完成阶段的 `fp` → 保留其前缀；其后记录全部作废并从下一阶段继续（**状态落后于检查点 → 回到安全未完成阶段**）；
-  - 等于最后记录 → 正常续跑；已完成且 `fp` 仍一致 → **直接 SKIP，不发任何 EDA invoke**（`SKIP ... 0 EDA invoke`）；
-  - 等于 `partial.fp`（上一轮某阶段写完但批检失败）→ 从该阶段重跑（幂等）；
-  - `inFlight` 阶段存在且实际 `fp` 不在记录中（被 kill 打断）→ 从该 inFlight 阶段重跑（幂等），其之前的阶段记 `assumedDone`（不重跑）；
-  - `cleared=false` → 清空阶段被中断 → 继续做幂等清空；
-  - 其它任何不一致 → **`STATE_CONFLICT`**：只做了 `00_open` 只读探测，不写、不清空，写 `error.json`，非零退出。
-  - checkpoint 的 `planHash`/`executorVersion` 不同 → 视为新 epoch：清空并全量重跑（不会误跳过）。
-  - 没有任何 checkpoint 又没 `--fresh` → `STATE_CONFLICT`（不自动清空）。
-- `--fresh` 建立新 run：清空 `shots/`、`stages/`，删除旧 `final_readback.json`/`gate.json`/`perf.json`/`error.json`，`attempts` 从 0 开始，**不混入旧 run 的截图/完成状态**。
-
-### 2. 普通批次不关/不开文档；只在三个节点做完整持久化
-
-- **普通批次**：写入 → `sch_Document.save()` → `waitForAllDocsConsistent()` → 回读（当前活动页）→ 网表检查 → DRC/lint → 截图 → checkpoint → 下一批。**不关、不开**。
-- **完整 close/reopen**：① `01_clear_finalize`；② `05_final_read`；③ 读取失败时的有限恢复。
-- 恢复：`openPage()` 内部自带兜底（`getAll` 失败 → 重开图页再等一次）；单个阶段最多恢复一次；超时另有协议（见 §5）。同一阶段连续无进展 → 停止并 `BLOCKED`。
-
-### 3. 子批拆分（`batchLimits`，可配置）
-
-| 项 | 默认 | 说明 |
+| 命令 | 作用 | 退出码 |
 |---|---|---|
-| `routeWires` | **4** | 每次 route invoke 最多 4 条计划导线 |
-| `routeFlags` | **2** | 每次最多 2 个地符号 |
-| `routeLabels` | **2** | 每次最多 2 个 `addNetLabel` |
-| `ncPins` | **16** | 每次 `setNoConnect` 最多 16 个引脚 |
-| `attrParts` | **8** | 每次属性归一化最多 8 个器件 |
-| `clearWires` / `clearParts` | 64 / 64 | 清空批：用批量数组 `delete(ids[])`（一次调用删 ≤64 线 / ≤64 件；实测 42 线+45 件 ≈ 0.14s），整页清空只需 1 批 + finalize |
+| `python run_offline.py --plan <plan.json> --out <dir>` | 校验任意 plan：schema/字段、几何、连通性仿真、planHash、atomic 覆盖 | 0 全过；1 有 FAIL |
+| `python run_eda.py --plan <plan.json> --session <id> --out <dir> [--fresh --allow-clear] [--timeout s] [--only-final]` | 通用单 plan 执行：原子任务 → 分层 DRC → 最终闸门 | 0 drawing_pass；1 FAIL；2 EDA 不可用 |
+| `python plan_tool.py init --board <n> --out <p> [--example]` | 生成模板 / 复制示例（`--example`） | 0 / 1 |
+| `python plan_tool.py validate --plan <p> [--json]` | 校验并打印每条 issue：`CODE  字段路径  原因  fix: …` | 0 valid；1 issues |
+| `python plan_tool.py hash --plan <p> [--write]` | 重算/写入 `meta.planHash` | 0 |
+| `python tests/test_executor.py [--quick]` | 离线+mock 回归（不连 EDA） | 0 全过 |
 
-子批 id：`03_route_<block>_<idx>_w|f|l`、`03_check_<block>`（块级只读检查）、`04_nc_<idx>`、`04_attr_<idx>`、`05_final_read`。
-按 plan 原顺序（块顺序不变、块内 wires→flags→labels）切分；**不改变 plan 的电气内容/归属/依赖顺序**（`test_subbatch_split` 自动断言：拆分前后 parts/wires/flags/labels/NC/属性覆盖与坐标逐项一致，批 ≤ limits）。
-每个子批只回读/检查受影响范围；**功能块结束时** `03_check_<block>` 做块级网表+DRC/lint 检查；**最终** `05_final_read` 做全量 NC/属性/网表/DRC/lint/文字/截图/导出检查（`gate.evaluate` 全量 pin 数 160 / 34、NC 列表、属性逐件）。
+- `--board {f407,tps,both}` 是**旧样例兼容入口**（用 `plans/` 里的样例）；新电路用 `--plan`，**不需要改 `config.json.boards`**。
+- `--fresh` 单独**不会**清页：必须同时 `--allow-clear`（明确授权）。清页前还会校验「实际打开的项目/页 UUID == plan 的 `projectUuid`/`pageUuid`」，不符或读不到 → `STATE_CONFLICT`，不写不清。
+- 不带 `--fresh`：只续跑；状态不明 → `STATE_CONFLICT`，不自动清空。
+- `--out` 每个 run 一个目录（`<out>/<board>/`：`checkpoint.json`、`run.log`、`shots/`、`final_readback.json`、`gate.json`、`perf.json`、失败时 `error.json`/`diagnostic_*.json`）。不会覆盖 plan/canonical。
+- 会话/CLI 路径：`--session` / `LCEDA_SESSION` / `config.json.sessionId`；`--cli` / `LCEDA_CLI` / `config.json.cli`（**发布包 config.json 里 cli/sessionId 为空**，必须由调用方提供）。
 
-### 4. 中间态白名单（只有“未完成的图”允许；最终闸门无白名单）
+## 2. v3.1 的 4 个机制（对照任务书 P0-A）
 
-| 规则 | 适用 | 原因 |
+### 2.1 器件连接原子任务（`lib/atomic.py`）
+
+不再「全部 wires → 全部 flags → 全部 labels」。每个 route block 被确定性拆成**原子任务**（纯 plan 推导，无 LLM）：
+
+| 原子类型 | 规则 | 例子（F407 / TPS） |
 |---|---|---|
-| `CHECKFLOATPIN` | 全部中间阶段 | 引脚尚未全部连接 / NC 未打 |
-| `SHOWDANDLING` / `SHOWFLOATING` | 全部中间阶段 | 子批增量布线中网络尚未接满 |
-| `ATTRMATCHCODE` | 全部中间阶段 | `Name=Value` 在 `04_attr_*` 才归一 |
-| `TXT-SYM` | 全部中间阶段 | 属性归一前默认 Name/Value 文字可能压符号（如 D1 的 `KT-0603R`） |
-| `WIRE-DANGLE` / `ORPHAN-WIRE` | **仅** route 子批 | 导线端点要等地符号/下一子批才接上（同块后面 flags/labels 才建） |
+| `device2`（两脚器件） | 该器件两侧的必要连接（导线 + 该引脚上的标签 + 导线末端的地符号）合成**一个 stage**；先 side1 再 side2；两脚都写完才做**一次**回读/检查 → **一个检查点** | F407 C13：side1=w0（U1.12→C13.1），side2=w4+flag（C13.2→GND）；TPS C1：side1=w1（C1.1→VIN rail），side2=w6（C1.2→GND rail） |
+| `ic-net`（多脚 IC 的功能组） | 该 IC 的引脚按**目标网络**分组（电源/地/接口组）；只含不落在两脚器件上的那些导线 | F407 `U1 3V3 组`（7 条 VDD 线）、`U1 GND 组`（5 条 VSS 线）；TPS `U1 VIN_12V 组`、`U1 EN 组` |
+| `label-net` | 同一 net 的标签成对写（如 SWIO 的 U1.72 + J1.2） | F407 SWD `标签 SWIO`（2 个标签） |
+| `rail` / `flag` | 不触引脚的干线导线按几何连通分组；孤立地符号单独成组 | F407 DECOUPLING `rail 0`（3V3 干线）、TPS `input GND rail` |
 
-不在表内的（`ONENETNAME`、`OVERLAPPING`、`LBL-*`、`SYM-*`、`FLAG-WIRE` …）→ 该阶段 `DRC_LINT_FAIL` / `NETLIST_DIFF` 立即停手。
-块级检查只用“非 route-only”的那部分表；最终 `gate` 要求 DRC 0 / lint 0。
+- **排序 = 依赖顺序**：`rail` → 带命名导线的原子（网络名提供者，如 TPS `w11 net=EN`）→ 标签原子 → 其余；同优先级按 plan 首次出现顺序。这样每个原子检查时，它要连的网名/干线已经存在。
+- 两脚器件的「桥接线」（同时接两个两脚器件，如 F407 w17 R3.2→D1.1）**属于两个器件原子**（各自两侧都完整）；执行时幂等去重（已覆盖导线 skip）。
+- 单次 invoke 图元上限 `batchLimits.atomItems = 8`；原子某侧超过 8 项时拆成**同一 stage 内的多个子步骤**（`/s0`、`/s1` 内的多个 chunk），不会在两侧之间插 DRC 或 LLM。
+- **失败语义**：side1 写入失败（`fails` 非空）→ 立即 `ATOM_SIDE_FAILED`，**不写 side2**；超时 → 只读探测对账 → 幂等重发（见 §2.4）；全部侧写完后才做本地检查 → 通过才 `_record_stage`（**一个原子 = 一个检查点**）。
+- 覆盖守恒：每个 wire/flag/label 至少属于一个原子（桥接线可属两个），原子内不重复；`tests` 有断言（F407 40 个原子 / TPS 22 个原子；`wires 65/33, flags 18/7, labels 12/0` 全覆盖）。
 
-### 5. 超时恢复协议（`REQUEST_TIMEOUT` / `UNKNOWN_OR_STILL_RUNNING`）
+### 2.2 分层 DRC / lint（`lib/localcheck.py` + `run_eda.py`）
 
-1. 不立即发新写命令；等待有界时间（6s、12s…）后做 **只读 `00_open`** 状态探测；
-2. 与上次记录的 `fp` 比较：变了 → 有进展（`no_progress=0`）→ 重发同一幂等阶段（已完成的子项会被 skip）→ 最多 8 次“有进展的超时”；
-   没变 → `no_progress+=1`；**连续 2 次无进展** → `EDA_TIMEOUT_NO_PROGRESS`，`error.json` 结构化记录（含 stage、fp、日志）→ 退出码 1；
-3. 超时绝不记为成功（checkpoint 不写该 stage 的 done）；`partial` 记录已经产生的 `fp` 以便下次续跑；
-4. `EDA_UNAVAILABLE`（会话死/无 JSON）→ 退出码 2；`STATE_CONFLICT` → 退出码 1。
+| 层 | 检查内容 | 全量 DRC？ |
+|---|---|---|
+| place 子批 | 只回读：位号/坐标/旋转 vs plan、引脚坐标 vs plan、**几何**（本体重叠 / 越界 `pageBounds` / 重复） | ❌ 不调用 DRC |
+| 原子任务完成 | 本原子受影响引脚：EDA 网表 == targetNetlist；**局部连通性 + 意外短接**（对回读做几何 union-find 仿真，比较每个受影响引脚的仿真网络）；几何 lint（零长、重复段、不同网重叠、导线穿引脚、悬空端点） | ❌ 不调用 DRC |
+| 功能块完成 `03_blockdrc_<block>` | 一次完整 DRC + lint + 本块受影响引脚全量网表 | ✅ **每块 1 次** |
+| 整页完成 `05_final_read` | 全量网表 / DRC / lint / NC / 属性 / 文字 / 截图 / `getPngFile` 导出；**无白名单** | ✅ 1 次 |
+| 异常诊断 | 原子本地检查失败 → 追加 **1 次**诊断 DRC（`diag:<stage>`），写 `diagnostic_<stage>.json`（含触发原因），然后失败停止 | 仅异常 |
 
-## 目录
+**完整 DRC 调用次数**（无异常）：F407 = 11 块 + final = **12**（v3.0.0：54）；TPS = 7 块 + final = **8**（v3.0.0：25）。`perf.json.counters.fullDrcCalls / fullDrcTriggerStages` 记录。
+
+**中间态精确限定**（`localcheck.classify_intermediate`）：块完成时只允许
+- DRC `CHECKFLOATPIN` / `SHOWDANDLING` / `SHOWFLOATING`，且其 primitives 里的**位号必须属于尚未完成的 block**（属已完成 block → 失败）；
+- DRC `ATTRMATCHCODE` 与 lint `TXT-SYM`：**仅当属性阶段尚未执行**（`attrs_done=False`）；
+- 任何其它规则 / 已完成 block 的报错 / 计数对不上 → `DRC_LINT_FAIL` 立即失败。
+块级检查与最终 gate **不使用** route-only 白名单；最终 DRC=0、lint=0 才过。
+
+### 2.3 固定等待
+
+- 去掉了逐对象 `sleep(40~150ms)` 循环：写入后只在 `save → waitForAllDocsConsistent` 之后统一回读（API 返回 + 文档一致性判断）。
+- 仍保留的等待（有原因、有上限）：`openPage()` 的项目/文档就绪轮询（最多 14×1.5s + 12×0.4s，EDA 异步打开）；`waitForDocumentReady`；`shot()` 的 zoom 后 0.8s 渲染；`sleep(100~150ms)` 在 save 后给文档一致性的余量；超时恢复等待 `4s + 4s×no_progress`（有界，≤2 次无进展即停）。
+
+### 2.4 超时恢复协议
+
+`REQUEST_TIMEOUT`（`UNKNOWN_OR_STILL_RUNNING`）→ 等 4s/8s → 只读 `00_open` 探测 → 状态指纹 `fp` 变了（有进展）→ 重发同一幂等子步骤（已写项 skip）→ 最多 8 次“有进展的超时”；`fp` 连续 2 次不变 → `EDA_TIMEOUT_NO_PROGRESS`（`error.json`，退出 1）；**超时绝不记 done**；`partial` 记录实际 `fp` 供下次续跑。
+
+### 2.5 perf.json（`04-调用次数与性能统计` 有 mock 样例）
 
 ```
-plans/f407.json, plans/tps.json       canonical 计划（parts/wires/flags/labels/targetNetlist/nc/pins/bodies/pinRot/batches/meta.planHash）
-plans/*.sha256                        planHash（去 meta 后 sha256）
-inputs/TPS62933F-calculations.json    TPS 计算（28 条 + derivedFacts.UVLO=8.52/7.51 V）
-inputs/docs/                          TPS 文档 + TI 手册 PDF（tps62933f.pdf）
-checker/index.js                      只读检查器 v9.16.1（只修过 line 多段解析 bug；无写接口）
-lib/jsgen.py                          各阶段 invoke 的 JS（prelude/stateFp/子批 stage；不关/不开普通批）
-lib/eda.py                            lceda-pro invoke 封装（拼 checker、JSON raw_decode、EdaError.code）
-lib/offline.py                        几何、连通性仿真、计划一致性
-lib/textaudit.py                      snapshot() 文字包围盒重叠审计
-lib/gate.py                           统一最终闸门（PASS / PASS_WITH_BLOCKED / FAIL）
-run_offline.py, run_eda.py, config.json
-out/                                  运行输出（自动创建）
+counters: edaWriteInvokes / edaReadInvokes / totalInvokes
+          fullDrcCalls / fullDrcTriggerStages[]
+          atomicTaskCount / atomicTaskDone / checkpointCount
+          closeOpenCount / timeoutCount / recoveryCount / skippedStages
+          llmCallsDuringReplay   (= lib.llmguard.LlmGuard.count(); architecture guard, never called)
+wall: totalWall / placeWall / routeWall / blockCheckWall / ncAttrWall / finalWall / clearWall
+evidence: "mock/fake-eda" | "real-eda"    ← mock 秒数不得当真机数据用
 ```
+`closeOpenCount`：完整 close→open 只发生在 `01_clear_finalize`、`05_final_read`（各 +1）；普通 place/原子/块级检查不关不开。
 
-## 统一最终闸门（`lib/gate.py` → `out/<board>/gate.json`）
+## 3. 页面安全（P0-B）
 
-`drawing_gate_pass` = 全部 `checks[].ok`：
-`plan_hash_matches_build_input`、`parts_count`、`parts_coords_rot_match_plan`、`flags_count`、`flags_anchors_match_plan`、`labels_match_plan`、
-`wires_cover_plan`、`wire_total_length_match`、`nc_list_matches_plan`、`attrs_name_eq_value_hidden_value_shown`、`netlist_diff_zero`、
-`drc_zero`、`lint_zero`、`text_bbox_overlap_zero`、`final_screenshot_exists`、`final_screenshot_nonblank`、`batch_screenshots_exist`。
+`00_open` 只读返回 `identity = {projectUuid, pageUuid, pageName, schematicName}`（`eda.dmt_Project.getCurrentProjectInfo()` + `eda.dmt_Schematic.getCurrentSchematicPageInfo()`）。
+写任何东西之前：`projectUuid` 与 `pageUuid` 必须与 plan 完全一致，否则 `STATE_CONFLICT`；identity 读不到 → `STATE_CONFLICT`（fail-closed）。
+`--fresh` 无 `--allow-clear` → `CLEAR_NOT_ALLOWED`（**0 次 EDA invoke**，连 out 目录都不建）。
+非 fresh 且 checkpoint 的 `planHash/executorVersion` 不匹配 → `STATE_CONFLICT`（不再自动清空）。无 checkpoint 的非 fresh → `STATE_CONFLICT`。
 
-- 最终图 = **本轮** `05_final_read` 里 `eda.sch_ManufactureData.getPngFile('final.png',{width:2400})` 的导出 → `out/<board>/shots/05_final_export.png`；
-  `run_eda.py::_gate()` 用 PIL 实测 `png_nonblank()`（灰度 stddev>3 且宽≥1200；缺图/不可读/无 Pillow → False）并作为 `final_nonblank` 传给 `gate.evaluate()`；空帧 → FAIL + 退出码 1。`gate.json` 记录 `finalExport`/`finalNonblank`。
-- gate.json 只由 `run_eda.py::_gate()` 写出；没有手改/没有硬编码 True。
-- TPS：`selection_status=BLOCKED`（7 条）→ `status=PASS_WITH_BLOCKED`，不得宣称“电源选型全部通过”。
+## 4. 错误码（`error.json` / `gate_summary.errorCodes`）
 
-## 运行环境
+`PLAN_INVALID`、`STATE_CONFLICT`、`CLEAR_NOT_ALLOWED`、`CLI_USAGE`、`EDA_CLI_MISSING`、`EDA_UNAVAILABLE`（退出 2）、`EDA_TIMEOUT_NO_PROGRESS`、`ATOM_SIDE_FAILED`、`ATOM_CHECK_FAILED`、`NETLIST_DIFF`、`DRC_LINT_FAIL`、`PLACE_GEOMETRY_FAIL`、`EXECUTION_FAIL`、`SCREENSHOT_FAIL`。
 
-- Windows + Python 3.11（任意 python3，如 `python` / `py -3`）+ **Pillow**
-- 立创EDA 专业版 4.1.128 已启动且有活着的 `lceda-pro` 会话（`lceda-pro session list` → alive）
-- 那个会话里**不需要**预装扩展：只读检查器 `checker/index.js` 由 `lib/eda.py` 在每次 invoke 前拼进代码（`edaEsbuildExportName.lintJSON()/snapshot()`）
-- 会话状态漂移（`DOCUMENT_NOT_ACTIVE`、越来越慢）时：`lceda-pro session close <id> --destroy` → `lceda-pro open` 拿新 sessionId → 写 `config.json` 或 `--session`，再 `run_eda.py --board ...` 续跑即可（状态/检查点都在磁盘上）。
+## 5. 目录
+
+```
+run_offline.py  run_eda.py  plan_tool.py  config.json  requirements.txt
+plan.schema.json  plan.example.json  LLM_GUIDE.md  PROMPT.md  README.md
+plans/f407.json  plans/tps.json (+ .sha256)   inputs/ (TPS 计算/文档/手册)   checker/index.js
+examples/minimal-atomic/plan.json + README.md
+lib/{atomic,localcheck,plancheck,gate,offline,textaudit,jsgen,eda,llmguard}.py
+```
+依赖：Python 3.11 + **Pillow**（`pip install -r requirements.txt`）；真机执行另需 lceda-pro 会话。核心脚本无网络、无 LLM SDK、无 API Key（`tests` 16a 静态扫描）。
+
+## 6. 已知限制（摘要，详见 `../05-已知限制.md`）
+
+- **新电路真实 EDA 未验证**；rc1 的全部通过项是离线 + FakeEda mock。
+- 原子分组与排序完全由 plan 推导：若 plan 的导线/标签几何让某原子的网名来自**更晚**的原子（依赖顺序没被排序规则覆盖），本地检查会 `ATOM_CHECK_FAILED` 并给 `diagnostic_*.json` —— 这是 fail-closed 的设计（不会假通过），遇到时按 `LLM_GUIDE.md` 调整 plan（让命名导线/标签先出现，或把该连接并入同一 route block）。
+- 多脚 IC 的功能组按「目标网络」分组，不识别“电源/去耦/接口”的语义（plan 里的 block 划分就是功能组）。
+- 真实 EDA 的 `getPngFile`、DRC primitives 文本格式等只在 v3.0.0 的真机上验证过；v3.1 的解析路径（`readDrc` items、`readLint` findings refs）需真机复验。
+- TPS 7 项选型 BLOCKED 保留；任意电路/任意模型泛化未验证。

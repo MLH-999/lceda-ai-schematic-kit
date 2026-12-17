@@ -1,0 +1,312 @@
+{
+ "board": "f407",
+ "planHash": "d3efab450f8c2b62760f6f2e95d77b020970aad7de3c57974a00c884084d087d",
+ "startedAt": "2026-12-17T19:13:09",
+ "stages": {
+  "00_open": {
+   "status": "done",
+   "at": "2026-12-17T19:34:37",
+   "elapsed": 15.5,
+   "shot": null,
+   "export": null
+  },
+  "01_clear_00": {
+   "status": "done",
+   "at": "2026-12-17T19:13:52",
+   "elapsed": 29.0,
+   "shot": null,
+   "export": null
+  },
+  "01_clear_01": {
+   "status": "done",
+   "at": "2026-12-17T19:15:18",
+   "elapsed": 86.1,
+   "shot": null,
+   "export": null
+  },
+  "01_clear_02": {
+   "status": "done",
+   "at": "2026-12-17T19:15:44",
+   "elapsed": 25.9,
+   "shot": null,
+   "export": null
+  },
+  "01_clear_03": {
+   "status": "done",
+   "at": "2026-12-17T19:16:10",
+   "elapsed": 25.9,
+   "shot": null,
+   "export": null
+  },
+  "01_clear_04": {
+   "status": "done",
+   "at": "2026-12-17T19:16:35",
+   "elapsed": 25.1,
+   "shot": null,
+   "export": null
+  },
+  "01_clear_05": {
+   "status": "done",
+   "at": "2026-12-17T19:16:50",
+   "elapsed": 15.0,
+   "shot": null,
+   "export": null
+  },
+  "01_clear_06": {
+   "status": "done",
+   "at": "2026-12-17T19:17:05",
+   "elapsed": 14.9,
+   "shot": null,
+   "export": null
+  },
+  "01_clear_07": {
+   "status": "done",
+   "at": "2026-12-17T19:17:17",
+   "elapsed": 12.0,
+   "shot": null,
+   "export": null
+  },
+  "01_clear_08": {
+   "status": "done",
+   "at": "2026-12-17T19:17:29",
+   "elapsed": 12.0,
+   "shot": null,
+   "export": null
+  },
+  "01_clear_09": {
+   "status": "done",
+   "at": "2026-12-17T19:17:44",
+   "elapsed": 14.6,
+   "shot": null,
+   "export": null
+  },
+  "01_clear_10": {
+   "status": "done",
+   "at": "2026-12-17T19:17:50",
+   "elapsed": 6.4,
+   "shot": null,
+   "export": null
+  },
+  "01_clear_11": {
+   "status": "done",
+   "at": "2026-12-17T19:17:59",
+   "elapsed": 9.0,
+   "shot": null,
+   "export": null
+  },
+  "01_clear_finalize": {
+   "status": "done",
+   "at": "2026-12-17T19:18:15",
+   "elapsed": 16.0,
+   "shot": null,
+   "export": null
+  },
+  "02_place_MCU": {
+   "status": "done",
+   "at": "2026-12-17T19:34:59",
+   "elapsed": 22.3,
+   "shot": "shots\\02_place_MCU.png",
+   "export": null
+  },
+  "02_place_HSE": {
+   "status": "done",
+   "at": "2026-12-17T19:35:21",
+   "elapsed": 21.9,
+   "shot": "shots\\02_place_HSE.png",
+   "export": null
+  },
+  "02_place_VCAP": {
+   "status": "done",
+   "at": "2026-12-17T19:35:44",
+   "elapsed": 23.1,
+   "shot": "shots\\02_place_VCAP.png",
+   "export": null
+  },
+  "02_place_RESET": {
+   "status": "done",
+   "at": "2026-12-17T19:36:09",
+   "elapsed": 24.8,
+   "shot": "shots\\02_place_RESET.png",
+   "export": null
+  },
+  "02_place_BOOT": {
+   "status": "done",
+   "at": "2026-12-17T19:36:29",
+   "elapsed": 20.0,
+   "shot": "shots\\02_place_BOOT.png",
+   "export": null
+  },
+  "02_place_LED": {
+   "status": "done",
+   "at": "2026-12-17T19:36:49",
+   "elapsed": 20.0,
+   "shot": "shots\\02_place_LED.png",
+   "export": null
+  },
+  "02_place_LSE": {
+   "status": "done",
+   "at": "2026-12-17T19:37:09",
+   "elapsed": 20.0,
+   "shot": "shots\\02_place_LSE.png",
+   "export": null
+  },
+  "02_place_LDO": {
+   "status": "done",
+   "at": "2026-12-17T19:37:29",
+   "elapsed": 20.0,
+   "shot": "shots\\02_place_LDO.png",
+   "export": null
+  },
+  "02_place_DECOUPLING": {
+   "status": "done",
+   "at": "2026-12-17T19:37:49",
+   "elapsed": 20.0,
+   "shot": "shots\\02_place_DECOUPLING.png",
+   "export": null
+  },
+  "02_place_SWD": {
+   "status": "done",
+   "at": "2026-12-17T19:38:14",
+   "elapsed": 25.2,
+   "shot": "shots\\02_place_SWD.png",
+   "export": null
+  },
+  "02_place_PWR_IN": {
+   "status": "done",
+   "at": "2026-12-17T19:38:35",
+   "elapsed": 20.9,
+   "shot": "shots\\02_place_PWR_IN.png",
+   "export": null
+  },
+  "03_route_HSE": {
+   "status": "done",
+   "at": "2026-12-17T19:39:03",
+   "elapsed": 28.0,
+   "shot": "shots\\03_route_HSE.png",
+   "export": null
+  },
+  "03_route_VCAP": {
+   "status": "done",
+   "at": "2026-12-17T19:39:31",
+   "elapsed": 27.9,
+   "shot": "shots\\03_route_VCAP.png",
+   "export": null
+  },
+  "03_route_RESET": {
+   "status": "done",
+   "at": "2026-12-17T19:39:57",
+   "elapsed": 26.0,
+   "shot": "shots\\03_route_RESET.png",
+   "export": null
+  },
+  "03_route_BOOT": {
+   "status": "done",
+   "at": "2026-12-17T19:40:20",
+   "elapsed": 23.0,
+   "shot": "shots\\03_route_BOOT.png",
+   "export": null
+  },
+  "03_route_LED": {
+   "status": "done",
+   "at": "2026-12-17T19:40:43",
+   "elapsed": 23.0,
+   "shot": "shots\\03_route_LED.png",
+   "export": null
+  },
+  "03_route_LSE": {
+   "status": "done",
+   "at": "2026-12-17T19:41:06",
+   "elapsed": 23.0,
+   "shot": "shots\\03_route_LSE.png",
+   "export": null
+  },
+  "03_route_LDO": {
+   "status": "done",
+   "at": "2026-12-17T19:41:29",
+   "elapsed": 23.2,
+   "shot": "shots\\03_route_LDO.png",
+   "export": null
+  },
+  "05_final_read": {
+   "status": "done",
+   "at": "2026-12-17T20:29:16",
+   "elapsed": 28.2,
+   "shot": "shots\\05_final_read.png",
+   "export": "shots\\05_final_export.png"
+  }
+ },
+ "cleared": true,
+ "attempts": 5,
+ "lastRunAt": "2026-12-17T20:28:48",
+ "status": "done",
+ "stageWarnings": {
+  "03_route_HSE": {
+   "drc": {
+    "ATTRMATCHCODE": 1,
+    "CHECKFLOATPIN": 4
+   },
+   "lint": {
+    "TXT-SYM": 1
+   }
+  },
+  "03_route_VCAP": {
+   "drc": {
+    "ATTRMATCHCODE": 1,
+    "CHECKFLOATPIN": 4
+   },
+   "lint": {
+    "TXT-SYM": 1
+   }
+  },
+  "03_route_RESET": {
+   "drc": {
+    "ATTRMATCHCODE": 1,
+    "CHECKFLOATPIN": 4
+   },
+   "lint": {
+    "TXT-SYM": 1
+   }
+  },
+  "03_route_BOOT": {
+   "drc": {
+    "ATTRMATCHCODE": 1,
+    "CHECKFLOATPIN": 4
+   },
+   "lint": {
+    "TXT-SYM": 1
+   }
+  },
+  "03_route_LED": {
+   "drc": {
+    "ATTRMATCHCODE": 1,
+    "CHECKFLOATPIN": 4
+   },
+   "lint": {
+    "TXT-SYM": 1
+   }
+  },
+  "03_route_LSE": {
+   "drc": {
+    "ATTRMATCHCODE": 1,
+    "CHECKFLOATPIN": 4
+   },
+   "lint": {
+    "TXT-SYM": 1
+   }
+  },
+  "03_route_LDO": {
+   "drc": {
+    "ATTRMATCHCODE": 1,
+    "CHECKFLOATPIN": 4
+   },
+   "lint": {
+    "TXT-SYM": 1
+   }
+  }
+ },
+ "failedAt": "2026-12-17T20:07:39",
+ "failedStage": "eda",
+ "failedMessage": "invoke 04_nc_attrs: {\"code\": \"REQUEST_TIMEOUT\", \"message\": \"invoke timed out after 599750ms (budget 600000ms; gave up waiting; the code may still be running in the render, and its result will be discarded)\", \"cause\": {\"executionState\": \"UNKNOWN_OR_STILL_RUNNING\", \"invocationId\": \"e3fe88cd-7643-479f-bbb8-d8c6580edb02\"}}",
+ "finalExport": "shots\\05_final_export.png",
+ "gateStatus": "PASS"
+}

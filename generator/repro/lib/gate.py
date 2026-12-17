@@ -143,6 +143,10 @@ def evaluate(plan, rb, plan_hash_ok, shots, calcs=None):
         for it in calcs.get('items', []):
             if str(it.get('status', '')).upper() == 'BLOCKED':
                 blocked.append(it.get('id'))
+    for b in (plan.get('blocked') or []):
+        bid = b.get('id') if isinstance(b, dict) else str(b)
+        if bid and bid not in blocked:
+            blocked.append(bid)
     overall_pass = all(c['ok'] for c in checks)
     if overall_pass and blocked:
         status = 'PASS_WITH_BLOCKED'
@@ -151,5 +155,5 @@ def evaluate(plan, rb, plan_hash_ok, shots, calcs=None):
     else:
         status = 'FAIL'
     return {'board': plan.get('board'), 'status': status, 'drawing_gate_pass': overall_pass,
-            'selection_blocked': blocked, 'selection_status': 'BLOCKED' if blocked else ('PASS' if calcs else 'NOT_CHECKED'),
+            'selection_blocked': blocked, 'selection_status': 'BLOCKED' if blocked else ('PASS' if (calcs or plan.get('blocked') is not None) else 'NOT_CHECKED'),
             'checks': checks}

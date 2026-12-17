@@ -1,24 +1,29 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""run_eda.py — executor v3: sub-batched, checkpointed, state-reconciled EDA replay + unified gate.
+"""run_eda.py — executor v3.1.0-rc1: generic --plan entry, atomic device-connection tasks,
+layered DRC/lint, page safety, checkpoint skip, timeout protocol, unified final gate.
 
-Executor v3 changes vs v2:
-  * checkpoint is authoritative: a stage whose (planHash, executorVersion, stageId) is recorded done and
-    whose recorded state fingerprint still matches the actual state is SKIPPED WITHOUT ANY EDA INVOKE;
-  * `00_open` reconciles checkpoint vs actual state (STATE_CONFLICT on unexpected drift; truncates to the
-    matching prefix if state is behind; never auto-clears outside --fresh);
-  * normal batches no longer close/reopen the document (write -> save -> wait consistent -> read -> netcheck
-    -> DRC/lint -> screenshot -> checkpoint); full close/open only at clear-finalize, final read, and bounded
-    read-failure recovery;
-  * route work split into deterministic sub-batches (limits in config.json `batchLimits`);
-    NC split into <=16-pin chunks; attributes split into <=8-part chunks;
-  * timeout protocol: on REQUEST_TIMEOUT wait + read-only state read; no progress -> retry (bounded);
-    2 consecutive no-progress -> BLOCKED EDA_TIMEOUT_NO_PROGRESS. A timeout is never recorded as success.
+Two entry styles:
+  python run_eda.py --plan <path/to/plan.json> --session <id> --out <out> [--fresh --allow-clear]
+  python run_eda.py --board {f407,tps,both} [--fresh --allow-clear]        (legacy sample entry)
+
+v3.1 changes vs v3.0.0 (see README.md / 01-本轮修改与审核问题关闭表.md):
+  * `--plan` accepts ANY plan JSON path (board/project/schematic/page ids come from the plan);
+  * `--fresh` alone no longer clears: clearing requires `--allow-clear` AND the actually-open
+    project/page UUIDs must equal the plan's (checked via pageIdentity() before any write);
+  * atomic tasks: each 2-pin device is one stage whose sides are written consecutively
+    (side1 -> side2 -> one local readback/check -> ONE checkpoint); no "all wires, all flags,
+    all labels" sweep; IC pins grouped by target net; label nets grouped; rails grouped;
+  * layered DRC: place -> NO DRC; atomic task -> local checks only (netlist + geometry sim +
+    geometry lint, NO full DRC); block completion -> ONE full DRC+lint with precise intermediate
+    expectation; final -> full DRC+lint with NO whitelist;
+  * perf.json: edaWriteInvokes/edaReadInvokes/totalInvokes, fullDrcCalls/fullDrcTriggerStages,
+    atomicTaskCount/checkpointCount, closeOpenCount/timeoutCount/recoveryCount,
+    placeWall/routeWall/blockCheckWall/ncAttrWall/finalWall/totalWall, llmCallsDuringReplay.
 """
 import argparse
 import base64
 import datetime
-import hashlib
 import json
 import os
 import sys
@@ -26,35 +31,20 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from lib.eda import Eda, EdaError   # noqa: E402
-from lib import jsgen, gate         # noqa: E402
+from lib.eda import Eda, EdaError          # noqa: E402
+from lib import jsgen, gate, atomic, localcheck, plancheck, llmguard   # noqa: E402
 
-EXECUTOR_VERSION = "3.0.0"
+EXECUTOR_VERSION = "3.1.0-rc1"
 DEFAULT_LIMITS = {
     'clearWires': 64, 'clearParts': 64,
-    'routeWires': 4, 'routeFlags': 2, 'routeLabels': 2,
+    'routeWires': 4, 'routeFlags': 2, 'routeLabels': 2,   # kept for legacy docs / plan sanity
     'ncPins': 16, 'attrParts': 8,
-}
-# Intermediate-state whitelist (unfinished drawing only; final gate has NO whitelist).
-INTERMEDIATE_DRC_ALLOW = {
-    'CHECKFLOATPIN': 'pins not yet connected / NC not yet set',
-    'SHOWDANDLING': 'net not fully wired yet (single-pin net) during incremental routing',
-    'ATTRMATCHCODE': 'Name=Value attributes are normalised in the 04_attr_* sub-batches',
-    'SHOWFLOATING': 'incomplete net wired in sub-batches: a wire endpoint is not yet connected to the rest of its net',
-}
-INTERMEDIATE_LINT_ALLOW = {
-    'TXT-SYM': 'before attributes are normalised a default Name/Value text may sit on its symbol (e.g. D1 KT-0603R)',
+    'atomItems': 8,        # max primitives per atomic-substep invoke (a side of an atom)
 }
 
 
 def now():
     return datetime.datetime.now().isoformat(timespec='seconds')
-
-
-def plan_hash(plan):
-    p = {k: v for k, v in plan.items() if k != 'meta'}
-    s = json.dumps(p, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
-    return hashlib.sha256(s.encode('utf-8')).hexdigest()
 
 
 def save_json(path, obj):
@@ -89,60 +79,26 @@ class StageFailure(Exception):
     def __init__(self, code, message, stage=''):
         super().__init__(message)
         self.code = code
-        self.message = str(message)[:800]
+        self.message = str(message)[:900]
         self.stage = stage
 
 
-def touched_pins(plan, rb):
-    """ref.pin keys touched by a route batch (wire endpoints matched to plan pin coords + labels)."""
-    keys = set()
-    for wi in rb.get('wires', []):
-        pts = plan['wires'][wi]['pts']
-        eps = [(pts[0], pts[1]), (pts[-2], pts[-1])]
-        for ref, pm in plan['pins'].items():
-            for pn, xy in pm.items():
-                if any(abs(xy[0] - x) < 0.6 and abs(xy[1] - y) < 0.6 for x, y in eps):
-                    keys.add(ref + '.' + pn)
-    for li in rb.get('labels', []):
-        lb = plan['labels'][li]
-        keys.add(lb['ref'] + '.' + lb['pin'])
-    return sorted(keys)
-
-
-def build_stages(plan, limits):
-    """Deterministic stage list after the clear phase. Does NOT change plan content/order semantics."""
-    limW = max(1, int(limits.get('routeWires', 4)))
-    limF = max(1, int(limits.get('routeFlags', 2)))
-    limL = max(1, int(limits.get('routeLabels', 2)))
-    limNC = max(1, int(limits.get('ncPins', 16)))
-    limAT = max(1, int(limits.get('attrParts', 8)))
+# ----------------------------------------------------------------------------- stage list
+def build_stages(plan, limits=None):
+    """Deterministic stage list: place batches -> [atomic tasks + ONE block DRC] per route block
+    -> NC chunks -> attr chunks -> final read/gate."""
+    lim = dict(DEFAULT_LIMITS)
+    lim.update(limits or {})
+    limNC = max(1, int(lim.get('ncPins', 16)))
+    limAT = max(1, int(lim.get('attrParts', 8)))
     stages = []
     for b in plan['batches']['place']:
         stages.append({'id': '02_place_' + b['name'], 'kind': 'place', 'payload': b})
     for rb in plan['batches']['route']:
-        name = rb['name']
-        idx = 0
-        wires = rb.get('wires', [])
-        for c in range(0, len(wires), limW):
-            ids = wires[c:c + limW]
-            items = [{'i': i, 'pts': plan['wires'][i]['pts'], 'net': plan['wires'][i]['net'], 'why': plan['wires'][i].get('why', '')} for i in ids]
-            stages.append({'id': '03_route_%s_%02d_w' % (name, idx), 'kind': 'route', 'payload': {'block': name, 'idx': idx, 'kind': 'wires', 'items': items}})
-            idx += 1
-        flags = rb.get('flags', [])
-        for c in range(0, len(flags), limF):
-            ids = flags[c:c + limF]
-            items = [{'i': i, 'x': plan['flags'][i]['x'], 'y': plan['flags'][i]['y']} for i in ids]
-            stages.append({'id': '03_route_%s_%02d_f' % (name, idx), 'kind': 'route', 'payload': {'block': name, 'idx': idx, 'kind': 'flags', 'items': items}})
-            idx += 1
-        labels = rb.get('labels', [])
-        for c in range(0, len(labels), limL):
-            ids = labels[c:c + limL]
-            items = [{'i': i, 'net': plan['labels'][i]['net'], 'ref': plan['labels'][i]['ref'], 'pin': plan['labels'][i]['pin']} for i in ids]
-            stages.append({'id': '03_route_%s_%02d_l' % (name, idx), 'kind': 'route', 'payload': {'block': name, 'idx': idx, 'kind': 'labels', 'items': items}})
-            idx += 1
-        keys = touched_pins(plan, rb)
-        if keys:
-            stages.append({'id': '03_check_' + name, 'kind': 'block_check', 'payload': {'block': name, 'keys': keys}})
+        for a in atomic.build_block_atoms(plan, rb):
+            stages.append({'id': a['stageId'], 'kind': 'atom', 'payload': a})
+        stages.append({'id': '03_blockdrc_' + rb['name'], 'kind': 'block_drc',
+                       'payload': {'block': rb['name'], 'keys': atomic.block_pins(plan, rb)}})
     nc = plan.get('nc', [])
     for c in range(0, len(nc), limNC):
         stages.append({'id': '04_nc_%02d' % (c // limNC), 'kind': 'nc', 'payload': nc[c:c + limNC]})
@@ -153,21 +109,63 @@ def build_stages(plan, limits):
     return stages
 
 
+def place_geometry_problems(plan, parts_rb):
+    """Overlap / out-of-bounds / duplicate checks on the readback parts (place batches: no DRC)."""
+    probs = []
+    seen = {}
+    for p in parts_rb or []:
+        ref = p.get('ref')
+        if ref in seen:
+            probs.append({'code': 'PART_DUPLICATE', 'message': 'part %s appears twice in readback' % ref})
+        seen[ref] = p
+    refs = list(seen)
+    bodies = plan.get('bodies', {})
+
+    def rect(r):
+        b = bodies.get(r)
+        if not b:
+            return None
+        p = seen.get(r)
+        # bodies are in absolute coords; if the readback position differs from plan we already fail coordMismatch
+        return b
+
+    for i in range(len(refs)):
+        for j in range(i + 1, len(refs)):
+            a = rect(refs[i]); b = rect(refs[j])
+            if not a or not b:
+                continue
+            x0 = max(a[0], b[0]); y0 = max(a[1], b[1]); x1 = min(a[2], b[2]); y1 = min(a[3], b[3])
+            if x1 - x0 > 0.5 and y1 - y0 > 0.5:
+                probs.append({'code': 'BODY_OVERLAP', 'message': '%s and %s bodies overlap (%.1f x %.1f)' % (refs[i], refs[j], x1 - x0, y1 - y0)})
+    pb = plan.get('pageBounds')
+    if isinstance(pb, list) and len(pb) == 4:
+        for r in refs:
+            b = rect(r)
+            if b and (b[0] < pb[0] or b[1] < pb[1] or b[2] > pb[2] or b[3] > pb[3]):
+                probs.append({'code': 'OUT_OF_BOUNDS', 'message': '%s body %s outside pageBounds %s' % (r, b, pb)})
+    return probs
+
+
 class BoardRun:
-    def __init__(self, eda, board, cfg, outroot, fresh=False, timeout_override=None, only_final=False):
+    def __init__(self, eda, board, cfg, outroot, plan=None, plan_path=None, fresh=False,
+                 allow_clear=False, timeout_override=None, only_final=False):
         self.eda = eda
         self.board = board
         self.cfg = cfg
         self.outroot = outroot
         self.fresh = fresh
+        self.allow_clear = allow_clear
         self.only_final = only_final
+        self.plan_path = plan_path
         self.bdir = os.path.join(outroot, board)
         self.shots = os.path.join(self.bdir, 'shots')
         self.stages_dir = os.path.join(self.bdir, 'stages')
         for d in (self.bdir, self.shots, self.stages_dir):
             os.makedirs(d, exist_ok=True)
-        self.plan = load_json(os.path.join(HERE, cfg['boards'][board]['plan']))
-        self.planhash = plan_hash(self.plan)
+        if plan is None:
+            plan = load_json(os.path.join(HERE, cfg['boards'][board]['plan']))
+        self.plan = plan
+        self.planhash = plancheck.plan_hash(self.plan)
         self.hash_ok = (self.planhash == self.plan.get('meta', {}).get('planHash'))
         self.limits = dict(DEFAULT_LIMITS)
         self.limits.update(cfg.get('batchLimits') or {})
@@ -177,10 +175,15 @@ class BoardRun:
         self.ck = None
         self.last_export = None
         self.last_fp = None
-        self.last_shot = None
-        # counters (for performance report)
-        self.counters = {'invokes': 0, 'skippedStages': 0, 'timeouts': 0, 'recoveries': 0, 'closeOpen': 0, 'stageDurations': {}}
         self.t_start = None
+        self.is_mock = bool(getattr(eda, 'is_fake', False))
+        self.counters = {
+            'invokes': 0, 'writeInvokes': 0, 'readInvokes': 0,
+            'fullDrcCalls': 0, 'fullDrcTriggerStages': [],
+            'timeouts': 0, 'recoveries': 0, 'skippedStages': 0,
+            'closeOpenCount': 0, 'stageDurations': {}, 'stageKind': {},
+        }
+        self.stage_ids = []
 
     # ------------------------------------------------------------------ logging
     def log(self, msg):
@@ -192,14 +195,15 @@ class BoardRun:
     # ------------------------------------------------------------------ checkpoint
     def _new_ck(self):
         return {'runId': 'R' + datetime.datetime.now().strftime('%Y%m%d-%H%M%S'), 'board': self.board,
-                'planHash': self.planhash, 'executorVersion': EXECUTOR_VERSION, 'createdAt': now(), 'updatedAt': now(),
-                'status': 'running', 'cleared': False, 'clearedFp': None, 'order': [], 'stages': {}, 'attempts': 0}
+                'planHash': self.planhash, 'executorVersion': EXECUTOR_VERSION, 'createdAt': now(),
+                'updatedAt': now(), 'status': 'running', 'cleared': False, 'clearedFp': None,
+                'order': [], 'stages': {}, 'attempts': 0}
 
     def _save_ck(self):
         self.ck['updatedAt'] = now()
         save_json(self.ckpath, self.ck)
 
-    def _record_stage(self, sid, v, dt, shotpath, exppath, extra=None, fp=None):
+    def _record_stage(self, sid, v, dt, shotpath=None, exppath=None, extra=None, fp=None):
         rec = {'status': 'done', 'at': now(), 'elapsed': round(dt, 1), 'fp': fp if fp is not None else v.get('fp'),
                'shot': shotpath, 'export': exppath}
         if extra:
@@ -210,24 +214,29 @@ class BoardRun:
         self._save_ck()
 
     # ------------------------------------------------------------------ invoke helpers
-    def _invoke(self, sid, js, timeout=None):
+    def _invoke(self, sid, js, timeout=None, kind='read'):
         self.counters['invokes'] += 1
-        v, dt = self.eda.invoke(js, timeout=timeout or self.timeout, label=sid)
-        return v, dt
+        if kind == 'write':
+            self.counters['writeInvokes'] += 1
+        else:
+            self.counters['readInvokes'] += 1
+        return self.eda.invoke(js, timeout=timeout or self.timeout, label=sid)
 
     def _read_state_only(self):
-        """read-only state probe (00_open JS); used after timeouts and for reconciliation"""
-        v, dt = self._invoke('00_open', jsgen.stage_open(self.plan), timeout=min(self.timeout, 120))
+        v, dt = self._invoke('00_open', jsgen.stage_open(self.plan), timeout=min(self.timeout, 120), kind='read')
         return v
 
-    def _execute_with_recovery(self, sid, js, timeout=None):
-        """Run one stage with bounded timeout recovery. Returns (v, dt, timeouts)."""
+    def _execute_with_recovery(self, sid, js, timeout=None, kind='write'):
+        """Run one sub-step with the bounded timeout protocol.  Returns (v, dt, timeouts).
+        On REQUEST_TIMEOUT: wait -> read-only state probe -> if fp changed: re-invoke the SAME
+        idempotent sub-step (already-written items are skipped); if fp unchanged twice in a row:
+        EDA_TIMEOUT_NO_PROGRESS (the sub-step is never recorded as done)."""
         no_progress = 0
         attempts = 0
         timeouts = 0
         while True:
             try:
-                v, dt = self._invoke(sid, js, timeout=timeout)
+                v, dt = self._invoke(sid, js, timeout=timeout, kind=kind)
                 return v, dt, timeouts
             except EdaError as e:
                 if e.code != 'REQUEST_TIMEOUT' and 'timed out' not in str(e):
@@ -236,7 +245,7 @@ class BoardRun:
                 self.counters['timeouts'] += 1
                 self.counters['recoveries'] += 1
                 self.log('  TIMEOUT on %s (#%d) -> wait + read-only state probe' % (sid, timeouts))
-                time.sleep(6 + 6 * no_progress)
+                time.sleep(4 + 4 * no_progress)
                 try:
                     sv = self._read_state_only()
                 except EdaError as e2:
@@ -247,44 +256,33 @@ class BoardRun:
                     self.log('  recovery probe: fp unchanged (%s) -> no progress %d' % (fp_now, no_progress))
                 else:
                     no_progress = 0
-                    self.log('  recovery probe: state changed (fp=%s) -> will re-invoke idempotent stage' % fp_now)
+                    self.log('  recovery probe: state changed (fp=%s) -> re-invoke idempotent sub-step' % fp_now)
+                    self.last_fp = fp_now
                 if no_progress >= 2:
-                    raise StageFailure('EDA_TIMEOUT_NO_PROGRESS', 'stage %s: timeout, 2 consecutive probes show no progress' % sid, sid)
+                    raise StageFailure('EDA_TIMEOUT_NO_PROGRESS', 'sub-step %s: timeout, 2 consecutive probes show no progress' % sid, sid)
                 attempts += 1
-                # progress resets the consecutive-no-progress counter; allow a bounded number of productive timeouts
                 if attempts > 8:
-                    raise StageFailure('EDA_TIMEOUT_NO_PROGRESS', 'stage %s: too many timeout attempts (%d) even with progress' % (sid, attempts), sid)
+                    raise StageFailure('EDA_TIMEOUT_NO_PROGRESS', 'sub-step %s: too many timeout attempts (%d)' % (sid, attempts), sid)
 
-    # ------------------------------------------------------------------ helpers
-    def _classify_checks(self, drc, lint, stage_kind, lint_allow=None):
-        """Return (hard, allowed) dicts; intermediate whitelist only applies to non-final stages.
-        lint_allow: extra transient lint rules allowed for this stage kind (e.g. WIRE-DANGLE in route sub-batches
-        whose flag/label sub-batch comes later in the same block)."""
-        dr = (drc or {}).get('rules') or {}
-        lc = (lint or {}).get('counts') or {}
-        if (drc or {}).get('err') or (lint or {}).get('err'):
-            return ({'__err__': 1}, {})
-        allow_l = set(INTERMEDIATE_LINT_ALLOW)
-        if lint_allow:
-            allow_l |= set(lint_allow)
-        hard_d = {k: n for k, n in dr.items() if k not in INTERMEDIATE_DRC_ALLOW}
-        hard_l = {k: n for k, n in lc.items() if k not in allow_l}
-        return (hard_d, hard_l)
-
-    # ------------------------------------------------------------------ main run
+    # ------------------------------------------------------------------ run
     def run(self):
         self.t_start = time.time()
         if not self.hash_ok:
             return self._fail('PLAN_INVALID', 'plan meta.planHash != recomputed hash')
+        if self.fresh and not self.allow_clear:
+            return self._fail('CLEAR_NOT_ALLOWED', '--fresh requires --allow-clear (explicit permission to clear the page); nothing was written')
         stages = build_stages(self.plan, self.limits) if not self.only_final else []
+        self.stage_ids = [s['id'] for s in stages]
         ck_new = False
         ck_loaded = None if self.fresh else load_json(self.ckpath, None)
         if self.fresh or ck_loaded is None or ck_loaded.get('planHash') != self.planhash or ck_loaded.get('executorVersion') != EXECUTOR_VERSION:
             ck_new = True
             if not self.fresh and ck_loaded is None:
-                return self._fail('STATE_CONFLICT', 'no checkpoint for this plan in this out dir; run with --fresh to start a new run (no auto clear)')
+                return self._fail('STATE_CONFLICT', 'no checkpoint for this plan in this out dir; run with --fresh --allow-clear to start a new run (no auto clear)')
             if not self.fresh and ck_loaded is not None:
-                self.log('checkpoint epoch mismatch (planHash/executorVersion) -> new run (will clear)')
+                # epoch mismatch on a non-fresh resume = unknown state -> never auto-clear; require --fresh --allow-clear
+                return self._fail('STATE_CONFLICT', 'checkpoint epoch mismatch (checkpoint planHash=%s executorVersion=%s vs plan %s / %s); refusing to clear without --fresh --allow-clear' % (
+                    str(ck_loaded.get('planHash'))[:16], ck_loaded.get('executorVersion'), self.planhash[:16], EXECUTOR_VERSION))
             self.ck = self._new_ck()
         else:
             self.ck = ck_loaded
@@ -293,110 +291,114 @@ class BoardRun:
         self.ck['planHash'] = self.planhash
         self.ck['status'] = 'running'
         if self.fresh:
-            # a fresh run must not inherit screenshots / readbacks / gates / stage files from an old run
             import shutil
             for d in (self.shots, self.stages_dir):
                 if os.path.isdir(d):
                     shutil.rmtree(d)
                 os.makedirs(d, exist_ok=True)
             for f in ('final_readback.json', 'gate.json', 'perf.json', 'error.json'):
-                try: os.remove(os.path.join(self.bdir, f))
-                except OSError: pass
+                try:
+                    os.remove(os.path.join(self.bdir, f))
+                except OSError:
+                    pass
         self._save_ck()
-        self.log('=== board %s  planHash=%s  executor=%s  attempt=%d  fresh=%s ===' % (self.board, self.planhash[:16], EXECUTOR_VERSION, self.ck['attempts'], self.fresh))
+        self.log('=== board %s  planHash=%s  executor=%s  attempt=%d  fresh=%s  allowClear=%s  evidence=%s ===' % (
+            self.board, self.planhash[:16], EXECUTOR_VERSION, self.ck['attempts'], self.fresh, self.allow_clear,
+            'mock/fake-eda' if self.is_mock else 'real-eda'))
 
-        # ---- 00_open + reconciliation
+        # ---- 00_open (read-only) + page safety
         try:
-            v0, dt0 = self._invoke('00_open', jsgen.stage_open(self.plan), timeout=min(self.timeout, 120))
+            v0, dt0 = self._invoke('00_open', jsgen.stage_open(self.plan), timeout=min(self.timeout, 120), kind='read')
         except EdaError as e:
             return self._fail('EDA_UNAVAILABLE', '00_open failed: %s' % str(e)[:300])
         fp0 = v0.get('fp')
-        self.log('  00_open: fp=%s counts=%s' % (fp0, v0.get('counts')))
-        self.ck['open'] = {'at': now(), 'fp': fp0, 'counts': v0.get('counts')}
+        idn = v0.get('identity') or {}
+        self.log('  00_open: fp=%s counts=%s identity=%s' % (fp0, v0.get('counts'), json.dumps(idn, ensure_ascii=False)[:200]))
+        self.ck['open'] = {'at': now(), 'fp': fp0, 'counts': v0.get('counts'), 'identity': idn}
+        # page safety: the actually-open project/page must be exactly the plan's (before ANY write)
+        exp_proj = str(self.plan.get('projectUuid', ''))
+        exp_page = str(self.plan.get('pageUuid', ''))
+        got_proj = str(idn.get('projectUuid') or '')
+        got_page = str(idn.get('pageUuid') or '')
+        if not got_proj or not got_page:
+            self._save_ck()
+            return self._fail('STATE_CONFLICT', 'page identity unreadable (project=%r page=%r); refusing to write/clear. err=%s' % (got_proj, got_page, str(idn.get('err'))[:200]))
+        if got_proj != exp_proj or got_page != exp_page:
+            self._save_ck()
+            return self._fail('STATE_CONFLICT', 'page identity mismatch: open project/page=%s/%s but plan says %s/%s; refusing to write/clear' % (got_proj[:12], got_page[:12], exp_proj[:12], exp_page[:12]))
 
-        if not self.fresh and not ck_new and not self.ck.get('cleared'):
-            # clear phase was interrupted: cleared=false is recorded, actual page is a partially-cleared page.
-            # Continuing the idempotent clear phase is the safe "behind checkpoint" path (no auto clear of a completed page).
-            self.log('  reconcile: clear phase in progress (cleared=false); actual fp=%s -> continue clear from current state' % fp0)
-        elif not self.fresh and not ck_new:
-            order = self.ck.get('order', [])
-            stages_ck = self.ck.get('stages', {})
-            if not order:
-                self._save_ck()
-                return self._fail('STATE_CONFLICT', 'checkpoint has no completed stages but page state fp=%s; use --fresh (no auto clear)' % fp0)
-            k = -1
-            for i in range(len(order) - 1, -1, -1):
-                if stages_ck.get(order[i], {}).get('fp') == fp0:
-                    k = i
-                    break
-            if k < 0 and (self.ck.get('partial') or {}).get('fp') == fp0 and (self.ck.get('partial') or {}).get('stage') in [s2['id'] for s2 in stages]:
-                # the previous attempt failed AFTER writing part of a stage (e.g. netlist check of a sub-batch).
-                # The actual state equals that stage's returned fp -> resume FROM that stage (idempotent).
-                psid = self.ck['partial']['stage']
-                all_ids = [s2['id'] for s2 in stages]
-                pos = all_ids.index(psid)
-                keep = [x for x in order if (x not in all_ids) or (all_ids.index(x) < pos)]
-                for sid2 in list(stages_ck):
-                    if sid2 in all_ids and all_ids.index(sid2) >= pos:
-                        stages_ck.pop(sid2, None)
-                self.ck['order'] = keep
-                self.ck['cleared'] = '01_clear_finalize' in keep
-                self.ck['assumedDone'] = sorted(set(self.ck.get('assumedDone', [])) | set(all_ids[:pos]))
-                self.ck.pop('partial', None)
-                self.log('  reconcile: actual state (fp=%s) equals the partial result of failed stage %s -> resume from that stage' % (fp0, psid))
-                self._save_ck()
-                k = len(keep) - 1
-            if k < 0 and (self.ck.get('inFlight') or {}).get('stage') in [s2['id'] for s2 in stages]:
-                # previous attempt was interrupted while a stage was in flight (killed / crashed mid-invoke): the page may be
-                # PARTIALLY ahead of the checkpoint. The stage is idempotent -> re-run from it (no clear, no blind skip).
-                isid = self.ck['inFlight']['stage']
-                all_ids2 = [s2['id'] for s2 in stages]
-                pos2 = all_ids2.index(isid)
-                keep2 = [x for x in order if (x not in all_ids2) or (all_ids2.index(x) < pos2)]
-                for sid3 in list(stages_ck):
-                    if sid3 in all_ids2 and all_ids2.index(sid3) >= pos2:
-                        stages_ck.pop(sid3, None)
-                self.ck['order'] = keep2
-                self.ck['cleared'] = '01_clear_finalize' in keep2
-                self.ck['assumedDone'] = sorted(set(self.ck.get('assumedDone', [])) | set(all_ids2[:pos2]))
-                self.ck.pop('inFlight', None)
-                self.log('  reconcile: checkpoint says stage %s was in flight when interrupted; actual fp=%s is ahead/partial -> re-run that idempotent stage' % (isid, fp0))
-                self._save_ck()
-                k = len(keep2) - 1
-            if k < 0:
-                self._save_ck()
-                exp = stages_ck.get(order[-1], {}).get('fp')
-                return self._fail('STATE_CONFLICT', 'actual state fp=%s matches no checkpoint stage (last recorded fp=%s); stopping without writing' % (fp0, exp))
-            if k + 1 < len(order):
-                self.log('  reconcile: actual state matches stage #%d (%s); truncating %d later checkpoint stages (will re-run): %s' % (
-                    k, order[k], len(order) - k - 1, ','.join(order[k + 1:][:8])))
-                for sid in order[k + 1:]:
-                    stages_ck.pop(sid, None)
-                self.ck['order'] = order[:k + 1]
-                # cleared flag follows whether 01_clear_finalize is still in the retained prefix
-                self.ck['cleared'] = '01_clear_finalize' in self.ck['order']
-                self._save_ck()
+        if not self.fresh and not ck_new:
+            if not self.ck.get('cleared'):
+                self.log('  reconcile: clear phase in progress (cleared=false); actual fp=%s -> continue clear from current state' % fp0)
             else:
-                self.log('  reconcile: actual state matches the last completed stage (%s) -> resume from first unfinished stage' % order[k])
+                order = self.ck.get('order', [])
+                stages_ck = self.ck.get('stages', {})
+                k = -1
+                for i in range(len(order) - 1, -1, -1):
+                    if stages_ck.get(order[i], {}).get('fp') == fp0:
+                        k = i
+                        break
+                if k < 0 and (self.ck.get('partial') or {}).get('fp') == fp0 and (self.ck.get('partial') or {}).get('stage') in self.stage_ids:
+                    psid = self.ck['partial']['stage']
+                    pos = self.stage_ids.index(psid)
+                    keep = [x for x in order if (x not in self.stage_ids) or (self.stage_ids.index(x) < pos)]
+                    for sid2 in list(stages_ck):
+                        if sid2 in self.stage_ids and self.stage_ids.index(sid2) >= pos:
+                            stages_ck.pop(sid2, None)
+                    self.ck['order'] = keep
+                    self.ck['cleared'] = '01_clear_finalize' in keep
+                    self.ck['assumedDone'] = sorted(set(self.ck.get('assumedDone', [])) | set(self.stage_ids[:pos]))
+                    self.ck.pop('partial', None)
+                    self.log('  reconcile: actual state (fp=%s) equals the partial result of failed stage %s -> resume from that stage' % (fp0, psid))
+                    self._save_ck()
+                    k = len(keep) - 1
+                elif k < 0 and (self.ck.get('inFlight') or {}).get('stage') in self.stage_ids:
+                    isid = self.ck['inFlight']['stage']
+                    pos2 = self.stage_ids.index(isid)
+                    keep2 = [x for x in order if (x not in self.stage_ids) or (self.stage_ids.index(x) < pos2)]
+                    for sid3 in list(stages_ck):
+                        if sid3 in self.stage_ids and self.stage_ids.index(sid3) >= pos2:
+                            stages_ck.pop(sid3, None)
+                    self.ck['order'] = keep2
+                    self.ck['cleared'] = '01_clear_finalize' in keep2
+                    self.ck['assumedDone'] = sorted(set(self.ck.get('assumedDone', [])) | set(self.stage_ids[:pos2]))
+                    self.ck.pop('inFlight', None)
+                    self.log('  reconcile: checkpoint says stage %s was in flight when interrupted; actual fp=%s -> re-run that idempotent stage' % (isid, fp0))
+                    self._save_ck()
+                    k = len(keep2) - 1
+                if k < 0:
+                    self._save_ck()
+                    exp = stages_ck.get(order[-1], {}).get('fp') if order else None
+                    return self._fail('STATE_CONFLICT', 'actual state fp=%s matches no checkpoint stage (last recorded fp=%s); stopping without writing' % (fp0, exp))
+                if k + 1 < len(order):
+                    self.log('  reconcile: actual state matches stage #%d (%s); truncating %d later checkpoint stages (will re-run): %s' % (
+                        k, order[k], len(order) - k - 1, ','.join(order[k + 1:][:8])))
+                    for sid in order[k + 1:]:
+                        stages_ck.pop(sid, None)
+                    self.ck['order'] = order[:k + 1]
+                    self.ck['cleared'] = '01_clear_finalize' in self.ck['order']
+                    self._save_ck()
+                else:
+                    self.log('  reconcile: actual state matches the last completed stage (%s) -> resume from first unfinished stage' % order[k])
         self.last_fp = fp0
         self.ck['lastFp'] = fp0
         self._save_ck()
 
-        # ---- only-final mode: just run 05_final_read and gate
         if self.only_final:
             try:
                 return self._final_read_and_gate()
             except StageFailure as e:
                 return self._fail(e.code, e.message, e.stage)
 
-        # ---- clear phase (only when checkpoint says not cleared)
+        # ---- clear phase (only when checkpoint says not cleared; only reachable with --fresh --allow-clear or resumed cleared=false)
         try:
             if not self.ck.get('cleared'):
                 empty = False
                 for rnd in range(80):
                     sid = '01_clear_%02d' % rnd
-                    v, dt, tmo = self._execute_with_recovery(sid, jsgen.stage_clear_batch(self.plan, self.limits.get('clearWires', 8), self.limits.get('clearParts', 4)), timeout=self.timeout)
+                    v, dt, tmo = self._execute_with_recovery(sid, jsgen.stage_clear_batch(self.plan, self.limits.get('clearWires', 64), self.limits.get('clearParts', 64)), timeout=self.timeout, kind='write')
                     self.counters['stageDurations'][sid] = round(dt, 1)
+                    self.counters['stageKind'][sid] = 'clear'
                     self.log('  clear batch %02d: delW=%s delP=%s left wires=%s parts=%s (%.1fs)' % (rnd, v.get('delW'), v.get('delP'), v.get('wiresLeft'), v.get('partsLeft'), dt))
                     self.ck['stages'][sid] = {'status': 'done', 'at': now(), 'elapsed': round(dt, 1), 'fp': None}
                     if sid not in self.ck['order']:
@@ -407,13 +409,15 @@ class BoardRun:
                         break
                 if not empty:
                     return self._fail('EXECUTION_FAIL', 'clear phase did not reach empty page')
-                v, dt, tmo = self._execute_with_recovery('01_clear_finalize', jsgen.stage_clear_finalize(self.plan), timeout=self.timeout)
+                v, dt, tmo = self._execute_with_recovery('01_clear_finalize', jsgen.stage_clear_finalize(self.plan), timeout=self.timeout, kind='write')
+                self.counters['closeOpenCount'] += 1
                 self.counters['stageDurations']['01_clear_finalize'] = round(dt, 1)
+                self.counters['stageKind']['01_clear_finalize'] = 'clear'
                 if not v.get('cleared'):
                     return self._fail('STATE_CONFLICT', 'page not empty after clear: %s' % json.dumps({k: v.get(k) for k in ('parts', 'flags', 'wires')}))
                 self.ck['cleared'] = True
                 self.ck['clearedFp'] = v.get('fp')
-                self._record_stage('01_clear_finalize', v, dt, None, None)
+                self._record_stage('01_clear_finalize', v, dt)
                 self.last_fp = v.get('fp')
                 self.log('  cleared: %s' % json.dumps({k: v.get(k) for k in ('parts', 'flags', 'wires', 'fp')}))
             else:
@@ -421,7 +425,7 @@ class BoardRun:
         except StageFailure as e:
             return self._fail(e.code, e.message, e.stage)
 
-        # ---- stages
+        # ---- stage loop
         try:
             for st in stages:
                 sid = st['id']
@@ -437,97 +441,157 @@ class BoardRun:
                     continue
                 self.ck['inFlight'] = {'stage': sid, 'at': now()}
                 self._save_ck()
-                v, dt, tmo = self._execute_stage(st)
-                self.ck.pop('inFlight', None)
+                t0 = time.time()
+                v, dt = self._execute_stage(st)
                 self.counters['stageDurations'][sid] = round(dt, 1)
+                self.counters['stageKind'][sid] = st['kind']
+                self.ck.pop('inFlight', None)
                 self.last_fp = v.get('fp', self.last_fp)
-                if rec and rec.get('status') == 'done':
-                    pass  # rerun after truncation: just overwrite below
-                rec = self.ck['stages'].get(sid, {})
         except StageFailure as e:
             return self._fail(e.code, e.message, e.stage)
 
-        # ---- gate
         return self._final_gate()
 
-    # ------------------------------------------------------------------ per-stage execution
+    # ------------------------------------------------------------------ stage dispatch
     def _execute_stage(self, st):
         sid, kind, payload = st['id'], st['kind'], st['payload']
-        t0 = time.time()
         if kind == 'place':
             js = jsgen.stage_place(self.plan, payload)
-            v, dt, tmo = self._execute_with_recovery(sid, js)
-            if v.get('fails') or v.get('pinMismatch') or v.get('coordMismatch'):
-                raise StageFailure('PLAN_INVALID', json.dumps({k: v.get(k) for k in ('fails', 'pinMismatch', 'coordMismatch')}, ensure_ascii=False)[:500], sid)
-            shotpath, exppath = self._save_png(sid, v)
-            self._record_stage(sid, v, dt, shotpath, exppath)
-            self.log('  place %-14s added=%d skipped=%d partsNow=%d fp=%s (%.1fs)' % (payload['name'], len(v.get('added', [])), len(v.get('skipped', [])), v.get('partsNow', 0), v.get('fp'), dt))
-            return v, dt, tmo
-        if kind == 'route':
-            js = jsgen.stage_route_sub(self.plan, payload)
-            v, dt, tmo = self._execute_with_recovery(sid, js)
-            bad = v.get('fails') or (v.get('netcheck') or {}).get('mismatch')
+            v, dt, tmo = self._execute_with_recovery(sid, js, kind='write')
+            bad = v.get('fails') or v.get('pinMismatch') or v.get('coordMismatch')
             if bad:
-                self.ck['partial'] = {'stage': sid, 'fp': v.get('fp'), 'at': now()}
-                self._save_ck()
-                raise StageFailure('NETLIST_DIFF' if (v.get('netcheck') or {}).get('mismatch') else 'EXECUTION_FAIL', json.dumps(bad, ensure_ascii=False)[:500], sid)
-            hard_d, hard_l = self._classify_checks(v.get('drc'), v.get('lint'), kind, lint_allow={'WIRE-DANGLE', 'ORPHAN-WIRE'})
-            if hard_d or hard_l:
-                self.ck['partial'] = {'stage': sid, 'fp': v.get('fp'), 'at': now()}
-                self._save_ck()
-                raise StageFailure('DRC_LINT_FAIL', 'unexpected DRC=%s lint=%s after %s' % (hard_d, hard_l, sid), sid)
+                raise StageFailure('PLAN_INVALID', json.dumps({k: v.get(k) for k in ('fails', 'pinMismatch', 'coordMismatch')}, ensure_ascii=False)[:500], sid)
+            gp = place_geometry_problems(self.plan, v.get('parts'))
+            if gp:
+                raise StageFailure('PLACE_GEOMETRY_FAIL', json.dumps(gp, ensure_ascii=False)[:500], sid)
             shotpath, exppath = self._save_png(sid, v)
-            self.ck.pop('partial', None)
-            self._record_stage(sid, v, dt, shotpath, exppath, extra={'kind': payload.get('kind'), 'created': len(v.get('created', [])), 'skipped': len(v.get('skipped', [])), 'counts': v.get('counts')})
-            self.log('  route %-30s kind=%-6s created=%d skipped=%d | wires=%s segs=%s flags=%s labels=%s | DRC=%s lint=%s netcheck=%s | fp=%s (%.1fs)' % (
-                payload.get('block'), payload.get('kind'), len(v.get('created', [])), len(v.get('skipped', [])),
-                (v.get('counts') or {}).get('wires'), (v.get('counts') or {}).get('segs'), (v.get('counts') or {}).get('flags'), (v.get('counts') or {}).get('labels'),
-                (v.get('drc') or {}).get('total'), (v.get('lint') or {}).get('total'), (v.get('netcheck') or {}).get('checked'), v.get('fp'), dt))
-            return v, dt, tmo
-        if kind == 'block_check':
-            js = jsgen.stage_block_check(self.plan, payload.get('keys', []))
-            v, dt, tmo = self._execute_with_recovery(sid, js)
-            nc = v.get('netcheck') or {}
-            if nc.get('mismatch'):
-                raise StageFailure('NETLIST_DIFF', 'block check %s mismatch: %s' % (payload.get('block'), str(nc.get('mismatch'))[:300]), sid)
-            hard_d, hard_l = self._classify_checks(v.get('drc'), v.get('lint'), kind)
-            if hard_d or hard_l:
-                raise StageFailure('DRC_LINT_FAIL', 'unexpected DRC=%s lint=%s after block %s' % (hard_d, hard_l, payload.get('block')), sid)
-            # read-only check: keep fp of previous state (v.fp should equal last_fp); record as done
-            self._record_stage(sid, v, dt, None, None, extra={'block': payload.get('block'), 'checked': nc.get('checked')})
-            self.log('  check %-14s pins=%s mismatch=0 DRC=%s lint=%s (%.1fs)' % (payload.get('block'), nc.get('checked'), (v.get('drc') or {}).get('total'), (v.get('lint') or {}).get('total'), dt))
-            return v, dt, tmo
+            self._record_stage(sid, v, dt, shotpath, exppath, extra={'kind': 'place', 'added': v.get('added'), 'skipped': v.get('skipped'), 'counts': v.get('counts')})
+            self.log('  place %-14s added=%d skipped=%d partsNow=%d geom=ok (no DRC) fp=%s (%.1fs)' % (
+                payload['name'], len(v.get('added', [])), len(v.get('skipped', [])), v.get('partsNow', 0), v.get('fp'), dt))
+            return v, dt
+        if kind == 'atom':
+            return self._execute_atom(sid, payload)
+        if kind == 'block_drc':
+            return self._execute_block_drc(sid, payload)
         if kind == 'nc':
             js = jsgen.stage_nc(self.plan, payload)
-            v, dt, tmo = self._execute_with_recovery(sid, js, timeout=max(self.timeout, 120))
+            v, dt, tmo = self._execute_with_recovery(sid, js, kind='write')
             if v.get('fails') or v.get('bad'):
                 raise StageFailure('EXECUTION_FAIL', 'nc %s fails=%s bad=%s' % (sid, str(v.get('fails'))[:200], str(v.get('bad'))[:200]), sid)
-            self._record_stage(sid, v, dt, None, None, extra={'done': v.get('done'), 'skipped': v.get('skipped'), 'ncCount': v.get('ncCount')})
+            self._record_stage(sid, v, dt, extra={'kind': 'nc', 'done': v.get('done'), 'skipped': v.get('skipped'), 'ncCount': v.get('ncCount')})
             self.log('  nc  %-24s done=%d skipped=%d ncOk=%d fp=%s (%.1fs)' % (sid, v.get('done', 0), v.get('skipped', 0), v.get('ncCount', 0), v.get('fp'), dt))
-            return v, dt, tmo
+            return v, dt
         if kind == 'attr':
             js = jsgen.stage_attr(self.plan, payload)
-            v, dt, tmo = self._execute_with_recovery(sid, js)
+            v, dt, tmo = self._execute_with_recovery(sid, js, kind='write')
             if v.get('problems') or v.get('violations'):
                 raise StageFailure('EXECUTION_FAIL', 'attr %s problems=%s violations=%s' % (sid, str(v.get('problems'))[:200], str(v.get('violations'))[:200]), sid)
-            self._record_stage(sid, v, dt, None, None, extra={'changed': v.get('changed'), 'skipped': v.get('skipped'), 'noValue': v.get('noValue')})
+            self._record_stage(sid, v, dt, extra={'kind': 'attr', 'changed': v.get('changed'), 'skipped': v.get('skipped'), 'noValue': v.get('noValue')})
             self.log('  attr %-23s changed=%d skipped=%d noValue=%s fp=%s (%.1fs)' % (sid, v.get('changed', 0), v.get('skipped', 0), v.get('noValue'), v.get('fp'), dt))
-            return v, dt, tmo
+            return v, dt
         if kind == 'final':
-            v, dt, tmo = self._execute_with_recovery(sid, jsgen.stage_final_read(self.plan), timeout=max(self.timeout, 120))
+            v, dt, tmo = self._execute_with_recovery(sid, jsgen.stage_final_read(self.plan), timeout=max(self.timeout, 120), kind='read')
+            self.counters['fullDrcCalls'] += 1
+            self.counters['fullDrcTriggerStages'].append(sid)
+            self.counters['closeOpenCount'] += 1
             shotpath, exppath = self._save_png(sid, v)
             if exppath:
                 self.last_export = exppath
-            self._record_stage(sid, v, dt, shotpath, exppath)
-            save_json(os.path.join(self.bdir, 'final_readback.json'), v if '_png' not in v else {k: x for k, x in v.items() if k != 'png'})
+            self._record_stage(sid, v, dt, shotpath, exppath, extra={'kind': 'final'})
+            save_json(os.path.join(self.bdir, 'final_readback.json'), v)
             self.ck['finalExport'] = exppath
             self._save_ck()
             self.log('  final: parts=%d flags=%d wires=%d segs=%d labels=%d DRC=%s lint=%s texts=%s fp=%s (%.1fs)' % (
                 len(v.get('parts', [])), len(v.get('flags', [])), len(v.get('wires', [])), v.get('segs', 0), len(v.get('labels', [])),
                 (v.get('drc') or {}).get('total'), (v.get('lint') or {}).get('total'), len(v.get('texts') or []), v.get('fp'), dt))
-            return v, dt, tmo
+            return v, dt
         raise StageFailure('EXECUTION_FAIL', 'unknown stage kind %s' % kind, sid)
 
+    # ------------------------------------------------------------------ atomic task
+    def _execute_atom(self, sid, atom):
+        """Execute one atomic task: for each side (2-pin device: side1 -> side2) write its items in
+        <=atomItems chunks; after ALL sides: ONE local readback/check -> ONE checkpoint.
+        If side 1 fails to write, side 2 is NOT attempted."""
+        block = atom['block']
+        lim = max(1, int(self.limits.get('atomItems', 8)))
+        sides = atom.get('sides', [])
+        total_dt = 0.0
+        side_log = []
+        for si, side in enumerate(sides):
+            items = side['items']
+            chunks = [items[c:c + lim] for c in range(0, len(items), lim)] or [[]]
+            for ci, chunk in enumerate(chunks):
+                if not chunk:
+                    continue
+                sub = '%s/s%d' % (sid, si)
+                js = jsgen.stage_atom_write(self.plan, block, chunk)
+                v, dt, tmo = self._execute_with_recovery(sub, js, kind='write')
+                total_dt += dt
+                if v.get('fails'):
+                    # side write failed -> do NOT continue to the next side
+                    self.ck['partial'] = {'stage': sid, 'fp': v.get('fp'), 'at': now()}
+                    self._save_ck()
+                    raise StageFailure('ATOM_SIDE_FAILED', 'atomic task %s side %d write failed: %s' % (sid, si, json.dumps(v.get('fails'), ensure_ascii=False)[:300]), sid)
+                side_log.append({'side': si, 'chunk': ci, 'created': v.get('created', []), 'skipped': v.get('skipped', []), 'elapsed': round(dt, 1), 'fp': v.get('fp')})
+                self.last_fp = v.get('fp', self.last_fp)
+                self.log('    atom-write %-34s side%d chunk%d created=%s skipped=%s fp=%s (%.1fs)' % (
+                    sid, si, ci, ','.join(v.get('created', [])) or '-', ','.join(v.get('skipped', [])) or '-', v.get('fp'), dt))
+        # ---- local readback + checks (NO full DRC)
+        pins = localcheck.atom_pins(self.plan, atom)
+        js = jsgen.stage_atom_check(self.plan, pins, block, {'key': atom['key'], 'label': atom['label'], 'kind': atom['kind']})
+        v, dt, tmo = self._execute_with_recovery(sid + '/chk', js, timeout=max(self.timeout, 120), kind='read')
+        total_dt += dt
+        problems = localcheck.local_check(self.plan, atom, v)
+        if problems:
+            # abnormal: append ONE diagnostic full DRC and record the trigger reason
+            diag = None
+            try:
+                dj = jsgen.stage_block_drc(self.plan, block, pins)
+                dv, ddt, _ = self._execute_with_recovery(sid + '/diag', dj, timeout=max(self.timeout, 120), kind='read')
+                self.counters['fullDrcCalls'] += 1
+                self.counters['fullDrcTriggerStages'].append('diag:' + sid)
+                diag = {'trigger': 'local-check failed: ' + ','.join(sorted(set(p['code'] for p in problems))), 'drc': dv.get('drc'), 'lint': dv.get('lint')}
+            except StageFailure as e:
+                diag = {'trigger': 'local-check failed; diagnostic DRC also failed: ' + str(e.message)[:120]}
+            self.ck['partial'] = {'stage': sid, 'fp': v.get('fp'), 'at': now()}
+            self._save_ck()
+            save_json(os.path.join(self.bdir, 'diagnostic_%s.json' % sid), {'atom': atom, 'problems': problems, 'diagnostic': diag})
+            raise StageFailure('ATOM_CHECK_FAILED', 'atomic task %s local check failed: %s' % (sid, json.dumps(problems, ensure_ascii=False)[:500]), sid)
+        shotpath, _ = self._save_png(sid, v)
+        rec_extra = {'kind': 'atom', 'atomKey': atom['key'], 'atomLabel': atom['label'], 'atomKind': atom['kind'],
+                     'sides': len(sides), 'writes': side_log, 'checks': {'netlist': 'ok', 'connectivity': 'ok', 'geometry': 'ok'}}
+        self._record_stage(sid, v, total_dt, shotpath, None, extra=rec_extra)
+        self.log('  atom %-26s [%s] sides=%d -> local checks ok (netlist/sim/geom; no DRC) fp=%s (%.1fs)' % (
+            atom['label'], atom['kind'], len(sides), v.get('fp'), total_dt))
+        return v, total_dt
+
+    # ------------------------------------------------------------------ block completion DRC
+    def _execute_block_drc(self, sid, payload):
+        block = payload['block']
+        keys = payload['keys']
+        js = jsgen.stage_block_drc(self.plan, block, keys)
+        v, dt, tmo = self._execute_with_recovery(sid, js, timeout=max(self.timeout, 120), kind='read')
+        self.counters['fullDrcCalls'] += 1
+        self.counters['fullDrcTriggerStages'].append(sid)
+        nc = v.get('netcheck') or {}
+        if nc.get('mismatch'):
+            raise StageFailure('NETLIST_DIFF', 'block %s netlist mismatch: %s' % (block, str(nc.get('mismatch'))[:300]), sid)
+        done_blocks = set()
+        for k2, rec in self.ck.get('stages', {}).items():
+            if k2.startswith('03_blockdrc_') and rec.get('status') == 'done':
+                done_blocks.add(k2[len('03_blockdrc_'):])
+        done_blocks.add(block)
+        problems, allowed = localcheck.classify_intermediate(self.plan, v.get('drc'), v.get('lint'), done_blocks, attrs_done=False)
+        if problems:
+            raise StageFailure('DRC_LINT_FAIL', 'block %s: %s' % (block, json.dumps(problems, ensure_ascii=False)[:600]), sid)
+        self._record_stage(sid, v, dt, None, None, extra={'kind': 'block_drc', 'block': block, 'checked': nc.get('checked'),
+                                                           'drcTotal': (v.get('drc') or {}).get('total'), 'lintTotal': (v.get('lint') or {}).get('total'),
+                                                           'allowedIntermediate': allowed})
+        self.log('  block-drc %-14s pins=%s mismatch=0 DRC=%s lint=%s allowedIntermediate=%s fp=%s (%.1fs)' % (
+            block, nc.get('checked'), (v.get('drc') or {}).get('total'), (v.get('lint') or {}).get('total'), json.dumps(allowed, ensure_ascii=False), v.get('fp'), dt))
+        return v, dt
+
+    # ------------------------------------------------------------------ png / gate
     def _save_png(self, sid, v):
         shotpath = None
         png = v.pop('png', None) if isinstance(v, dict) else None
@@ -545,15 +609,20 @@ class BoardRun:
             self.last_export = exppath
         return shotpath, exppath
 
-    # ------------------------------------------------------------------ final gate
     def _final_read_and_gate(self):
-        v, dt, tmo = self._execute_with_recovery('05_final_read', jsgen.stage_final_read(self.plan), timeout=max(self.timeout, 120))
+        v, dt, tmo = self._execute_with_recovery('05_final_read', jsgen.stage_final_read(self.plan), timeout=max(self.timeout, 120), kind='read')
+        self.counters['fullDrcCalls'] += 1
+        self.counters['fullDrcTriggerStages'].append('05_final_read')
+        self.counters['closeOpenCount'] += 1
         self.counters['stageDurations']['05_final_read'] = round(dt, 1)
+        self.counters['stageKind']['05_final_read'] = 'final'
         shotpath, exppath = self._save_png('05_final_read', v)
         if exppath:
             self.last_export = exppath
         save_json(os.path.join(self.bdir, 'final_readback.json'), v)
         self.ck.setdefault('stages', {})['05_final_read'] = {'status': 'done', 'at': now(), 'elapsed': round(dt, 1), 'fp': v.get('fp'), 'shot': shotpath, 'export': exppath}
+        if '05_final_read' not in self.ck.get('order', []):
+            self.ck.setdefault('order', []).append('05_final_read')
         self.ck['finalExport'] = exppath
         self.last_fp = v.get('fp', self.last_fp)
         self._save_ck()
@@ -584,13 +653,45 @@ class BoardRun:
         self.log('GATE %s  drawing_pass=%s  selection=%s' % (g['status'], g['drawing_gate_pass'], g['selection_status']))
         for c in g['checks']:
             self.log('   %s %-38s %s' % ('PASS' if c['ok'] else 'FAIL', c['name'], c['detail'][:160]))
-        # performance counters
-        perf = {'board': self.board, 'executorVersion': EXECUTOR_VERSION, 'planHash': self.planhash, 'fresh': self.fresh,
-                'onlyFinal': self.only_final, 'at': now(), 'wallSec': round(time.time() - self.t_start, 1),
-                'counters': self.counters,
-                'timings': {k: round(v, 1) for k, v in self.counters['stageDurations'].items()}}
-        save_json(os.path.join(self.bdir, 'perf.json'), perf)
+        self._write_perf()
         return g
+
+    def _write_perf(self):
+        c = self.counters
+        kinds = c['stageKind']
+        dur = c['stageDurations']
+
+        def wall(*ks):
+            return round(sum(dur.get(k, 0) for k, v in kinds.items() if v in ks), 1)
+
+        atom_ids = [s for s in self.stage_ids if s.startswith('03_atom_')]
+        atom_done = [s for s in atom_ids if self.ck.get('stages', {}).get(s, {}).get('status') == 'done']
+        perf = {
+            'board': self.board, 'executorVersion': EXECUTOR_VERSION, 'planHash': self.planhash,
+            'fresh': self.fresh, 'onlyFinal': self.only_final, 'at': now(),
+            'evidence': 'mock/fake-eda' if self.is_mock else 'real-eda',
+            'wallSec': round(time.time() - self.t_start, 1),
+            'totalWall': round(time.time() - self.t_start, 1),
+            'placeWall': wall('place'),
+            'routeWall': wall('atom'),
+            'blockCheckWall': wall('block_drc'),
+            'ncAttrWall': wall('nc', 'attr'),
+            'finalWall': wall('final'),
+            'clearWall': wall('clear'),
+            'counters': {
+                'edaWriteInvokes': c['writeInvokes'], 'edaReadInvokes': c['readInvokes'], 'totalInvokes': c['invokes'],
+                'invokes': c['invokes'],
+                'fullDrcCalls': c['fullDrcCalls'], 'fullDrcTriggerStages': c['fullDrcTriggerStages'],
+                'atomicTaskCount': len(atom_ids), 'atomicTaskDone': len(atom_done),
+                'checkpointCount': len(self.ck.get('order', [])),
+                'closeOpenCount': c['closeOpenCount'],
+                'timeoutCount': c['timeouts'], 'recoveryCount': c['recoveries'],
+                'skippedStages': c['skippedStages'],
+                'llmCallsDuringReplay': llmguard.LlmGuard.count(),
+            },
+            'timings': {k: round(v, 1) for k, v in dur.items()},
+        }
+        save_json(os.path.join(self.bdir, 'perf.json'), perf)
 
     # ------------------------------------------------------------------ failures
     def _fail(self, code, message, stage=''):
@@ -605,37 +706,74 @@ class BoardRun:
         except Exception:
             pass
         save_json(os.path.join(self.bdir, 'error.json'), self.ck['error'])
+        try:
+            self._write_perf()
+        except Exception:
+            pass
         self.log('FAILED %s at %s: %s' % (code, stage, str(message)[:400]))
         return {'board': self.board, 'status': 'FAIL', 'drawing_gate_pass': False, 'errorCode': code,
                 'failedStage': stage, 'failedMessage': str(message)[:800], 'checks': []}
 
 
-# ---------------------------------------------------------------------- performance comparison helpers
-def summarize_perf(outroot, boards):
-    out = []
-    for b in boards:
-        p = load_json(os.path.join(outroot, b, 'perf.json'), None)
-        if p:
-            out.append(p)
-    return out
+# ----------------------------------------------------------------------------- CLI
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(description='executor v3.1.0-rc1 — generic plan entry + legacy board entry')
+    ap.add_argument('--plan', default=None, help='path to ANY plan JSON (generic entry; board/project/page ids come from the plan)')
+    ap.add_argument('--board', choices=['f407', 'tps', 'both'], default=None, help='legacy sample entry (uses canonical plans/)')
+    ap.add_argument('--session', default=None, help='lceda-pro session id (else LCEDA_SESSION / config.json.sessionId)')
+    ap.add_argument('--cli', default=None, help='lceda-pro executable path (else LCEDA_CLI / config.json.cli)')
+    ap.add_argument('--out', default=None, help='output directory (one per run; never overwrites plan/canonical)')
+    ap.add_argument('--fresh', action='store_true', help='start a new run; requires --allow-clear to actually clear the page')
+    ap.add_argument('--allow-clear', action='store_true', help='explicit permission to clear the target page (only with --fresh)')
+    ap.add_argument('--timeout', type=int, default=None, help='per-invoke timeout seconds (default config.timeoutSec)')
+    ap.add_argument('--only-final', action='store_true', help='only run the final readback + gate')
+    return ap.parse_args(argv)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--board', choices=['f407', 'tps', 'both'], default='both')
-    ap.add_argument('--session', default=None)
-    ap.add_argument('--cli', default=None)
-    ap.add_argument('--out', default=None)
-    ap.add_argument('--fresh', action='store_true')
-    ap.add_argument('--timeout', type=int, default=None)
-    ap.add_argument('--only-final', action='store_true')
-    args = ap.parse_args()
+def _load_specs(args, cfg):
+    """Return (specs, outroot).  spec = {'board','plan','plan_path'}."""
+    if args.plan:
+        p = os.path.abspath(args.plan)
+        plan = load_json(p, None)
+        if plan is None:
+            print(json.dumps({'ok': False, 'error': {'code': 'PLAN_INVALID', 'message': 'cannot read plan: %s' % p}}, ensure_ascii=False))
+            sys.exit(1)
+        issues, stats = plancheck.validate_plan(plan)
+        if issues:
+            print(json.dumps({'ok': False, 'error': {'code': 'PLAN_INVALID', 'message': 'plan validation failed (%d issues)' % len(issues), 'issues': issues[:50]}}, ensure_ascii=False, indent=1))
+            sys.exit(1)
+        board = str(plan.get('board') or 'plan')
+        outroot = os.path.abspath(args.out) if args.out else os.path.join(os.getcwd(), 'out-' + board)
+        return [{'board': board, 'plan': plan, 'plan_path': p}], outroot
+    if args.board:
+        boards = ['f407', 'tps'] if args.board == 'both' else [args.board]
+        outroot = os.path.abspath(args.out) if args.out else os.path.join(HERE, cfg.get('outDir', 'out'))
+        specs = []
+        for b in boards:
+            pp = os.path.join(HERE, cfg['boards'][b]['plan'])
+            specs.append({'board': b, 'plan': load_json(pp), 'plan_path': pp})
+        return specs, outroot
+    print(json.dumps({'ok': False, 'error': {'code': 'CLI_USAGE', 'message': 'use --plan <plan.json> (generic) or --board f407|tps|both (legacy sample)'}}, ensure_ascii=False))
+    sys.exit(2)
+
+
+def main(argv=None):
+    args = _parse_args(argv)
     cfg = load_json(os.path.join(HERE, 'config.json'))
     cli = args.cli or os.environ.get('LCEDA_CLI') or cfg['cli']
-    sess = args.session or os.environ.get('LCEDA_SESSION') or cfg.get('sessionId')
-    outroot = args.out or os.path.join(HERE, cfg.get('outDir', 'out'))
+    # ---- fail-closed argument checks BEFORE touching EDA
+    if args.fresh and not args.allow_clear:
+        print(json.dumps({'ok': False, 'error': {'code': 'CLEAR_NOT_ALLOWED', 'message': '--fresh requires --allow-clear (explicit permission to clear the target page). Nothing was written.'}}, ensure_ascii=False))
+        sys.exit(1)
+    if args.allow_clear and not args.fresh:
+        print(json.dumps({'ok': False, 'error': {'code': 'CLI_USAGE', 'message': '--allow-clear is only meaningful together with --fresh'}}, ensure_ascii=False))
+        sys.exit(2)
+    specs, outroot = _load_specs(args, cfg)
     os.makedirs(outroot, exist_ok=True)
-    boards = ['f407', 'tps'] if args.board == 'both' else [args.board]
+    if not cli:
+        print(json.dumps({'ok': False, 'error': {'code': 'EDA_CLI_MISSING', 'message': 'no lceda-pro executable configured: pass --cli <path> or set LCEDA_CLI (config.json.cli is empty in the release package)'}}, ensure_ascii=False))
+        sys.exit(2)
+    sess = args.session or os.environ.get('LCEDA_SESSION') or cfg.get('sessionId')
     try:
         eda = Eda(cli, sess, cfg.get('timeoutSec', 180))
         eda.resolve_session()
@@ -643,21 +781,23 @@ def main():
         print(json.dumps({'ok': False, 'error': {'code': 'EDA_UNAVAILABLE', 'message': str(e)[:400]}}, ensure_ascii=False))
         sys.exit(2)
     gates = {}
-    for b in boards:
-        br = BoardRun(eda, b, cfg, outroot, fresh=args.fresh, timeout_override=args.timeout, only_final=args.only_final)
+    for sp in specs:
+        br = BoardRun(eda, sp['board'], cfg, outroot, plan=sp['plan'], plan_path=sp['plan_path'],
+                      fresh=args.fresh, allow_clear=args.allow_clear, timeout_override=args.timeout, only_final=args.only_final)
         try:
-            gates[b] = br.run()
-        except Exception as e:   # never crash without machine-readable info
-            gates[b] = {'board': b, 'status': 'FAIL', 'drawing_gate_pass': False, 'errorCode': 'EXECUTION_FAIL', 'failedStage': '', 'failedMessage': str(e)[:600], 'checks': []}
+            gates[sp['board']] = br.run()
+        except Exception as e:  # never crash without machine-readable info
+            gates[sp['board']] = {'board': sp['board'], 'status': 'FAIL', 'drawing_gate_pass': False, 'errorCode': 'EXECUTION_FAIL', 'failedStage': '', 'failedMessage': str(e)[:600], 'checks': []}
+    boards = [sp['board'] for sp in specs]
     overall = {
         'at': now(), 'executorVersion': EXECUTOR_VERSION, 'session': eda.session, 'boards': boards,
+        'evidence': 'mock/fake-eda' if getattr(eda, 'is_fake', False) else 'real-eda',
         'gates': {b: {k: gates[b].get(k) for k in ('status', 'drawing_gate_pass', 'selection_status', 'selection_blocked', 'planHash', 'errorCode', 'failedStage', 'failedMessage')} for b in boards},
         'drawing_pass': all(g.get('drawing_gate_pass') for g in gates.values()),
     }
     overall['status'] = ('PASS_WITH_BLOCKED' if any(g.get('status') == 'PASS_WITH_BLOCKED' for g in gates.values()) else ('PASS' if overall['drawing_pass'] else 'FAIL'))
     if not overall['drawing_pass']:
-        codes = [g.get('errorCode') for g in gates.values() if g.get('errorCode')]
-        overall['errorCodes'] = codes
+        overall['errorCodes'] = [g.get('errorCode') for g in gates.values() if g.get('errorCode')]
     save_json(os.path.join(outroot, 'gate_summary.json'), overall)
     print('\n===== SUMMARY =====')
     print(json.dumps(overall, ensure_ascii=False, indent=1))

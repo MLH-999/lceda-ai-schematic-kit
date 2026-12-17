@@ -1,0 +1,11 @@
+{
+ "f407": {
+  "rc1_sha256": "649f577b2de357c90edf74bd50961cf64b62ecd64733ad2c202ad7717aa26e2c",
+  "planhash": "d3efab450f8c2b62760f6f2e95d77b020970aad7de3c57974a00c884084d087d"
+ },
+ "tps": {
+  "rc1_sha256": "3afb6676791511cde9ea35fc484f5662374b53aa5287450b1f268f7826db2baa",
+  "planhash": "6db618032634b3e2cd2fffff57936b4921326e86d0be4a34f1bcf138494bc2f3"
+ },
+ "_note": "rc1 plan files differ from v3.0.0 only in meta.source (provenance text); planHash (sha256 of plan without meta) is identical: f407 d3efab45…, tps 6db61803…"
+}

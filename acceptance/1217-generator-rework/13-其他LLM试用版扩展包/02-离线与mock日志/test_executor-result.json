@@ -1,0 +1,569 @@
+{
+ "suite": "test_executor.py",
+ "version": "v3.1.0-rc1",
+ "quick": false,
+ "pass": 112,
+ "fail": 0,
+ "results": [
+  {
+   "name": "1. Python compile check (canonical *.py)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "2. clean copy run_offline.py -> 20 PASS / 0 FAIL",
+   "ok": true,
+   "detail": "offline_result -> C:\\Users\\Administrator\\AppData\\Local\\Temp\\rc1_offline_e02xk146\\repro\\out\\offline_result.json"
+  },
+  {
+   "name": "2b. clean copy writes out/offline_result.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "2c. clean copy offline_result: 20 passes / 0 fails",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "3. with delivered readbacks run_offline.py -> 22 PASS / 0 FAIL",
+   "ok": true,
+   "detail": "offline_result -> C:\\Users\\Administrator\\AppData\\Local\\Temp\\rc1_offline_e02xk146\\repro\\out\\offline_result.json"
+  },
+  {
+   "name": "3b. run_offline.py --out <new dir> auto-creates it and writes the result THERE",
+   "ok": true,
+   "detail": "offline_result -> C:\\Users\\Administrator\\AppData\\Local\\Temp\\rc1_offline_e02xk146\\freshout\\nested\\offline_result.json"
+  },
+  {
+   "name": "3c. --out <new dir> leaves the package out/offline_result.json untouched",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "4. run_offline.py --plan plan.example.json -> 5 PASS / 0 FAIL",
+   "ok": true,
+   "detail": "offline_result -> C:\\Users\\Administrator\\AppData\\Local\\Temp\\rc1_offline_e02xk146\\planout\\offline_result.json"
+  },
+  {
+   "name": "4b. --plan offline_result has mode=plan, 5 passes, blocked declared",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "5a. png_nonblank(blank)=False",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "5b. png_nonblank(missing)=False",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "5c. png_nonblank(garbage)=False",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "5d. png_nonblank(noise)=True",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "5e. png_nonblank(delivered export)=True",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "5f. gate: real export -> drawing_gate_pass=True",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "5g. gate: blank frame -> final_screenshot_nonblank FAIL -> drawing_gate_pass=False",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "5h. gate: missing image -> final_screenshot_exists FAIL -> drawing_gate_pass=False",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "6a. first fresh mock run: all stages done, gate PASS",
+   "ok": true,
+   "detail": "stages=72 order=74"
+  },
+  {
+   "name": "6b. checkpoint records planHash/executorVersion/stage/fp/elapsed/shot for every stage",
+   "ok": true,
+   "detail": "planHash=d3efab450f8c exec=3.1.0-rc1"
+  },
+  {
+   "name": "6c. 2nd run (same plan/state, no --fresh): only 00_open is invoked",
+   "ok": true,
+   "detail": "['00_open']"
+  },
+  {
+   "name": "6d. 2nd run: skippedStages == all stages (0 EDA invoke per done stage)",
+   "ok": true,
+   "detail": "72/72"
+  },
+  {
+   "name": "6e. 2nd run log has SKIP lines and no atom-write/place lines",
+   "ok": true,
+   "detail": "SKIP lines=72"
+  },
+  {
+   "name": "6f. 2nd run gate still PASS",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "6g. checkpoint planHash mismatch on resume -> STATE_CONFLICT, 0 invokes, no clear",
+   "ok": true,
+   "detail": "STATE_CONFLICT"
+  },
+  {
+   "name": "6h. --fresh after epoch change: full run (clear + all atoms), nothing skipped",
+   "ok": true,
+   "detail": "atom calls=102"
+  },
+  {
+   "name": "6i. state behind checkpoint -> reconcile truncates later stages and re-runs from matching prefix",
+   "ok": true,
+   "detail": "skipped=2"
+  },
+  {
+   "name": "6j. unexpected state -> STATE_CONFLICT; only 00_open invoked; no clear/write",
+   "ok": true,
+   "detail": "['00_open']"
+  },
+  {
+   "name": "6k. error.json has code/at/message",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "7a. one REQUEST_TIMEOUT -> probe -> idempotent re-invoke -> run completes",
+   "ok": true,
+   "detail": "timeouts=1"
+  },
+  {
+   "name": "7b. timeout is not recorded as success (stage only done after successful re-invoke)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "7c. 2 consecutive no-progress probes -> EDA_TIMEOUT_NO_PROGRESS",
+   "ok": true,
+   "detail": "EDA_TIMEOUT_NO_PROGRESS"
+  },
+  {
+   "name": "7d. timed-out stage is NOT marked done",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "7e. bounded: at most 4 read-only probes for one stuck sub-step",
+   "ok": true,
+   "detail": "probes=3"
+  },
+  {
+   "name": "8a. example plan: gate PASS_WITH_BLOCKED (declared BLOCKED kept)",
+   "ok": true,
+   "detail": "PASS_WITH_BLOCKED"
+  },
+  {
+   "name": "8b. 2-pin atom C1: side1 write -> side2 write -> ONE local check (order)",
+   "ok": true,
+   "detail": "['03_atom_POWER_01/s0', '03_atom_POWER_01/s1', '03_atom_POWER_01/chk']"
+  },
+  {
+   "name": "8c. exactly ONE checkpoint record per atomic task (no /s0 /s1 /chk records)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "8d. atom checkpoint records both sides (writes=2, sides=2, local checks ok)",
+   "ok": true,
+   "detail": "[{\"side\": 0, \"chunk\": 0, \"created\": [\"l1\"], \"skipped\": [], \"elapsed\": 0.0, \"fp\": \"p3 f1 w3 s4 l2 h30cf2858\"}, {\"side\": 1"
+  },
+  {
+   "name": "8e. atom C1 side1 wrote the label, side2 wrote wire+flag (both sides of C1 before the check)",
+   "ok": true,
+   "detail": "[[\"l1\"], [\"w1\", \"f1\"]]"
+  },
+  {
+   "name": "8f. side1 write failure -> ATOM_SIDE_FAILED (stage failed, gate FAIL)",
+   "ok": true,
+   "detail": "ATOM_SIDE_FAILED"
+  },
+  {
+   "name": "8g. side1 failure: side2 was NOT attempted",
+   "ok": true,
+   "detail": "['03_atom_POWER_01/s0']"
+  },
+  {
+   "name": "8h. side1 failure: no side2 primitives written (no C1.2 wire/flag, C1 label absent)",
+   "ok": true,
+   "detail": "wires=2 flags=1 labels=1"
+  },
+  {
+   "name": "8i. failed atom is not recorded done",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "8j. normal replay: llmCallsDuringReplay == 0 (perf) and LlmGuard.calls == 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "8k. perf evidence is mock/fake-eda (not real EDA seconds)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "9a[f407]. fullDrcCalls == 12 (blocks + final), NOT per atom",
+   "ok": true,
+   "detail": "calls=12 triggers=12"
+  },
+  {
+   "name": "9b[f407]. full DRC only at block completion + final",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "9c[f407]. place / atom stages never trigger a full DRC",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "9d[f407]. atomicTaskCount matches build_stages",
+   "ok": true,
+   "detail": "40"
+  },
+  {
+   "name": "9e[f407]. gate PASS (PASS) and final DRC zero",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "9a[tps]. fullDrcCalls == 8 (blocks + final), NOT per atom",
+   "ok": true,
+   "detail": "calls=8 triggers=8"
+  },
+  {
+   "name": "9b[tps]. full DRC only at block completion + final",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "9c[tps]. place / atom stages never trigger a full DRC",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "9d[tps]. atomicTaskCount matches build_stages",
+   "ok": true,
+   "detail": "22"
+  },
+  {
+   "name": "9e[tps]. gate PASS (PASS_WITH_BLOCKED) and final DRC zero",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "10a. intermediate DRC: CHECKFLOATPIN on an incomplete block is allowed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "10b. intermediate DRC: CHECKFLOATPIN on a COMPLETED block is a problem",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "10c. intermediate DRC: unknown rule is a problem",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "10d. intermediate lint: TXT-SYM allowed only while attributes are pending",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "10e. intermediate DRC: count mismatch is a problem",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "10f. local-check failure -> ATOM_CHECK_FAILED + ONE diagnostic full DRC recorded",
+   "ok": true,
+   "detail": "['diag:03_atom_POWER_01']"
+  },
+  {
+   "name": "10g. diagnostic record contains trigger reason + DRC result",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "11a[f407]. plan electrical content identical to v3.0.0 (planHash unchanged; only meta.source neutralised)",
+   "ok": true,
+   "detail": "649f577b2de357c9"
+  },
+  {
+   "name": "11b[f407]. atoms cover every wire/flag/label exactly (union == plan, no dup inside an atom)",
+   "ok": true,
+   "detail": "atoms=40 wires=65 flags=18 labels=12"
+  },
+  {
+   "name": "11c[f407]. atomicTaskCount == number of atoms (40)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "11d[f407]. planHash recomputes & equals meta.planHash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "11a[tps]. plan electrical content identical to v3.0.0 (planHash unchanged; only meta.source neutralised)",
+   "ok": true,
+   "detail": "3afb6676791511cd"
+  },
+  {
+   "name": "11b[tps]. atoms cover every wire/flag/label exactly (union == plan, no dup inside an atom)",
+   "ok": true,
+   "detail": "atoms=22 wires=33 flags=7 labels=0"
+  },
+  {
+   "name": "11c[tps]. atomicTaskCount == number of atoms (22)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "11d[tps]. planHash recomputes & equals meta.planHash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "11e. bridge wire w17 (R3.2->D1.1) belongs to BOTH device atoms R3 and D1",
+   "ok": true,
+   "detail": "['R3', 'D1']"
+  },
+  {
+   "name": "11f. F407 atoms: 40; TPS atoms: 22",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "12a. generic --plan-style run (no config.boards entry) completes: gate PASS_WITH_BLOCKED",
+   "ok": true,
+   "detail": "PASS_WITH_BLOCKED"
+  },
+  {
+   "name": "12b. generic run writes its own checkpoint/log/error-free gate/perf/readback in <out>/<board>/",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "12c. config.json is unchanged by a generic run (no board hardcoding needed)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "12d. generic checkpoint: board=minimal-atomic, planHash = example hash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "12e. plan_tool validate --plan plan.example.json -> exit 0 / VALID",
+   "ok": true,
+   "detail": "BLOCKED declared (1): EXAMPLE_LCSC_UNVERIFIED"
+  },
+  {
+   "name": "12f. plan_tool init --board demo --out <file> creates a template",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "12g. template validates as INVALID with field paths (projectUuid, parts, ...)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "12h. plan_tool init --example produces a valid example plan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "12i. wrong meta.planHash -> PLAN_HASH_MISMATCH with path meta.planHash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "12j. plan_tool hash --write fixes the hash; validate then passes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "13a. project UUID mismatch -> STATE_CONFLICT, only 00_open invoked, nothing cleared",
+   "ok": true,
+   "detail": "['00_open']"
+  },
+  {
+   "name": "13b. page UUID mismatch -> STATE_CONFLICT, no write/clear",
+   "ok": true,
+   "detail": "['00_open']"
+  },
+  {
+   "name": "13c. unreadable page identity -> STATE_CONFLICT (fail-closed), no write",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "13d. --fresh without --allow-clear -> CLEAR_NOT_ALLOWED, zero EDA invokes",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "13e. resume with no checkpoint -> STATE_CONFLICT, zero invokes (no auto clear)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "13f. CLI --plan --fresh (no --allow-clear) -> exit 1 CLEAR_NOT_ALLOWED, out dir not created",
+   "ok": true,
+   "detail": "{\"ok\": false, \"error\": {\"code\": \"CLEAR_NOT_ALLOWED\", \"message\": \"--fresh requires --allow-clear (explicit permission to clear the target page). Nothing was written.\"}}"
+  },
+  {
+   "name": "13g. CLI --allow-clear without --fresh -> exit 2 CLI_USAGE",
+   "ok": true,
+   "detail": "{\"ok\": false, \"error\": {\"code\": \"CLI_USAGE\", \"message\": \"--allow-clear is only meaningful together with --fresh\"}}"
+  },
+  {
+   "name": "13h. CLI without --plan/--board -> exit 2 CLI_USAGE",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "13i. CLI --plan missing file -> exit 1 PLAN_INVALID",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "13j. --fresh + --allow-clear is the only path that clears (clear calls present, gate ok)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "14a. validation negative [missing pin] -> TARGET_NETLIST_PIN_UNKNOWN @ targetNetlist.C1.1",
+   "ok": true,
+   "detail": "[('TARGET_NETLIST_PIN_UNKNOWN', 'targetNetlist.C1.1'), ('LABEL_PIN_MISSING', 'labels[1]')]"
+  },
+  {
+   "name": "14b. validation negative [missing pin]: issue has message+fix",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "14a. validation negative [duplicate ref] -> PART_REF_DUPLICATE @ parts[1].ref",
+   "ok": true,
+   "detail": "[('PART_REF_DUPLICATE', 'parts[1].ref'), ('BLOCK_REF_UNKNOWN', 'blocks[0].refs[1]'), ('PINS_EXTRA_REF', 'pins.C1'), ('BODIES_EXTRA_REF', 'bodies.C1')]"
+  },
+  {
+   "name": "14b. validation negative [duplicate ref]: issue has message+fix",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "14a. validation negative [illegal batch index] -> BATCH_INDEX_OUT_OF_RANGE @ batches.route[0].wires[0]",
+   "ok": true,
+   "detail": "[('BATCH_INDEX_OUT_OF_RANGE', 'batches.route[0].wires[0]'), ('BATCH_COVERAGE_MISSING', 'batches.route'), ('WIRE_BATCH_FIELD', 'wires[0].batch')]"
+  },
+  {
+   "name": "14b. validation negative [illegal batch index]: issue has message+fix",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "14a. validation negative [NC mismatch] -> NC_MISMATCH @ nc",
+   "ok": true,
+   "detail": "[('NC_MISMATCH', 'nc'), ('LABEL_NET_MISMATCH', 'labels[3].net')]"
+  },
+  {
+   "name": "14b. validation negative [NC mismatch]: issue has message+fix",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "14a. validation negative [hash error] -> PLAN_HASH_MISMATCH @ meta.planHash",
+   "ok": true,
+   "detail": "[('PLAN_HASH_MISMATCH', 'meta.planHash')]"
+  },
+  {
+   "name": "14b. validation negative [hash error]: issue has message+fix",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "14c. plan_tool validate bad plan -> exit 1 + JSON issues (code, path, message, fix)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "14d. example plan validates clean (0 issues)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "16a. static scan: canonical core has no LLM SDK / network / API-key dependency",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "16b. LlmGuard.calls == 0 after all mock replays (architecture guard never invoked)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "16c. llmCallsDuringReplay is read from the guard (not a hand-filled constant)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "15a. release zip extracts to a single top-level folder",
+   "ok": true,
+   "detail": "['lceda-ai-schematic-kit-v3.1.0-rc1']"
+  },
+  {
+   "name": "15b. extracted package has no audit-machine / workspace paths",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "15c. extracted package: run_offline.py --plan examples/minimal-atomic/plan.json -> 5 PASS",
+   "ok": true,
+   "detail": "offline_result -> C:\\Users\\Administrator\\AppData\\Local\\Temp\\rc1_extract_ul49fy61\\lceda-ai-schematic-kit-v3.1.0-rc1\\out_ext\\offline\\offline_result.json"
+  },
+  {
+   "name": "15d. extracted package: plan_tool.py validate example -> VALID",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "15e. extracted package: tests/test_executor.py --quick passes",
+   "ok": true,
+   "detail": "==== test_executor (v3.1.0-rc1): 106 PASS, 0 FAIL ===="
+  },
+  {
+   "name": "15f. extracted package: legacy run_offline.py -> 20 PASS / 0 FAIL",
+   "ok": true,
+   "detail": "offline_result -> C:\\Users\\Administrator\\AppData\\Local\\Temp\\rc1_extract_ul49fy61\\lceda-ai-schematic-kit-v3.1.0-rc1\\out_ext\\legacy\\offline_result.json"
+  }
+ ]
+}
