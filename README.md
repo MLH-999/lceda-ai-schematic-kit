@@ -3,6 +3,15 @@
 > 让 AI（LLM）在 **立创EDA 专业版** 里画原理图的一套「**只读图面规范检查器 + 铁律 + 工作流 + 实测记录**」。
 > 实测时间：2026-12-14 ~ 2026-12-17 ｜ 扩展包版本：**v9.16.0（只读）** ｜ 立创EDA 专业版 4.1.128
 
+## 最新成果：RC2 易启动 + 优化前后图文对照
+
+- **[Kimi K3.1 Pro 指导 DeepSeek：原理图从“网表打印版”到模型无关工具链](docs/KIMI-GUIDED-EVOLUTION.md)**——真实修前/修后截图、质量闸门、速度对照和验证边界。
+- **[RC2 一句话使用入口](acceptance/1217-generator-rework/14-其他LLM试用版扩展包-rc2/START_HERE.md)**——规则已封进包内，用户只下电路任务，EDA 写入前单独授权。
+- **[Kimi 独立复核记录](acceptance/1217-generator-rework/15-Kimi独立复核与图文成果/README.md)**——仓库 ZIP 独立解压复跑：107 + 53 + 41 + 5 PASS，0 FAIL（离线 / Mock）。
+- 当前 RC2 ZIP：`acceptance/1217-generator-rework/14-其他LLM试用版扩展包-rc2/release/lceda-ai-schematic-kit-v3.1.0-rc2.zip`，SHA256 `6f5e3672fbd4a9b985cdb2ef366f4624881d61b549c82f2c7fabb9b10006fa40`。
+
+> 下方保留第一成品扩展包与历史资料。RC2 的新电路真实 EDA 和其他 LLM 泛化仍待试用，不宣称已经全部验证。
+
 ---
 
 ## ⚠️ 实话实说：现在做到哪一步

@@ -1,0 +1,135 @@
+
+=== test_compile ===
+PASS 1. Python compile check (canonical *.py)
+
+=== test_offline_modes ===
+PASS 2. clean copy run_offline.py -> 20 PASS / 0 FAIL  offline_result -> C:\Users\Administrator\AppData\Local\Temp\rc1_offline_jhd0wvy3\repro\out\offline_result.json
+PASS 2b. clean copy writes out/offline_result.json
+PASS 2c. clean copy offline_result: 20 passes / 0 fails
+PASS 3. with delivered readbacks run_offline.py -> 22 PASS / 0 FAIL  offline_result -> C:\Users\Administrator\AppData\Local\Temp\rc1_offline_jhd0wvy3\repro\out\offline_result.json
+PASS 3b. run_offline.py --out <new dir> auto-creates it and writes the result THERE  offline_result -> C:\Users\Administrator\AppData\Local\Temp\rc1_offline_jhd0wvy3\freshout\nested\offline_result.json
+PASS 3c. --out <new dir> leaves the package out/offline_result.json untouched
+PASS 4. run_offline.py --plan plan.example.json -> 5 PASS / 0 FAIL  offline_result -> C:\Users\Administrator\AppData\Local\Temp\rc1_offline_jhd0wvy3\planout\offline_result.json
+PASS 4b. --plan offline_result has mode=plan, 5 passes, blocked declared
+
+=== test_screenshot_gate ===
+PASS 5a. png_nonblank(blank)=False
+PASS 5b. png_nonblank(missing)=False
+PASS 5c. png_nonblank(garbage)=False
+PASS 5d. png_nonblank(noise)=True
+PASS 5e. png_nonblank(delivered export)=True
+PASS 5f. gate: real export -> drawing_gate_pass=True  PASS
+PASS 5g. gate: blank frame -> final_screenshot_nonblank FAIL -> drawing_gate_pass=False
+PASS 5h. gate: missing image -> final_screenshot_exists FAIL -> drawing_gate_pass=False
+
+=== test_checkpoint_and_resume ===
+PASS 6a. first fresh mock run: all stages done, gate PASS  stages=72 order=74
+PASS 6b. checkpoint records planHash/executorVersion/stage/fp/elapsed/shot for every stage  planHash=d3efab450f8c exec=3.1.0-rc2
+PASS 6c. 2nd run (same plan/state, no --fresh): only 00_open is invoked  ['00_open']
+PASS 6d. 2nd run: skippedStages == all stages (0 EDA invoke per done stage)  72/72
+PASS 6e. 2nd run log has SKIP lines and no atom-write/place lines  SKIP lines=72
+PASS 6f. 2nd run gate still PASS
+PASS 6g. checkpoint planHash mismatch on resume -> STATE_CONFLICT, 0 invokes, no clear  STATE_CONFLICT
+PASS 6h. --fresh after epoch change: full run (clear + all atoms), nothing skipped  atom calls=102
+PASS 6i. state behind checkpoint -> reconcile truncates later stages and re-runs from matching prefix  skipped=2
+PASS 6j. unexpected state -> STATE_CONFLICT; only 00_open invoked; no clear/write  ['00_open']
+PASS 6k. error.json has code/at/message
+
+=== test_timeout_recovery ===
+PASS 7a. one REQUEST_TIMEOUT -> probe -> idempotent re-invoke -> run completes  timeouts=1
+PASS 7b. timeout is not recorded as success (stage only done after successful re-invoke)
+PASS 7c. 2 consecutive no-progress probes -> EDA_TIMEOUT_NO_PROGRESS  EDA_TIMEOUT_NO_PROGRESS
+PASS 7d. timed-out stage is NOT marked done
+PASS 7e. bounded: at most 4 read-only probes for one stuck sub-step  probes=3
+
+=== test_atomic_two_pin ===
+PASS 8a. example plan: gate PASS_WITH_BLOCKED (declared BLOCKED kept)  PASS_WITH_BLOCKED
+PASS 8b. 2-pin atom C1: side1 write -> side2 write -> ONE local check (order)  ['03_atom_POWER_01/s0', '03_atom_POWER_01/s1', '03_atom_POWER_01/chk']
+PASS 8c. exactly ONE checkpoint record per atomic task (no /s0 /s1 /chk records)
+PASS 8d. atom checkpoint records both sides (writes=2, sides=2, local checks ok)  [{"side": 0, "chunk": 0, "created": ["l1"], "skipped": [], "elapsed": 0.0, "fp": "p3 f1 w3 s4 l2 h30cf2858"}, {"side": 1
+PASS 8e. atom C1 side1 wrote the label, side2 wrote wire+flag (both sides of C1 before the check)  [["l1"], ["w1", "f1"]]
+PASS 8f. side1 write failure -> ATOM_SIDE_FAILED (stage failed, gate FAIL)  ATOM_SIDE_FAILED
+PASS 8g. side1 failure: side2 was NOT attempted  ['03_atom_POWER_01/s0']
+PASS 8h. side1 failure: no side2 primitives written (no C1.2 wire/flag, C1 label absent)  wires=2 flags=1 labels=1
+PASS 8i. failed atom is not recorded done
+PASS 8j. normal replay: llmCallsDuringReplay == 0 (perf) and LlmGuard.calls == 0
+PASS 8k. perf evidence is mock/fake-eda (not real EDA seconds)
+
+=== test_layered_drc ===
+PASS 9a[f407]. fullDrcCalls == 12 (blocks + final), NOT per atom  calls=12 triggers=12
+PASS 9b[f407]. full DRC only at block completion + final
+PASS 9c[f407]. place / atom stages never trigger a full DRC
+PASS 9d[f407]. atomicTaskCount matches build_stages  40
+PASS 9e[f407]. gate PASS (PASS) and final DRC zero
+PASS 9a[tps]. fullDrcCalls == 8 (blocks + final), NOT per atom  calls=8 triggers=8
+PASS 9b[tps]. full DRC only at block completion + final
+PASS 9c[tps]. place / atom stages never trigger a full DRC
+PASS 9d[tps]. atomicTaskCount matches build_stages  22
+PASS 9e[tps]. gate PASS (PASS_WITH_BLOCKED) and final DRC zero
+PASS 10a. intermediate DRC: CHECKFLOATPIN on an incomplete block is allowed
+PASS 10b. intermediate DRC: CHECKFLOATPIN on a COMPLETED block is a problem
+PASS 10c. intermediate DRC: unknown rule is a problem
+PASS 10d. intermediate lint: TXT-SYM allowed only while attributes are pending
+PASS 10e. intermediate DRC: count mismatch is a problem
+PASS 10f. local-check failure -> ATOM_CHECK_FAILED + ONE diagnostic full DRC recorded  ['diag:03_atom_POWER_01']
+PASS 10g. diagnostic record contains trigger reason + DRC result
+
+=== test_atomic_coverage ===
+PASS 11a[f407]. plan electrical content identical to v3.0.0 (planHash unchanged; only meta.source neutralised)  649f577b2de357c9
+PASS 11b[f407]. atoms cover every wire/flag/label exactly (union == plan, no dup inside an atom)  atoms=40 wires=65 flags=18 labels=12
+PASS 11c[f407]. atomicTaskCount == number of atoms (40)
+PASS 11d[f407]. planHash recomputes & equals meta.planHash
+PASS 11a[tps]. plan electrical content identical to v3.0.0 (planHash unchanged; only meta.source neutralised)  3afb6676791511cd
+PASS 11b[tps]. atoms cover every wire/flag/label exactly (union == plan, no dup inside an atom)  atoms=22 wires=33 flags=7 labels=0
+PASS 11c[tps]. atomicTaskCount == number of atoms (22)
+PASS 11d[tps]. planHash recomputes & equals meta.planHash
+PASS 11e. bridge wire w17 (R3.2->D1.1) belongs to BOTH device atoms R3 and D1  ['R3', 'D1']
+PASS 11f. F407 atoms: 40; TPS atoms: 22
+
+=== test_generic_plan_entry ===
+PASS 12a. generic --plan-style run (no config.boards entry) completes: gate PASS_WITH_BLOCKED  PASS_WITH_BLOCKED
+PASS 12b. generic run writes its own checkpoint/log/error-free gate/perf/readback in <out>/<board>/
+PASS 12c. config.json is unchanged by a generic run (no board hardcoding needed)
+PASS 12d. generic checkpoint: board=minimal-atomic, planHash = example hash
+PASS 12e. plan_tool validate --plan plan.example.json -> exit 0 / VALID  BLOCKED declared (1): EXAMPLE_LCSC_UNVERIFIED
+PASS 12f. plan_tool init --board demo --out <file> creates a template
+PASS 12g. template validates as INVALID with field paths (projectUuid, parts, ...)
+PASS 12h. plan_tool init --example produces a valid example plan
+PASS 12i. wrong meta.planHash -> PLAN_HASH_MISMATCH with path meta.planHash
+PASS 12j. plan_tool hash --write fixes the hash; validate then passes
+
+=== test_page_safety ===
+PASS 13a. project UUID mismatch -> STATE_CONFLICT, only 00_open invoked, nothing cleared  ['00_open']
+PASS 13b. page UUID mismatch -> STATE_CONFLICT, no write/clear  ['00_open']
+PASS 13c. unreadable page identity -> STATE_CONFLICT (fail-closed), no write
+PASS 13d. --fresh without --allow-clear -> CLEAR_NOT_ALLOWED, zero EDA invokes  []
+PASS 13e. resume with no checkpoint -> STATE_CONFLICT, zero invokes (no auto clear)  []
+PASS 13f. CLI --plan --fresh (no --allow-clear) -> exit 1 CLEAR_NOT_ALLOWED, out dir not created  {"ok": false, "error": {"code": "CLEAR_NOT_ALLOWED", "message": "--fresh requires --allow-clear (explicit permission to clear the target page). Nothing was written."}}
+PASS 13g. CLI --allow-clear without --fresh -> exit 2 CLI_USAGE  {"ok": false, "error": {"code": "CLI_USAGE", "message": "--allow-clear is only meaningful together with --fresh"}}
+PASS 13h. CLI without --plan/--board -> exit 2 CLI_USAGE
+PASS 13i. CLI --plan missing file -> exit 1 PLAN_INVALID
+PASS 13j. --fresh + --allow-clear is the only path that clears (clear calls present, gate ok)
+
+=== test_validation_negatives ===
+PASS 14a. validation negative [missing pin] -> TARGET_NETLIST_PIN_UNKNOWN @ targetNetlist.C1.1  [('TARGET_NETLIST_PIN_UNKNOWN', 'targetNetlist.C1.1'), ('LABEL_PIN_MISSING', 'labels[1]')]
+PASS 14b. validation negative [missing pin]: issue has message+fix
+PASS 14a. validation negative [duplicate ref] -> PART_REF_DUPLICATE @ parts[1].ref  [('PART_REF_DUPLICATE', 'parts[1].ref'), ('BLOCK_REF_UNKNOWN', 'blocks[0].refs[1]'), ('PINS_EXTRA_REF', 'pins.C1'), ('BODIES_EXTRA_REF', 'bodies.C1')]
+PASS 14b. validation negative [duplicate ref]: issue has message+fix
+PASS 14a. validation negative [illegal batch index] -> BATCH_INDEX_OUT_OF_RANGE @ batches.route[0].wires[0]  [('BATCH_INDEX_OUT_OF_RANGE', 'batches.route[0].wires[0]'), ('BATCH_COVERAGE_MISSING', 'batches.route'), ('WIRE_BATCH_FIELD', 'wires[0].batch')]
+PASS 14b. validation negative [illegal batch index]: issue has message+fix
+PASS 14a. validation negative [NC mismatch] -> NC_MISMATCH @ nc  [('NC_MISMATCH', 'nc'), ('LABEL_NET_MISMATCH', 'labels[3].net')]
+PASS 14b. validation negative [NC mismatch]: issue has message+fix
+PASS 14a. validation negative [hash error] -> PLAN_HASH_MISMATCH @ meta.planHash  [('PLAN_HASH_MISMATCH', 'meta.planHash')]
+PASS 14b. validation negative [hash error]: issue has message+fix
+PASS 14c. plan_tool validate bad plan -> exit 1 + JSON issues (code, path, message, fix)
+PASS 14d. example plan validates clean (0 issues)
+
+=== test_no_llm_runtime_dependency ===
+PASS 16a. static scan: canonical core has no LLM SDK / network / API-key dependency  []
+PASS 16b. LlmGuard.calls == 0 after all mock replays (architecture guard never invoked)  0
+PASS 16c. llmCallsDuringReplay is read from the guard (not a hand-filled constant)
+
+=== test_out_of_package ===
+PASS 15. out-of-package replay (zip extract) skipped: release zip not present in this copy  C:\Users\Administrator\Documents\Kimi\Workspaces\LR2012+PA（8W）+参赛\review-runs\ge\lceda-ai-schematic-kit-v3.1.0-rc2\release\lceda-ai-schematic-kit-v3.1.0-rc2.zip
+
+==== test_executor (v3.1.0-rc2): 107 PASS, 0 FAIL ====

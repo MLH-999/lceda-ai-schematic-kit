@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-18 Kimi 独立复核与优化前后图文成果
+
+- 新增 `docs/KIMI-GUIDED-EVOLUTION.md`：Kimi K3.1 Pro 指导 DeepSeek 的架构演进、F407 初版/最终版、TPS 文字重叠修前/修后、真实 EDA 性能对照与验证边界。
+- 新增 `docs/images/evolution/` 5 张真实项目截图，不使用虚构效果图。
+- 新增 `acceptance/1217-generator-rework/15-Kimi独立复核与图文成果/`：仓库当前 RC2 ZIP 独立解压复核与 4 份日志；执行器 107、器件工具 53、RC2 流程 41、最小示例 5，全部 0 FAIL（离线 / Mock）。
+- 根 README 增加 RC2 易启动、图文对照和独立复核入口；不重复添加已合并的易启动 ZIP。
+- 新电路真实 EDA、真实库 API 与其他 LLM 泛化仍待试用；本次提交不修改执行器、Schema 或测试逻辑。
+
 
 ## 2026-12-18 第 6 轮 v3.1.0-rc2（真实料号预检 + 符号几何获取 + 核心器件说明书 + PCB 沙盒意图；仅离线/mock）
 

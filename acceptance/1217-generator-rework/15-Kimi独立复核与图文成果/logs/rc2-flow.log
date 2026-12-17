@@ -1,0 +1,51 @@
+
+=== test_lcsc_check ===
+PASS 23a. LCSC pre-check OK: exists/unique/name/libraryUuid/footprint  {'lcsc': 'C25804', 'exists': True, 'count': 1, 'unique': True, 'code': 'OK', 'name': 'RES 10k 0603', 'libraryUuid': 'lib-basic', 'footprint': 'R0603', 'deviceUu
+PASS 23b. LCSC pre-check dedupes repeated input and calls the library once per LCSC  ['lcsc_check:C25804', 'lcsc_check:C14663']
+PASS 23c. LCSC not found -> BLOCKED LCSC_NOT_FOUND  {'lcsc': 'C999999', 'code': 'LCSC_NOT_FOUND', 'reason': 'LCSC C999999 not found in the device library (getByLcscIds returned nothing)'}
+PASS 23d. LCSC exists but matches multiple devices -> BLOCKED DEVICE_NOT_UNIQUE (exists=True, unique=False, candidates)  {'lcsc': 'C777777', 'exists': True, 'count': 3, 'unique': False, 'code': 'DEVICE_NOT_UNIQUE', 'candidates': ['SAME1', 'SAME2', 'SAME3']}
+PASS 23e. malformed LCSC -> LCSC_FORMAT_INVALID without EDA call  ['LCSC_FORMAT_INVALID', 'LCSC_FORMAT_INVALID']
+PASS 23f. empty LCSC -> LCSC_MISSING without EDA call
+PASS 23g. CLI plan_tool check-parts without --cli/LCEDA_CLI -> exit 2 EDA_CLI_MISSING  {"ok": false, "error": {"code": "EDA_CLI_MISSING", "message": "pass --cli <lceda-pro.exe> or set LCEDA_CLI"}}
+PASS 23h. CLI device_tool check-lcsc with malformed LCSC -> exit 1 BLOCKED without EDA  BLOCKED (1): X123 LCSC_FORMAT_INVALID
+
+=== test_spec_check ===
+PASS 24a. example device-spec + plan -> status BLOCKED, 0 issues, blocked EXAMPLE_LCSC_UNVERIFIED  BLOCKED
+PASS 24b. spec-check without plan -> BLOCKED, 0 issues (no plan cross-check)
+PASS 24c. missing datasheetUrl -> SPEC_DATASHEET_URL @ devices[0].datasheetUrl  [('SPEC_DATASHEET_URL', 'devices[0].datasheetUrl')]
+PASS 24d. empty keyParams -> SPEC_KEYPARAMS @ devices[0].keyParams
+PASS 24e. pinFunctions missing a plan pin -> SPEC_PIN_FUNCTION_MISSING @ devices[0].pinFunctions.2  [('SPEC_PIN_FUNCTION_MISSING', 'devices[0].pinFunctions.2')]
+PASS 24f. spec lcsc != plan lcsc -> SPEC_LCSC_MISMATCH @ devices[0].lcsc
+PASS 24g. a plan part has no spec entry -> SPEC_MISSING_REF
+PASS 24h. verified=false without blocked[] -> SPEC_UNVERIFIED_NO_BLOCKED @ devices[0].verified
+PASS 24i. spec blocked id not declared in plan.blocked -> SPEC_BLOCKED_NOT_IN_PLAN  [('SPEC_BLOCKED_NOT_IN_PLAN', 'blocked')]
+PASS 24j. spec-init template is INVALID with field paths (needs filling)  issues=27
+PASS 24k. spec-init template covers every plan part and pin
+PASS 24l. CLI spec-check example -> exit 0, status BLOCKED (valid, declared)  spec-check: BLOCKED  (devices=3, blocked=1)
+PASS 24m. CLI spec-check invalid spec -> exit 1, issues printed with paths
+
+=== test_pcb_intent ===
+PASS 25a. pcb-intent: schema/board/sourcePlanHash
+PASS 25b. groups = peripheral attribution from blocks (POWER=[J1,C1], SIG=[R1]) with role/placement/priority  {'block': 'POWER', 'refs': ['J1', 'C1'], 'purpose': '输入端子 + 输入电容：J1.1/C1.1 接 VIN 标签，J1.2/C1.2 接 GND 符号', 'role': '电源输入与输入去耦', 'placement': '板边左侧：J1 靠板边，C1 紧邻 J1
+PASS 25c. parts: block attribution + per-pin nets + layout intent  {'ref': 'C1', 'lcsc': 'C14663', 'value': '100nF', 'x': 240, 'y': 110, 'rot': 0, 'block': 'POWER', 'nets': {'1': 'VIN', '2': 'GND'}, 'layout': {'near': ['J1.1', 
+PASS 25d. constraints exported
+PASS 25e. plain plan without layoutIntent still exports attribution (role=purpose, placement="", priority=medium, near=[])
+PASS 25f. layoutIntent: unknown group -> LAYOUT_INTENT_GROUP_UNKNOWN @ layoutIntent.groups.NOPE  [('LAYOUT_INTENT_GROUP_UNKNOWN', 'layoutIntent.groups.NOPE')]
+PASS 25g. layoutIntent: bad priority -> LAYOUT_INTENT_PRIORITY @ layoutIntent.groups.POWER.priority
+PASS 25h. layoutIntent: unknown near target -> LAYOUT_INTENT_NEAR_UNKNOWN
+PASS 25i. layoutIntent: unknown part ref -> LAYOUT_INTENT_PART_UNKNOWN @ layoutIntent.parts.ZZ9
+PASS 25j. plan-with-layout validates clean (0 issues) and its hash is consistent
+PASS 25k. CLI plan_tool pcb-intent -> exit 0, writes pcb-intent/1 with same content  pcb-intent -> C:\Users\Administrator\AppData\Local\Temp\rc2_intent_qmnjp67d\intent.json  (groups=2 parts=3)
+
+=== test_end_to_end_flow ===
+PASS 26a. [flow] spec-check on electrical-intent plan -> BLOCKED, 0 issues  BLOCKED
+PASS 26b. [flow] real LCSC pre-check -> OK for all 3 parts  OK
+PASS 26c. [flow] inspect -> geometry OK (lib API) for all 3 parts
+PASS 26d. [flow] prepare merges geometry and recomputes hash
+PASS 26e. [flow] validate -> 0 issues (pins/bodies/pinRot/wires/labels/flags/targetNetlist all consistent)  []
+PASS 26f. [flow] prepared plan hash equals the minimal-atomic example hash (geometry round-trip)  225fff95272b0f63
+PASS 26g. [flow] pcb-intent export: groups/parts/nets present for the PCB sandbox
+PASS 26h. [flow] plan.blocked + spec.blocked both declare EXAMPLE_LCSC_UNVERIFIED (gate -> PASS_WITH_BLOCKED)
+PASS 26i. [flow] pre-check + inspect are read-only: only lcsc_check:/device_probe: labels, no scratch/clear/place labels  ['lcsc_check:C280940', 'lcsc_check:C14663', 'lcsc_check:C25804', 'device_probe:C280940', 'device_probe:C14663', 'device_probe:C25804']
+
+==== test_rc2_flow (v3.1.0-rc2): 41 PASS, 0 FAIL ====

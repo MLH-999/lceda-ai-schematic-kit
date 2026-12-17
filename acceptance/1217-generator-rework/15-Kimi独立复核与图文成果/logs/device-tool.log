@@ -1,0 +1,67 @@
+
+=== test_rotation_math ===
+PASS 17a. rotation=0: pins/body/pinRot transform  pins={'1': [90, 200], '2': [110, 200]} body=[95, 192, 105, 208] pinRot={'1': 180, '2': 0}
+PASS 17a. rotation=90: pins/body/pinRot transform  pins={'1': [100, 190], '2': [100, 210]} body=[92, 195, 108, 205] pinRot={'1': 270, '2': 90}
+PASS 17a. rotation=180: pins/body/pinRot transform  pins={'1': [110, 200], '2': [90, 200]} body=[95, 192, 105, 208] pinRot={'1': 0, '2': 180}
+PASS 17a. rotation=270: pins/body/pinRot transform  pins={'1': [100, 210], '2': [100, 190]} body=[92, 195, 108, 205] pinRot={'1': 90, '2': 270}
+PASS 17b. rot_pt identity: 0/90/180/270 = (dx,dy)/(-dy,dx)/(-dx,-dy)/(dy,-dx)
+PASS 17c. rot_rect is the min/max of the 4 rotated corners (body stays axis-aligned)
+
+=== test_inspect_lib ===
+PASS 18a. inspect (library API): status OK, method=lib, 2 devices  OK
+PASS 18b. inspect returns existence/name/libraryUuid/footprint
+PASS 18c. inspect returns rot-0 local pins/body/pinRot
+PASS 18d. inspect returns plan-coordinate geometry for x/y/rot
+PASS 18e. rot=90 device: plan pins converted by the program  {'x': 300, 'y': 100, 'rot': 90, 'pins': {'1': [300, 92], '2': [300, 108]}, 'bodies': [294, 96, 306, 104], 'pinRot': {'1': 270, '2': 90}}
+PASS 18f. library path is read-only: only device_probe invokes, no scratch/page calls  ['device_probe:C25804', 'device_probe:C14663']
+PASS 18g. pinRot from library `side` (LEFT=180, RIGHT=0) + rot  {'1': 270, '2': 90}
+
+=== test_blocked_cases ===
+PASS 19a. missing LCSC -> BLOCKED LCSC_MISSING, no EDA invoke  {'ref': 'X1', 'lcsc': '', 'code': 'LCSC_MISSING', 'reason': 'LCSC part number is missing: cannot inspect a device without LCSC (do not guess)'}
+PASS 19b. LCSC not found -> BLOCKED LCSC_NOT_FOUND  LCSC_NOT_FOUND
+PASS 19c. LCSC matches multiple devices -> BLOCKED DEVICE_NOT_UNIQUE (never pick one)  {'ref': 'X3', 'lcsc': 'C777777', 'code': 'DEVICE_NOT_UNIQUE', 'reason': "LCSC C777777 matches 3 devices (['SAME1', 'SAME2', 'SAME3']); refusing to pick one", 'candidates': ['SAME1', 'SAME2', 'SAME3']}
+PASS 19d. no pins -> BLOCKED GEOMETRY_INCOMPLETE  GEOMETRY_INCOMPLETE
+PASS 19e. pin direction missing -> BLOCKED PIN_DIRECTION_MISSING  PIN_DIRECTION_MISSING
+PASS 19f. body bounds missing -> BLOCKED BODY_MISSING  BODY_MISSING
+PASS 19g. blocked entries carry ref/lcsc/code/reason
+PASS 19h. blocked device has no plan geometry (ok=False, no plan key)
+
+=== test_scratch_fallback ===
+PASS 20a. library geometry unavailable & no scratch authorisation -> BLOCKED SCRATCH_NOT_AUTHORISED, no scratch call  LIB_GEOMETRY_UNAVAILABLE
+PASS 20b. scratch fallback succeeds (method=scratch)  OK
+PASS 20c. scratch sequence: open -> place -> read -> cleanup -> verify  ['scratch_open', 'scratch_place:C200001', 'scratch_read', 'scratch_cleanup', 'scratch_verify']
+PASS 20d. scratch cleanup: deleted=1, remaining=0; verify: empty=True parts=0  {"open": {"ok": true, "pageUuid": "scratch-page-uuid-0001", "pageName": "SCRATCH", "parts": 0, "partRefs": []}, "place": {"ok": true, "id": "scratch1", "x": 1000, "y": 1000, "rot": 0, "reason": null},
+PASS 20e. no residue: scratch page empty after cleanup (FakeEda scratch.parts == {})  {}
+PASS 20f. formal page untouched: no formal parts/wires/flags/labels/nc written
+PASS 20g. scratch geometry: local pins are offsets from the placement origin (1000,1000)  {'pins': {'1': [-6, 0], '2': [6, 0]}, 'body': [-3, -5, 3, 5], 'pinRot': {'1': 180, '2': 0}}
+PASS 20h. scratch geometry pinRot derived from body-centre direction (1 -> 180, 2 -> 0)  {'1': 180, '2': 0}
+PASS 20i. scratch local -> plan at (500,300) rot 90  {'x': 500, 'y': 300, 'rot': 90, 'pins': {'1': [500, 294], '2': [500, 306]}, 'bodies': [495, 297, 505, 303], 'pinRot': {'1': 270, '2': 90}}
+PASS 20j. scratch cleanup failure -> BLOCKED SCRATCH_CLEANUP_FAILED (residue detected)  SCRATCH_CLEANUP_FAILED
+PASS 20k. cleanup-failed device has no geometry (ok=False)
+PASS 20l. scratch page opened is not the authorised one -> BLOCKED SCRATCH_PAGE_MISMATCH, no place  SCRATCH_PAGE_MISMATCH
+
+=== test_prepare ===
+PASS 21a. inspect all example parts via library API  OK
+PASS 21b. prepare ok: geometry merged for all 3 refs  []
+PASS 21c. prepare writes pins/bodies/pinRot into the plan (program-converted)
+PASS 21d. merged geometry equals to_plan(local, x, y, rot)
+PASS 21e. prepare recomputes meta.planHash == plancheck.plan_hash(new plan)  dac9a70b816869aa
+PASS 21f. prepare auto-generates batches.place by block (2 blocks: POWER, SIG)  [{'name': 'POWER', 'refs': ['J1', 'C1']}, {'name': 'SIG', 'refs': ['R1']}]
+PASS 21g. prepare auto-generates batches.route by item batch field  ['POWER', 'SIG']
+PASS 21h. prepare idempotent: prepare(prepared plan, same geometry) -> same hash
+PASS 21i. prepare with a BLOCKED device -> ok=False, new plan None, blocked listed
+PASS 21j. blocked prepare did not write any geometry into the plan
+PASS 21k. geometry lcsc != plan part lcsc -> BLOCKED LCSC_MISMATCH, no merge
+PASS 21l. geometry entry missing for a plan part -> BLOCKED GEOMETRY_MISSING_FOR_REF
+PASS 21m. CLI plan_tool prepare -> exit 0, writes plan with recomputed hash  plan -> C:\Users\Administrator\AppData\Local\Temp\rc2_prep_3xjbw02v\plan.out.json
+PASS 21n. CLI prepare output is re-validated (plan_tool validate runs; issues are reported with paths)  ---- 1 issue(s): fix the fields above and re-run `plan_tool.py validate`
+PASS 21o. CLI prepare with BLOCKED geometry -> exit 1, plan not written  BLOCKED: geometry not merged; plan not written.
+
+=== test_cli_guards ===
+PASS 22a. CLI inspect with empty --lcsc -> exit 1 BLOCKED LCSC_MISSING (no EDA needed)  }
+PASS 22b. CLI inspect without --ref/--parts -> exit 2 CLI_USAGE  {"ok": false, "error": {"code": "CLI_USAGE", "message": "inspect needs --ref <R1> --lcsc <Cxxxx> (or --parts parts.json)
+PASS 22c. CLI inspect-devices without --cli/LCEDA_CLI -> exit 2 EDA_CLI_MISSING  {"ok": false, "error": {"code": "EDA_CLI_MISSING", "message": "pass --cli <lceda-pro.exe> or set LCEDA_CLI"}}
+PASS 22d. plan_tool help lists inspect-devices + prepare
+PASS 22e. device_tool help lists inspect + prepare
+
+==== test_device_tool (v3.1.0-rc2): 53 PASS, 0 FAIL ====
