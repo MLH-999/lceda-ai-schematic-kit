@@ -275,6 +275,55 @@ def validate_plan(plan, check_hash=True):
     if missp:
         add('PLACE_BATCH_COVERAGE_MISSING', 'batches.place', 'parts not in any place batch: %s' % missp[:12], 'Add every part ref to exactly one place batch')
 
+    # ---------------- optional layoutIntent (rc2: 外围归属 + 布局意图 for the PCB sandbox)
+    li = plan.get('layoutIntent')
+    if li is not None:
+        if not isinstance(li, dict):
+            add('LAYOUT_INTENT_TYPE', 'layoutIntent', 'layoutIntent must be an object {groups?, parts?, constraints?}')
+        else:
+            lg = li.get('groups')
+            if lg is not None:
+                if not isinstance(lg, dict):
+                    add('LAYOUT_INTENT_GROUPS_TYPE', 'layoutIntent.groups', 'layoutIntent.groups must be an object keyed by block id')
+                else:
+                    for g, gv in lg.items():
+                        gp = 'layoutIntent.groups.%s' % g
+                        if g not in block_ids:
+                            add('LAYOUT_INTENT_GROUP_UNKNOWN', gp, 'layoutIntent.groups[%r] is not a block id (blocks: %s)' % (g, ', '.join(block_ids[:8])))
+                        elif not isinstance(gv, dict):
+                            add('LAYOUT_INTENT_GROUP_TYPE', gp, 'group layout intent must be an object')
+                        else:
+                            if gv.get('priority') not in (None, 'high', 'medium', 'low'):
+                                add('LAYOUT_INTENT_PRIORITY', gp + '.priority', 'priority must be high|medium|low, got %r' % (gv.get('priority'),))
+                            for k in ('role', 'placement', 'notes'):
+                                if k in gv and not isinstance(gv[k], str):
+                                    add('LAYOUT_INTENT_GROUP_FIELD', gp + '.' + k, '%s must be a string' % k)
+            lp = li.get('parts')
+            if lp is not None:
+                if not isinstance(lp, dict):
+                    add('LAYOUT_INTENT_PARTS_TYPE', 'layoutIntent.parts', 'layoutIntent.parts must be an object keyed by ref')
+                else:
+                    for r, pv in lp.items():
+                        pp2 = 'layoutIntent.parts.%s' % r
+                        if r not in refs:
+                            add('LAYOUT_INTENT_PART_UNKNOWN', pp2, 'layoutIntent.parts[%r] is not a part ref' % (r,))
+                        elif not isinstance(pv, dict):
+                            add('LAYOUT_INTENT_PART_TYPE', pp2, 'part layout intent must be an object')
+                        else:
+                            if pv.get('priority') not in (None, 'high', 'medium', 'low'):
+                                add('LAYOUT_INTENT_PRIORITY', pp2 + '.priority', 'priority must be high|medium|low, got %r' % (pv.get('priority'),))
+                            near = pv.get('near')
+                            if near is not None:
+                                if not isinstance(near, list):
+                                    add('LAYOUT_INTENT_NEAR_TYPE', pp2 + '.near', 'near must be a list of refs / "REF.PIN"')
+                                else:
+                                    for ni, nv in enumerate(near):
+                                        if not isinstance(nv, str) or (nv not in refs and nv not in all_pins and nv.split('.', 1)[0] not in refs):
+                                            add('LAYOUT_INTENT_NEAR_UNKNOWN', '%s.near[%d]' % (pp2, ni), 'near target %r is not a part ref or REF.PIN' % (nv,))
+            cons = li.get('constraints')
+            if cons is not None and not isinstance(cons, list):
+                add('LAYOUT_INTENT_CONSTRAINTS_TYPE', 'layoutIntent.constraints', 'constraints must be a list of strings')
+
     # ---------------- meta / planHash
     for k in REQUIRED_META:
         if k not in meta:

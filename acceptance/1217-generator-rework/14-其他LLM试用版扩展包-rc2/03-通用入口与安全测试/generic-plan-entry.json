@@ -1,0 +1,105 @@
+{
+ "gate": {
+  "status": "PASS_WITH_BLOCKED",
+  "drawing_gate_pass": true,
+  "selection_status": "BLOCKED",
+  "selection_blocked": [
+   "EXAMPLE_LCSC_UNVERIFIED"
+  ],
+  "planHash": "225fff95272b0f6353615e11668e75b5e492c58444ad116bda783947f4dfe5d0"
+ },
+ "gate_summary": {
+  "executorVersion": "3.1.0-rc1",
+  "boards": [
+   "minimal-atomic"
+  ],
+  "evidence": "mock/fake-eda",
+  "gates": {
+   "minimal-atomic": {
+    "status": "PASS_WITH_BLOCKED",
+    "drawing_gate_pass": true,
+    "selection_status": "BLOCKED",
+    "selection_blocked": [
+     "EXAMPLE_LCSC_UNVERIFIED"
+    ],
+    "planHash": "225fff95272b0f6353615e11668e75b5e492c58444ad116bda783947f4dfe5d0",
+    "errorCode": null,
+    "failedStage": null,
+    "failedMessage": null
+   }
+  },
+  "drawing_pass": true,
+  "status": "PASS_WITH_BLOCKED"
+ },
+ "perf": {
+  "board": "minimal-atomic",
+  "executorVersion": "3.1.0-rc2",
+  "planHash": "225fff95272b0f6353615e11668e75b5e492c58444ad116bda783947f4dfe5d0",
+  "fresh": true,
+  "onlyFinal": false,
+  "at": "2026-12-18T00:08:40",
+  "evidence": "mock/fake-eda",
+  "wallSec": 0.2,
+  "totalWall": 0.2,
+  "placeWall": 0.0,
+  "routeWall": 0.0,
+  "blockCheckWall": 0.0,
+  "ncAttrWall": 0.0,
+  "finalWall": 0.0,
+  "clearWall": 0.0,
+  "counters": {
+   "edaWriteInvokes": 11,
+   "edaReadInvokes": 7,
+   "totalInvokes": 18,
+   "invokes": 18,
+   "fullDrcCalls": 3,
+   "fullDrcTriggerStages": [
+    "03_blockdrc_POWER",
+    "03_blockdrc_SIG",
+    "05_final_read"
+   ],
+   "atomicTaskCount": 3,
+   "atomicTaskDone": 3,
+   "checkpointCount": 11,
+   "closeOpenCount": 2,
+   "timeoutCount": 0,
+   "recoveryCount": 0,
+   "skippedStages": 0,
+   "llmCallsDuringReplay": 0
+  },
+  "timings": {
+   "01_clear_00": 0.0,
+   "01_clear_finalize": 0.0,
+   "02_place_POWER": 0.0,
+   "02_place_SIG": 0.0,
+   "03_atom_POWER_00": 0.0,
+   "03_atom_POWER_01": 0.0,
+   "03_blockdrc_POWER": 0.0,
+   "03_atom_SIG_00": 0.0,
+   "03_blockdrc_SIG": 0.0,
+   "04_attr_00": 0.0,
+   "05_final_read": 0.0
+  }
+ },
+ "calls": [
+  "00_open",
+  "01_clear_00",
+  "01_clear_finalize",
+  "02_place_POWER",
+  "02_place_SIG",
+  "03_atom_POWER_00/s0",
+  "03_atom_POWER_00/s1",
+  "03_atom_POWER_00/chk",
+  "03_atom_POWER_01/s0",
+  "03_atom_POWER_01/s1",
+  "03_atom_POWER_01/chk",
+  "03_blockdrc_POWER",
+  "03_atom_SIG_00/s0",
+  "03_atom_SIG_00/s1",
+  "03_atom_SIG_00/chk",
+  "03_blockdrc_SIG",
+  "04_attr_00",
+  "05_final_read"
+ ],
+ "note": "FakeEda mock (evidence=mock/fake-eda) — not real EDA"
+}

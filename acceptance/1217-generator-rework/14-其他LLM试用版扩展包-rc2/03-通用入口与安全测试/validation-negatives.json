@@ -1,0 +1,128 @@
+[
+ {
+  "case": "missing pin (pins.C1.1 deleted)",
+  "issueCount": 2,
+  "issues": [
+   {
+    "code": "TARGET_NETLIST_PIN_UNKNOWN",
+    "path": "targetNetlist.C1.1",
+    "message": "targetNetlist references unknown pin 'C1.1'",
+    "fix": "Key must be \"REF.PIN\" of a pin listed in pins"
+   },
+   {
+    "code": "LABEL_PIN_MISSING",
+    "path": "labels[1]",
+    "message": "label references unknown pin 'C1.1' (ref='C1' pin='1')",
+    "fix": "labels[i].ref / .pin must name an existing part pin"
+   }
+  ]
+ },
+ {
+  "case": "duplicate ref (parts[1].ref=J1)",
+  "issueCount": 8,
+  "issues": [
+   {
+    "code": "PART_REF_DUPLICATE",
+    "path": "parts[1].ref",
+    "message": "duplicate ref 'J1' (already at parts[0])",
+    "fix": "Every part ref must be unique"
+   },
+   {
+    "code": "BLOCK_REF_UNKNOWN",
+    "path": "blocks[0].refs[1]",
+    "message": "block references unknown part 'C1'",
+    "fix": ""
+   },
+   {
+    "code": "PINS_EXTRA_REF",
+    "path": "pins.C1",
+    "message": "pins has 'C1' but there is no such part",
+    "fix": "Remove pins.C1 or add the part"
+   },
+   {
+    "code": "BODIES_EXTRA_REF",
+    "path": "bodies.C1",
+    "message": "bodies has 'C1' but there is no such part",
+    "fix": ""
+   },
+   {
+    "code": "TARGET_NETLIST_PIN_UNKNOWN",
+    "path": "targetNetlist.C1.1",
+    "message": "targetNetlist references unknown pin 'C1.1'",
+    "fix": "Key must be \"REF.PIN\" of a pin listed in pins"
+   },
+   {
+    "code": "TARGET_NETLIST_PIN_UNKNOWN",
+    "path": "targetNetlist.C1.2",
+    "message": "targetNetlist references unknown pin 'C1.2'",
+    "fix": "Key must be \"REF.PIN\" of a pin listed in pins"
+   },
+   {
+    "code": "LABEL_PIN_MISSING",
+    "path": "labels[1]",
+    "message": "label references unknown pin 'C1.1' (ref='C1' pin='1')",
+    "fix": "labels[i].ref / .pin must name an existing part pin"
+   },
+   {
+    "code": "PLACE_BATCH_REF_UNKNOWN",
+    "path": "batches.place[0].refs[1]",
+    "message": "unknown part ref 'C1'",
+    "fix": ""
+   }
+  ]
+ },
+ {
+  "case": "illegal batch index (99)",
+  "issueCount": 3,
+  "issues": [
+   {
+    "code": "BATCH_INDEX_OUT_OF_RANGE",
+    "path": "batches.route[0].wires[0]",
+    "message": "index 99 out of range for wires (len=2)",
+    "fix": "Use an integer index in 0..1"
+   },
+   {
+    "code": "BATCH_COVERAGE_MISSING",
+    "path": "batches.route",
+    "message": "wires indices not in any route batch: [0]",
+    "fix": "Add them to a route block (each wire/flag/label exactly once)"
+   },
+   {
+    "code": "WIRE_BATCH_FIELD",
+    "path": "wires[0].batch",
+    "message": "wires[0].batch='POWER' != route batch None that lists it",
+    "fix": "Keep wires[i].batch equal to the route block name that contains i"
+   }
+  ]
+ },
+ {
+  "case": "NC mismatch (R1.2 target \"\" but nc empty)",
+  "issueCount": 2,
+  "issues": [
+   {
+    "code": "NC_MISMATCH",
+    "path": "nc",
+    "message": "nc != pins with empty target net: missing=['R1.2'] extra=[]",
+    "fix": "Set nc to exactly the pins whose targetNetlist value is \"\" (missing: ['R1.2']; extra: [])"
+   },
+   {
+    "code": "LABEL_NET_MISMATCH",
+    "path": "labels[3].net",
+    "message": "label net 'SIG' != targetNetlist[R1.2]=''",
+    "fix": "Label net must equal the target net of its pin"
+   }
+  ]
+ },
+ {
+  "case": "hash error (meta.planHash=0*64)",
+  "issueCount": 1,
+  "issues": [
+   {
+    "code": "PLAN_HASH_MISMATCH",
+    "path": "meta.planHash",
+    "message": "planHash mismatch: meta=0000000000000000 recomputed=225fff95272b0f63",
+    "fix": "Recompute: python plan_tool.py hash --plan <file> (or delete meta.planHash and re-init). Do not hand-edit the hash."
+   }
+  ]
+ }
+]

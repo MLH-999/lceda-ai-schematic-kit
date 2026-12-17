@@ -1,0 +1,40 @@
+rc2 三项合并交付证据：真实料号预检 / 符号几何 / 核心器件说明书 / PCB 沙盒意图（全部为离线 + FakeEda mock）
+==========================================================================================
+
+## 1) 真实 LCSC 料号预检  device_tool.check_lcscs  (FakeEda device_library)
+   OK case: status=OK  results={"C280940": {"exists": true, "unique": true, "name": "HDR 2P 2.54mm", "libraryUuid": "lib-basic", "footprint": "HDR2", "code": "OK"}, "C14663": {"exists": true, "unique": true, "name": "CAP 100nF 0603", "libraryUuid": "lib-basic", "footprint": "C0603", "code": "OK"}, "C25804": {"exists": true, "unique": true, "name": "RES 10k 0603", "libraryUuid": "lib-basic", "footprint": "R0603", "code": "OK"}}
+   calls: ['lcsc_check:C280940', 'lcsc_check:C14663', 'lcsc_check:C25804']
+   BLOCKED cases: status=BLOCKED
+     C999999    LCSC_NOT_FOUND         LCSC C999999 not found in the device library (getByLcscIds returned nothing)
+     C777777    LCSC_NOT_FOUND         LCSC C777777 not found in the device library (getByLcscIds returned nothing)
+     X123       LCSC_FORMAT_INVALID    LCSC number 'X123' does not look like C<digits> (e.g. C25804)
+                LCSC_MISSING           LCSC part number is missing
+   calls: ['lcsc_check:C999999', 'lcsc_check:C777777']
+
+## 2) 核心器件说明书 device-spec/1  (examples/device-spec/device-spec.json, mock)
+   spec-check --spec device-spec.json --plan plan.example.json -> status=BLOCKED issueCount=0 blocked=['EXAMPLE_LCSC_UNVERIFIED']
+   covered=['C1', 'J1', 'R1'] deviceCount=3
+   spec-init template: 3 devices, pinFunctions per device: [['1', '2'], ['1', '2'], ['1', '2']]
+   negative example -> status=INVALID issues=3: SPEC_DATASHEET_URL@devices[0].datasheetUrl; SPEC_PIN_FUNCTION_MISSING@devices[0].pinFunctions.2; SPEC_UNVERIFIED_NO_BLOCKED@devices[0].verified
+
+## 3) 符号几何 inspect (examples/device-geometry/inspect-example.json, mock)
+   J1  lcsc=C280940 name=HDR 2P 2.54mm      libraryUuid=lib-basic footprint=HDR-2P-2.54 local.pins={"1": [-30, -10], "2": [-30, 10]} local.body=[-20, -20, 20, 20] local.pinRot={"1": 180, "2": 180}
+   C1  lcsc=C14663 name=CAP 100nF 0603     libraryUuid=lib-basic footprint=C0603      local.pins={"1": [-30, -10], "2": [-30, 10]} local.body=[-20, -20, 20, 20] local.pinRot={"1": 180, "2": 180}
+   R1  lcsc=C25804 name=RES 10k 0603       libraryUuid=lib-basic footprint=R0603      local.pins={"1": [-30, -10], "2": [-30, 10]} local.body=[-20, -20, 20, 20] local.pinRot={"1": 180, "2": 180}
+
+## 4) prepare 生成 plan（几何写回 + 自动批 + hash 重算）
+   intent planHash (before) = 635259c9b2f55980084a9d782fb7f7aa815aa5e78cb80a9170d3c2a63ec08f33
+   prepare ok=True merged=['J1', 'C1', 'R1'] autoPlaceBatches=2 autoRouteBatches=2
+   prepared planHash (after) = 225fff95272b0f6353615e11668e75b5e492c58444ad116bda783947f4dfe5d0  == example planHash: True
+   validate prepared plan -> 0 issues
+
+## 5) PCB 沙盒：外围归属 + 布局意图  (pcb-intent/1 from examples/pcb-intent/plan-with-layout.json)
+   schema=pcb-intent/1 board=minimal-atomic sourcePlanHash=212c8df342d0a5a0
+   group POWER  refs=['J1', 'C1']     role=电源输入与输入去耦  placement=板边左侧：J1 靠板边，C1 紧邻 J1 与 VIN 入口  priority=high
+   group SIG    refs=['R1']           role=信号上拉/限流  placement=R1 放在 SIG 走线靠近负载侧  priority=medium
+   part  J1  block=POWER  nets={"1": "VIN", "2": "GND"}  near=['C1'] priority=high
+   part  C1  block=POWER  nets={"1": "VIN", "2": "GND"}  near=['J1.1', 'J1.2'] priority=high
+   part  R1  block=SIG    nets={"1": "VIN", "2": "SIG"}  near=['J1'] priority=medium
+   constraints=['VIN 输入回路面积尽量小', 'GND 单点汇接', '示例：仅为布局意图，不是 PCB 布局结果']
+
+（所有数据为 mock/示例；真实 EDA 新电路未验证）

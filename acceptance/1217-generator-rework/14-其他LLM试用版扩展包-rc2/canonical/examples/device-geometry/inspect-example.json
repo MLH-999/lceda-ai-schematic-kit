@@ -1,0 +1,214 @@
+{
+ "version": "3.1.0-rc2",
+ "tool": "device_tool inspect",
+ "status": "OK",
+ "method": "lib",
+ "devices": {
+  "J1": {
+   "ref": "J1",
+   "lcsc": "C280940",
+   "x": 120,
+   "y": 110,
+   "rot": 0,
+   "ok": true,
+   "method": "lib",
+   "name": "HDR 2P 2.54mm",
+   "libraryUuid": "lib-basic",
+   "footprint": "HDR-2P-2.54",
+   "symbol": {
+    "uuid": "sym-C280940",
+    "libraryUuid": "lib-basic",
+    "name": "SYM_C280940"
+   },
+   "local": {
+    "pins": {
+     "1": [
+      -30,
+      -10
+     ],
+     "2": [
+      -30,
+      10
+     ]
+    },
+    "body": [
+     -20,
+     -20,
+     20,
+     20
+    ],
+    "pinRot": {
+     "1": 180,
+     "2": 180
+    },
+    "pinName": {
+     "1": "",
+     "2": ""
+    }
+   },
+   "plan": {
+    "x": 120,
+    "y": 110,
+    "rot": 0,
+    "pins": {
+     "1": [
+      90,
+      100
+     ],
+     "2": [
+      90,
+      120
+     ]
+    },
+    "bodies": [
+     100,
+     90,
+     140,
+     130
+    ],
+    "pinRot": {
+     "1": 180,
+     "2": 180
+    }
+   }
+  },
+  "C1": {
+   "ref": "C1",
+   "lcsc": "C14663",
+   "x": 240,
+   "y": 110,
+   "rot": 0,
+   "ok": true,
+   "method": "lib",
+   "name": "CAP 100nF 0603",
+   "libraryUuid": "lib-basic",
+   "footprint": "C0603",
+   "symbol": {
+    "uuid": "sym-C14663",
+    "libraryUuid": "lib-basic",
+    "name": "SYM_C14663"
+   },
+   "local": {
+    "pins": {
+     "1": [
+      -30,
+      -10
+     ],
+     "2": [
+      -30,
+      10
+     ]
+    },
+    "body": [
+     -20,
+     -20,
+     20,
+     20
+    ],
+    "pinRot": {
+     "1": 180,
+     "2": 180
+    },
+    "pinName": {
+     "1": "",
+     "2": ""
+    }
+   },
+   "plan": {
+    "x": 240,
+    "y": 110,
+    "rot": 0,
+    "pins": {
+     "1": [
+      210,
+      100
+     ],
+     "2": [
+      210,
+      120
+     ]
+    },
+    "bodies": [
+     220,
+     90,
+     260,
+     130
+    ],
+    "pinRot": {
+     "1": 180,
+     "2": 180
+    }
+   }
+  },
+  "R1": {
+   "ref": "R1",
+   "lcsc": "C25804",
+   "x": 240,
+   "y": 210,
+   "rot": 0,
+   "ok": true,
+   "method": "lib",
+   "name": "RES 10k 0603",
+   "libraryUuid": "lib-basic",
+   "footprint": "R0603",
+   "symbol": {
+    "uuid": "sym-C25804",
+    "libraryUuid": "lib-basic",
+    "name": "SYM_C25804"
+   },
+   "local": {
+    "pins": {
+     "1": [
+      -30,
+      -10
+     ],
+     "2": [
+      -30,
+      10
+     ]
+    },
+    "body": [
+     -20,
+     -20,
+     20,
+     20
+    ],
+    "pinRot": {
+     "1": 180,
+     "2": 180
+    },
+    "pinName": {
+     "1": "",
+     "2": ""
+    }
+   },
+   "plan": {
+    "x": 240,
+    "y": 210,
+    "rot": 0,
+    "pins": {
+     "1": [
+      210,
+      200
+     ],
+     "2": [
+      210,
+      220
+     ]
+    },
+    "bodies": [
+     220,
+     190,
+     260,
+     230
+    ],
+    "pinRot": {
+     "1": 180,
+     "2": 180
+    }
+   }
+  }
+ },
+ "blocked": [],
+ "_note": "MOCK example (FakeEda device_library fixture). Real inspect output comes from the read-only library API / authorised scratch page; the values here are illustrative only."
+}

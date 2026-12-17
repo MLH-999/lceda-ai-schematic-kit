@@ -1,0 +1,43 @@
+[
+ {
+  "case": "project UUID mismatch",
+  "errorCode": "STATE_CONFLICT",
+  "failedMessage": "page identity mismatch: open project/page=00000000-000/00000000-000 but plan says ffffffff-fff/00000000-000; refusing to write/clear",
+  "calls": [
+   "00_open"
+  ],
+  "drawing_gate_pass": false
+ },
+ {
+  "case": "page UUID mismatch",
+  "errorCode": "STATE_CONFLICT",
+  "failedMessage": "page identity mismatch: open project/page=00000000-000/00000000-000 but plan says 00000000-000/00000000-000; refusing to write/clear",
+  "calls": [
+   "00_open"
+  ],
+  "drawing_gate_pass": false
+ },
+ {
+  "case": "identity unreadable",
+  "errorCode": "STATE_CONFLICT",
+  "failedMessage": "page identity unreadable (project='' page=''); refusing to write/clear. err=None",
+  "calls": [
+   "00_open"
+  ],
+  "drawing_gate_pass": false
+ },
+ {
+  "case": "fresh without allow-clear",
+  "errorCode": "CLEAR_NOT_ALLOWED",
+  "failedMessage": "--fresh requires --allow-clear (explicit permission to clear the page); nothing was written",
+  "calls": [],
+  "drawing_gate_pass": false
+ },
+ {
+  "case": "resume without checkpoint",
+  "errorCode": "STATE_CONFLICT",
+  "failedMessage": "no checkpoint for this plan in this out dir; run with --fresh --allow-clear to start a new run (no auto clear)",
+  "calls": [],
+  "drawing_gate_pass": false
+ }
+]

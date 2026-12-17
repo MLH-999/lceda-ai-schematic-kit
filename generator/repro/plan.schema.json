@@ -1,104 +1,491 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://example.invalid/lceda-ai-schematic-kit/schematic-plan-1.schema.json",
- "title": "schematic-plan/1 — plan JSON for executor v3.1.0-rc1",
+ "title": "schematic-plan/1 — plan JSON for executor v3.1.0-rc2",
  "description": "A schematic plan: parts + pin coordinates + target netlist + explicit wires/flags/labels + batching. plan_tool.py validate checks this schema AND the semantic/geometric rules that JSON Schema cannot express (pins/bodies/pinRot coverage, batch index coverage, NC == empty-net pins, planHash, geometry, connectivity simulation, atomic coverage).",
  "type": "object",
- "required": ["schema", "board", "title", "projectUuid", "boardName", "schematicName", "pageName", "pageUuid", "blocks", "parts", "wires", "flags", "labels", "targetNetlist", "nc", "pins", "bodies", "pinRot", "batches", "meta"],
+ "required": [
+  "schema",
+  "board",
+  "title",
+  "projectUuid",
+  "boardName",
+  "schematicName",
+  "pageName",
+  "pageUuid",
+  "blocks",
+  "parts",
+  "wires",
+  "flags",
+  "labels",
+  "targetNetlist",
+  "nc",
+  "pins",
+  "bodies",
+  "pinRot",
+  "batches",
+  "meta"
+ ],
  "additionalProperties": true,
  "properties": {
-  "schema": {"const": "schematic-plan/1"},
-  "board": {"type": "string", "minLength": 1, "description": "board/plan name, used as <out>/<board>/ and stage id prefix"},
-  "title": {"type": "string", "minLength": 1},
-  "projectUuid": {"type": "string", "minLength": 1, "description": "EDA project uuid of the authorised page (eda.dmt_Project.getCurrentProjectInfo().uuid)"},
-  "boardName": {"type": "string", "minLength": 1},
-  "schematicName": {"type": "string", "minLength": 1},
-  "pageName": {"type": "string", "minLength": 1},
-  "pageUuid": {"type": "string", "minLength": 1, "description": "EDA page uuid of the authorised blank page (eda.dmt_Schematic.getCurrentSchematicPageInfo().uuid)"},
+  "schema": {
+   "const": "schematic-plan/1"
+  },
+  "board": {
+   "type": "string",
+   "minLength": 1,
+   "description": "board/plan name, used as <out>/<board>/ and stage id prefix"
+  },
+  "title": {
+   "type": "string",
+   "minLength": 1
+  },
+  "projectUuid": {
+   "type": "string",
+   "minLength": 1,
+   "description": "EDA project uuid of the authorised page (eda.dmt_Project.getCurrentProjectInfo().uuid)"
+  },
+  "boardName": {
+   "type": "string",
+   "minLength": 1
+  },
+  "schematicName": {
+   "type": "string",
+   "minLength": 1
+  },
+  "pageName": {
+   "type": "string",
+   "minLength": 1
+  },
+  "pageUuid": {
+   "type": "string",
+   "minLength": 1,
+   "description": "EDA page uuid of the authorised blank page (eda.dmt_Schematic.getCurrentSchematicPageInfo().uuid)"
+  },
   "blocks": {
-   "type": "array", "minItems": 1,
-   "items": {"type": "object", "required": ["id", "refs"], "properties": {
-    "id": {"type": "string", "minLength": 1},
-    "refs": {"type": "array", "items": {"type": "string"}},
-    "purpose": {"type": "string"},
-    "localNets": {"type": "array", "items": {"type": "string"}}
-   }}
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "refs"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "refs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "purpose": {
+      "type": "string"
+     },
+     "localNets": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
   },
   "parts": {
-   "type": "array", "minItems": 1,
-   "items": {"type": "object", "required": ["ref", "lcsc", "value", "x", "y", "rot", "block"], "properties": {
-    "ref": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*$", "description": "designator, unique (R1, C2, U1, J1 ...)"},
-    "lcsc": {"type": "string", "minLength": 1, "description": "LCSC part number (do not guess: if unverified add a blocked entry)"},
-    "value": {"type": "string"},
-    "x": {"type": "number"}, "y": {"type": "number"},
-    "rot": {"enum": [0, 90, 180, 270]},
-    "block": {"type": "string", "minLength": 1}
-   }}
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "ref",
+     "lcsc",
+     "value",
+     "x",
+     "y",
+     "rot",
+     "block"
+    ],
+    "properties": {
+     "ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+      "description": "designator, unique (R1, C2, U1, J1 ...)"
+     },
+     "lcsc": {
+      "type": "string",
+      "minLength": 1,
+      "description": "LCSC part number (do not guess: if unverified add a blocked entry)"
+     },
+     "value": {
+      "type": "string"
+     },
+     "x": {
+      "type": "number"
+     },
+     "y": {
+      "type": "number"
+     },
+     "rot": {
+      "enum": [
+       0,
+       90,
+       180,
+       270
+      ]
+     },
+     "block": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
   },
   "wires": {
    "type": "array",
-   "items": {"type": "object", "required": ["pts"], "properties": {
-    "net": {"type": ["string", "null"], "description": "named net on the first segment of a net; null/omitted = unnamed branch wire"},
-    "pts": {"type": "array", "minItems": 4, "items": {"type": "number"}, "description": "even-length polyline [x1,y1,x2,y2,...]; every consecutive pair is a segment"},
-    "why": {"type": "string"},
-    "batch": {"type": "string", "description": "must equal the route block name that lists this wire"}
-   }}
+   "items": {
+    "type": "object",
+    "required": [
+     "pts"
+    ],
+    "properties": {
+     "net": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "named net on the first segment of a net; null/omitted = unnamed branch wire"
+     },
+     "pts": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+       "type": "number"
+      },
+      "description": "even-length polyline [x1,y1,x2,y2,...]; every consecutive pair is a segment"
+     },
+     "why": {
+      "type": "string"
+     },
+     "batch": {
+      "type": "string",
+      "description": "must equal the route block name that lists this wire"
+     }
+    }
+   }
   },
   "flags": {
    "type": "array",
-   "items": {"type": "object", "required": ["x", "y"], "properties": {
-    "x": {"type": "number"}, "y": {"type": "number"},
-    "batch": {"type": "string"}
-   }, "description": "GND net-flag anchors (rot 180)"}
+   "items": {
+    "type": "object",
+    "required": [
+     "x",
+     "y"
+    ],
+    "properties": {
+     "x": {
+      "type": "number"
+     },
+     "y": {
+      "type": "number"
+     },
+     "batch": {
+      "type": "string"
+     }
+    },
+    "description": "GND net-flag anchors (rot 180)"
+   }
   },
   "labels": {
    "type": "array",
-   "items": {"type": "object", "required": ["net", "ref", "pin"], "properties": {
-    "net": {"type": "string", "minLength": 1},
-    "ref": {"type": "string"}, "pin": {"type": "string"},
-    "batch": {"type": "string"}
-   }, "description": "net label on a pin (addNetLabel; creates a 30-long auto wire along pinRot direction)"}
+   "items": {
+    "type": "object",
+    "required": [
+     "net",
+     "ref",
+     "pin"
+    ],
+    "properties": {
+     "net": {
+      "type": "string",
+      "minLength": 1
+     },
+     "ref": {
+      "type": "string"
+     },
+     "pin": {
+      "type": "string"
+     },
+     "batch": {
+      "type": "string"
+     }
+    },
+    "description": "net label on a pin (addNetLabel; creates a 30-long auto wire along pinRot direction)"
+   }
   },
   "targetNetlist": {
    "type": "object",
-   "additionalProperties": {"type": "string"},
+   "additionalProperties": {
+    "type": "string"
+   },
    "description": "EVERY pin as \"REF.PIN\" -> net name, or \"\" for no-connect. Decided before drawing; the executor checks it after every atomic task and at the final gate."
   },
-  "nc": {"type": "array", "items": {"type": "string"}, "description": "must equal exactly the pins whose targetNetlist value is \"\""},
+  "nc": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "must equal exactly the pins whose targetNetlist value is \"\""
+  },
   "pins": {
    "type": "object",
-   "additionalProperties": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}},
+   "additionalProperties": {
+    "type": "object",
+    "minProperties": 1,
+    "additionalProperties": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number"
+     }
+    }
+   },
    "description": "per part: {pinNumber: [x, y]} in schematic coordinates (10mil units) — the coordinates the symbol's pins actually have at (x,y,rot)"
   },
-  "bodies": {"type": "object", "additionalProperties": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}}, "description": "per part: [x0,y0,x1,y1] bounding box (for overlap / out-of-bounds / wire-through-body checks)"},
-  "pinRot": {"type": "object", "additionalProperties": {"enum": [0, 90, 180, 270]}, "description": "per pin \"REF.PIN\": direction the pin points OUT of the symbol; a label's auto wire goes 30 units in that direction. Missing = 0 (+x)."},
+  "bodies": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "minItems": 4,
+    "maxItems": 4,
+    "items": {
+     "type": "number"
+    }
+   },
+   "description": "per part: [x0,y0,x1,y1] bounding box (for overlap / out-of-bounds / wire-through-body checks)"
+  },
+  "pinRot": {
+   "type": "object",
+   "additionalProperties": {
+    "enum": [
+     0,
+     90,
+     180,
+     270
+    ]
+   },
+   "description": "per pin \"REF.PIN\": direction the pin points OUT of the symbol; a label's auto wire goes 30 units in that direction. Missing = 0 (+x)."
+  },
   "batches": {
-   "type": "object", "required": ["place", "route"],
+   "type": "object",
+   "required": [
+    "place",
+    "route"
+   ],
    "properties": {
-    "place": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["name", "refs"], "properties": {"name": {"type": "string"}, "refs": {"type": "array", "items": {"type": "string"}}}}, "description": "must cover every part exactly once"},
-    "route": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["name"], "properties": {
-     "name": {"type": "string", "minLength": 1},
-     "wires": {"type": "array", "items": {"type": "integer", "minimum": 0}},
-     "flags": {"type": "array", "items": {"type": "integer", "minimum": 0}},
-     "labels": {"type": "array", "items": {"type": "integer", "minimum": 0}}
-    }}, "description": "every wires/flags/labels index must appear in exactly one route block. The executor derives atomic tasks from this grouping (it does NOT execute 'all wires -> all flags -> all labels')."}
+    "place": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "refs"
+      ],
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "refs": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "description": "must cover every part exactly once"
+    },
+    "route": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "name"
+      ],
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1
+       },
+       "wires": {
+        "type": "array",
+        "items": {
+         "type": "integer",
+         "minimum": 0
+        }
+       },
+       "flags": {
+        "type": "array",
+        "items": {
+         "type": "integer",
+         "minimum": 0
+        }
+       },
+       "labels": {
+        "type": "array",
+        "items": {
+         "type": "integer",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "description": "every wires/flags/labels index must appear in exactly one route block. The executor derives atomic tasks from this grouping (it does NOT execute 'all wires -> all flags -> all labels')."
+    }
    }
   },
   "blocked": {
    "type": "array",
    "description": "selection / datasheet gaps the LLM could not verify. Any entry makes the gate PASS_WITH_BLOCKED instead of PASS. Never guess — declare.",
-   "items": {"oneOf": [{"type": "string"}, {"type": "object", "required": ["id", "reason"], "properties": {"id": {"type": "string"}, "reason": {"type": "string"}, "kind": {"type": "string"}}}]}
-  },
-  "pageBounds": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}, "description": "optional [x0,y0,x1,y1]; if present, place batches check bodies stay inside"},
-  "meta": {
-   "type": "object", "required": ["schema", "board", "planHash"],
-   "properties": {
-    "schema": {"const": "schematic-plan/1"},
-    "board": {"type": "string"},
-    "planHash": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "sha256 of the plan WITHOUT meta, json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=False). Recompute with: python plan_tool.py hash --plan <file> --write"},
-    "generatedAt": {"type": "string"}, "checker": {"type": "string"}, "source": {"type": "string"}, "notes": {"type": "string"}
+   "items": {
+    "oneOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "object",
+      "required": [
+       "id",
+       "reason"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       },
+       "kind": {
+        "type": "string"
+       }
+      }
+     }
+    ]
    }
   },
-  "_todo": {"type": "array", "items": {"type": "string"}, "description": "only in the plan_tool init template"}
+  "pageBounds": {
+   "type": "array",
+   "minItems": 4,
+   "maxItems": 4,
+   "items": {
+    "type": "number"
+   },
+   "description": "optional [x0,y0,x1,y1]; if present, place batches check bodies stay inside"
+  },
+  "meta": {
+   "type": "object",
+   "required": [
+    "schema",
+    "board",
+    "planHash"
+   ],
+   "properties": {
+    "schema": {
+     "const": "schematic-plan/1"
+    },
+    "board": {
+     "type": "string"
+    },
+    "planHash": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$",
+     "description": "sha256 of the plan WITHOUT meta, json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=False). Recompute with: python plan_tool.py hash --plan <file> --write"
+    },
+    "generatedAt": {
+     "type": "string"
+    },
+    "checker": {
+     "type": "string"
+    },
+    "source": {
+     "type": "string"
+    },
+    "notes": {
+     "type": "string"
+    }
+   }
+  },
+  "_todo": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "only in the plan_tool init template"
+  },
+  "layoutIntent": {
+   "type": "object",
+   "description": "optional (rc2): peripheral attribution + layout intent for the PCB sandbox (pcb-intent/1). groups keyed by block id, parts keyed by ref; validated by plancheck (LAYOUT_INTENT_*).",
+   "properties": {
+    "groups": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "role": {
+        "type": "string"
+       },
+       "placement": {
+        "type": "string"
+       },
+       "priority": {
+        "enum": [
+         "high",
+         "medium",
+         "low"
+        ]
+       },
+       "notes": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "parts": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "near": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "priority": {
+        "enum": [
+         "high",
+         "medium",
+         "low"
+        ]
+       },
+       "notes": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "constraints": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  }
  }
 }

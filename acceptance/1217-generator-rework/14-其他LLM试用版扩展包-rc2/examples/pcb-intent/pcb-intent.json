@@ -1,0 +1,102 @@
+{
+ "schema": "pcb-intent/1",
+ "board": "minimal-atomic",
+ "title": "最小示例：J1 2P 输入 + C1 100nF + R1 10k（标签连接 / GND 符号）",
+ "projectUuid": "00000000-0000-0000-0000-000000000000",
+ "pageUuid": "00000000-0000-0000-0000-000000000001",
+ "sourcePlanHash": "212c8df342d0a5a00cf6226746650e74730f61c6c397f73cceac973e0bd7e5a1",
+ "generatedAt": "2026-12-18T00:05:26",
+ "groups": [
+  {
+   "block": "POWER",
+   "refs": [
+    "J1",
+    "C1"
+   ],
+   "purpose": "输入端子 + 输入电容：J1.1/C1.1 接 VIN 标签，J1.2/C1.2 接 GND 符号",
+   "role": "电源输入与输入去耦",
+   "placement": "板边左侧：J1 靠板边，C1 紧邻 J1 与 VIN 入口",
+   "priority": "high",
+   "notes": "VIN/GND 回路尽量短"
+  },
+  {
+   "block": "SIG",
+   "refs": [
+    "R1"
+   ],
+   "purpose": "10k 电阻：R1.1 接 VIN 标签，R1.2 接 SIG 标签",
+   "role": "信号上拉/限流",
+   "placement": "R1 放在 SIG 走线靠近负载侧",
+   "priority": "medium",
+   "notes": "SIG 为弱信号，远离功率回路"
+  }
+ ],
+ "parts": [
+  {
+   "ref": "J1",
+   "lcsc": "C280940",
+   "value": "2P",
+   "x": 120,
+   "y": 110,
+   "rot": 0,
+   "block": "POWER",
+   "nets": {
+    "1": "VIN",
+    "2": "GND"
+   },
+   "layout": {
+    "near": [
+     "C1"
+    ],
+    "priority": "high",
+    "notes": "输入端子靠板边"
+   }
+  },
+  {
+   "ref": "C1",
+   "lcsc": "C14663",
+   "value": "100nF",
+   "x": 240,
+   "y": 110,
+   "rot": 0,
+   "block": "POWER",
+   "nets": {
+    "1": "VIN",
+    "2": "GND"
+   },
+   "layout": {
+    "near": [
+     "J1.1",
+     "J1.2"
+    ],
+    "priority": "high",
+    "notes": "100nF 去耦紧邻 J1 引脚"
+   }
+  },
+  {
+   "ref": "R1",
+   "lcsc": "C25804",
+   "value": "10k",
+   "x": 240,
+   "y": 210,
+   "rot": 0,
+   "block": "SIG",
+   "nets": {
+    "1": "VIN",
+    "2": "SIG"
+   },
+   "layout": {
+    "near": [
+     "J1"
+    ],
+    "priority": "medium",
+    "notes": "10k 上拉/限流"
+   }
+  }
+ ],
+ "constraints": [
+  "VIN 输入回路面积尽量小",
+  "GND 单点汇接",
+  "示例：仅为布局意图，不是 PCB 布局结果"
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "schema": "device-spec/1",
+ "board": "minimal-atomic",
+ "generatedAt": "2026-12-18T00:00:00",
+ "devices": [
+  {
+   "ref": "J1",
+   "lcsc": "C280940",
+   "name": "HDR 2P 2.54mm (示例)",
+   "manufacturer": "示例厂商",
+   "datasheetUrl": "https://example.invalid/datasheet/C280940.pdf",
+   "role": "电源输入端子（2P）",
+   "keyParams": [
+    {
+     "name": "ratedCurrent",
+     "value": 3,
+     "unit": "A",
+     "source": "示例占位：datasheet p.1（未核实）"
+    },
+    {
+     "name": "pitch",
+     "value": 2.54,
+     "unit": "mm",
+     "source": "示例占位：datasheet p.1（未核实）"
+    }
+   ],
+   "pinFunctions": {
+    "1": "VIN 输入",
+    "2": "GND"
+   },
+   "selectionRationale": "2P 端子用于 12V 输入（示例）",
+   "decoupling": "",
+   "verified": false,
+   "blocked": [
+    {
+     "id": "EXAMPLE_LCSC_UNVERIFIED",
+     "reason": "示例的 LCSC 编号/说明书数值为占位（未做选型与资料核实）；仅用于演示 device-spec 契约与 BLOCKED 语义，不代表真实选型"
+    }
+   ]
+  },
+  {
+   "ref": "C1",
+   "lcsc": "C14663",
+   "name": "CAP 100nF 0603 (示例)",
+   "manufacturer": "示例厂商",
+   "datasheetUrl": "https://example.invalid/datasheet/C14663.pdf",
+   "role": "输入去耦电容（VIN-GND）",
+   "keyParams": [
+    {
+     "name": "capacitance",
+     "value": 100,
+     "unit": "nF",
+     "source": "示例占位：datasheet p.1（未核实）"
+    },
+    {
+     "name": "ratedVoltage",
+     "value": 50,
+     "unit": "V",
+     "source": "示例占位：datasheet p.1（未核实）"
+    }
+   ],
+   "pinFunctions": {
+    "1": "VIN",
+    "2": "GND"
+   },
+   "selectionRationale": "100nF 高频去耦（示例）",
+   "decoupling": "紧邻 J1 输入",
+   "verified": false,
+   "blocked": [
+    {
+     "id": "EXAMPLE_LCSC_UNVERIFIED",
+     "reason": "示例的 LCSC 编号/说明书数值为占位（未做选型与资料核实）；仅用于演示 device-spec 契约与 BLOCKED 语义，不代表真实选型"
+    }
+   ]
+  },
+  {
+   "ref": "R1",
+   "lcsc": "C25804",
+   "name": "RES 10k 0603 (示例)",
+   "manufacturer": "示例厂商",
+   "datasheetUrl": "https://example.invalid/datasheet/C25804.pdf",
+   "role": "SIG 上拉/分压电阻（示例）",
+   "keyParams": [
+    {
+     "name": "resistance",
+     "value": 10,
+     "unit": "kOhm",
+     "source": "示例占位：datasheet p.1（未核实）"
+    },
+    {
+     "name": "power",
+     "value": 0.1,
+     "unit": "W",
+     "source": "示例占位：datasheet p.1（未核实）"
+    }
+   ],
+   "pinFunctions": {
+    "1": "VIN",
+    "2": "SIG"
+   },
+   "selectionRationale": "10k 限流/上拉（示例）",
+   "decoupling": "",
+   "verified": false,
+   "blocked": [
+    {
+     "id": "EXAMPLE_LCSC_UNVERIFIED",
+     "reason": "示例的 LCSC 编号/说明书数值为占位（未做选型与资料核实）；仅用于演示 device-spec 契约与 BLOCKED 语义，不代表真实选型"
+    }
+   ]
+  }
+ ],
+ "_note": "MOCK example: LCSC numbers / datasheet URLs / keyParams are placeholders; verified=false + blocked EXAMPLE_LCSC_UNVERIFIED"
+}

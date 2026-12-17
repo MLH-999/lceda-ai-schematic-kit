@@ -3,7 +3,7 @@
  "sessionId": "",
  "timeoutSec": 180,
  "outDir": "out",
- "executorVersion": "3.1.0-rc1",
+ "executorVersion": "3.1.0-rc2",
  "batchLimits": {
   "clearWires": 64,
   "clearParts": 64,

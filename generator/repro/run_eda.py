@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""run_eda.py — executor v3.1.0-rc1: generic --plan entry, atomic device-connection tasks,
+"""run_eda.py — executor v3.1.0-rc2: generic --plan entry, atomic device-connection tasks,
 layered DRC/lint, page safety, checkpoint skip, timeout protocol, unified final gate.
 
 Two entry styles:
@@ -34,7 +34,7 @@ sys.path.insert(0, HERE)
 from lib.eda import Eda, EdaError          # noqa: E402
 from lib import jsgen, gate, atomic, localcheck, plancheck, llmguard   # noqa: E402
 
-EXECUTOR_VERSION = "3.1.0-rc1"
+EXECUTOR_VERSION = "3.1.0-rc2"
 DEFAULT_LIMITS = {
     'clearWires': 64, 'clearParts': 64,
     'routeWires': 4, 'routeFlags': 2, 'routeLabels': 2,   # kept for legacy docs / plan sanity
@@ -717,7 +717,7 @@ class BoardRun:
 
 # ----------------------------------------------------------------------------- CLI
 def _parse_args(argv=None):
-    ap = argparse.ArgumentParser(description='executor v3.1.0-rc1 — generic plan entry + legacy board entry')
+    ap = argparse.ArgumentParser(description='executor v3.1.0-rc2 — generic plan entry + legacy board entry')
     ap.add_argument('--plan', default=None, help='path to ANY plan JSON (generic entry; board/project/page ids come from the plan)')
     ap.add_argument('--board', choices=['f407', 'tps', 'both'], default=None, help='legacy sample entry (uses canonical plans/)')
     ap.add_argument('--session', default=None, help='lceda-pro session id (else LCEDA_SESSION / config.json.sessionId)')

@@ -251,7 +251,7 @@
   "board": "minimal-atomic",
   "planHash": "225fff95272b0f6353615e11668e75b5e492c58444ad116bda783947f4dfe5d0",
   "generatedAt": "2026-12-17T23:30:00",
-  "checker": "plan_tool/3.1.0-rc1",
+  "checker": "plan_tool/3.1.0-rc2",
   "source": "examples/minimal-atomic/plan.json",
   "notes": "OFFLINE/MOCK ONLY: 未在真实 EDA 上执行；projectUuid/pageUuid 为占位 UUID，真实使用前必须替换为用户授权页面的实际 UUID 并重新 hash"
  }

@@ -1,6 +1,19 @@
 # CHANGELOG
 
 
+## 2026-12-18 第 6 轮 v3.1.0-rc2（真实料号预检 + 符号几何获取 + 核心器件说明书 + PCB 沙盒意图；仅离线/mock）
+
+- **easystart 文档已合并**（docs-only，来自 lceda-ai-schematic-kit-v3.1.0-rc2-easystart.zip）：新增根目录 START_HERE.md（用户一句话入口）；README.md / canonical/README.md / LLM_GUIDE.md / PROMPT.md / PCB_SANDBOX_INTERFACE.md 增补 3 条试用硬要求（prepare 后再次 spec-check；试用流程 layoutIntent 必填；料号核验边界）；移除 AGENT_START_HERE.md（被 START_HERE.md 取代）。合并后 66 个文件与 easystart zip **逐字节一致**；新 zip sha256 6f5e3672fbd4a9b985cdb2ef366f4624881d61b549c82f2c7fabb9b10006fa40。代码/工具/Schema/测试/示例未变。
+
+- `device_tool.py`（新）：`check-lcsc`、`inspect`（库 API 优先 / 授权 scratch 回退）、`prepare`、`spec-init`、`spec-check`；`plan_tool.py` 增 `inspect-devices`、`prepare`、`check-parts`、`pcb-intent`。
+- `lib/devicegeom.py`（rot 变换 0/90/180/270）、`lib/deviceprobe.py`（只读库 API / scratch JS）。
+- `device_spec.schema.json`（`device-spec/1`）+ `device_spec.example.json`；`PCB_SANDBOX_INTERFACE.md`（`pcb-intent/1`）；plan 可选 `layoutIntent`。
+- `examples/device-geometry/`、`examples/device-spec/`、`examples/pcb-intent/`。
+- `tests/test_device_tool.py` 53 PASS、`tests/test_rc2_flow.py` 41 PASS、`test_executor.py` 114 PASS → **208 PASS / 0 FAIL**。
+- `release/lceda-ai-schematic-kit-v3.1.0-rc2.zip`。
+- 未重跑真实 EDA；新电路真机与泛化未验证；执行器逻辑未改。
+
+
 ## 2026-12-17 第 5 轮 v3.1.0-rc1 其他 LLM 试用版扩展包（executor v3.1.0-rc1，仅离线/mock）
 
 - 通用 `--plan` 入口（run_offline / run_eda / plan_tool init|validate|hash）；`--fresh` 需 `--allow-clear`；pageIdentity 校验；非 fresh 只续跑。

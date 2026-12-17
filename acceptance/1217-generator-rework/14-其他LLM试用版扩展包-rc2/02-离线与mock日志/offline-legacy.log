@@ -1,0 +1,25 @@
+PASS plan f407 meta.planHash == recomputed  d3efab450f8c2b62
+PASS plan f407 sha256 file == planHash
+PASS plan tps meta.planHash == recomputed  6db618032634b3e2
+PASS plan tps sha256 file == planHash
+PASS f407 geometry problems == 0
+PASS f407 connectivity simulation diff == 0  diffs=0 []
+PASS f407 connectivity simulation name-conflicts == 0  []
+PASS f407 plan consistency
+PASS f407 parts/flags/labels/nc counts  parts=27 wires=65 flags=18 labels=12 nc=76
+PASS tps geometry problems == 0
+PASS tps connectivity simulation diff == 0  diffs=0 []
+PASS tps connectivity simulation name-conflicts == 0  []
+PASS tps plan consistency
+PASS tps parts/flags/labels/nc counts  parts=14 wires=33 flags=7 labels=0 nc=1
+PASS TPS calculations recompute (numeric items)
+PASS TPS selection verdict is BLOCKED (not "all PASS")  blocked=['VIN_RANGE', 'L_DCR', 'L_COPPER_LOSS', 'COUT_EFFECTIVE', 'VOUT_RIPPLE', 'COUT_RIPPLE_CURRENT', 'CIN_EFFECTIVE']
+PASS TPS blocked ids == items with BLOCKED
+PASS TPS calculation items cover required ids  []
+PASS TPS calculations all have source/assumptions fields
+PASS TPS docs consistency: R1 pin path (R1.1 FB / R1.2 VOUT_5V) + UVLO wording from calculations (8.52/7.51 V)
+INFO no readback yet for f407 (C:\Users\Administrator\AppData\Local\Temp\rc1_ev_87ntsye5\o2\f407\final_readback.json)
+INFO no readback yet for tps (C:\Users\Administrator\AppData\Local\Temp\rc1_ev_87ntsye5\o2\tps\final_readback.json)
+
+==== run_offline: 20 PASS, 0 FAIL ====
+offline_result -> C:\Users\Administrator\AppData\Local\Temp\rc1_ev_87ntsye5\o2\offline_result.json

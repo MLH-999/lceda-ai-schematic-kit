@@ -1,0 +1,273 @@
+{
+ "suite": "test_device_tool.py",
+ "version": "v3.1.0-rc2",
+ "pass": 53,
+ "fail": 0,
+ "results": [
+  {
+   "name": "17a. rotation=0: pins/body/pinRot transform",
+   "ok": true,
+   "detail": "pins={'1': [90, 200], '2': [110, 200]} body=[95, 192, 105, 208] pinRot={'1': 180, '2': 0}"
+  },
+  {
+   "name": "17a. rotation=90: pins/body/pinRot transform",
+   "ok": true,
+   "detail": "pins={'1': [100, 190], '2': [100, 210]} body=[92, 195, 108, 205] pinRot={'1': 270, '2': 90}"
+  },
+  {
+   "name": "17a. rotation=180: pins/body/pinRot transform",
+   "ok": true,
+   "detail": "pins={'1': [110, 200], '2': [90, 200]} body=[95, 192, 105, 208] pinRot={'1': 0, '2': 180}"
+  },
+  {
+   "name": "17a. rotation=270: pins/body/pinRot transform",
+   "ok": true,
+   "detail": "pins={'1': [100, 210], '2': [100, 190]} body=[92, 195, 108, 205] pinRot={'1': 90, '2': 270}"
+  },
+  {
+   "name": "17b. rot_pt identity: 0/90/180/270 = (dx,dy)/(-dy,dx)/(-dx,-dy)/(dy,-dx)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "17c. rot_rect is the min/max of the 4 rotated corners (body stays axis-aligned)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "18a. inspect (library API): status OK, method=lib, 2 devices",
+   "ok": true,
+   "detail": "OK"
+  },
+  {
+   "name": "18b. inspect returns existence/name/libraryUuid/footprint",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "18c. inspect returns rot-0 local pins/body/pinRot",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "18d. inspect returns plan-coordinate geometry for x/y/rot",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "18e. rot=90 device: plan pins converted by the program",
+   "ok": true,
+   "detail": "{'x': 300, 'y': 100, 'rot': 90, 'pins': {'1': [300, 92], '2': [300, 108]}, 'bodies': [294, 96, 306, 104], 'pinRot': {'1': 270, '2': 90}}"
+  },
+  {
+   "name": "18f. library path is read-only: only device_probe invokes, no scratch/page calls",
+   "ok": true,
+   "detail": "['device_probe:C25804', 'device_probe:C14663']"
+  },
+  {
+   "name": "18g. pinRot from library `side` (LEFT=180, RIGHT=0) + rot",
+   "ok": true,
+   "detail": "{'1': 270, '2': 90}"
+  },
+  {
+   "name": "19a. missing LCSC -> BLOCKED LCSC_MISSING, no EDA invoke",
+   "ok": true,
+   "detail": "{'ref': 'X1', 'lcsc': '', 'code': 'LCSC_MISSING', 'reason': 'LCSC part number is missing: cannot inspect a device without LCSC (do not guess)'}"
+  },
+  {
+   "name": "19b. LCSC not found -> BLOCKED LCSC_NOT_FOUND",
+   "ok": true,
+   "detail": "LCSC_NOT_FOUND"
+  },
+  {
+   "name": "19c. LCSC matches multiple devices -> BLOCKED DEVICE_NOT_UNIQUE (never pick one)",
+   "ok": true,
+   "detail": "{'ref': 'X3', 'lcsc': 'C777777', 'code': 'DEVICE_NOT_UNIQUE', 'reason': \"LCSC C777777 matches 3 devices (['SAME1', 'SAME2', 'SAME3']); refusing to pick one\", 'candidates': ['SAME1', 'SAME2', 'SAME3']}"
+  },
+  {
+   "name": "19d. no pins -> BLOCKED GEOMETRY_INCOMPLETE",
+   "ok": true,
+   "detail": "GEOMETRY_INCOMPLETE"
+  },
+  {
+   "name": "19e. pin direction missing -> BLOCKED PIN_DIRECTION_MISSING",
+   "ok": true,
+   "detail": "PIN_DIRECTION_MISSING"
+  },
+  {
+   "name": "19f. body bounds missing -> BLOCKED BODY_MISSING",
+   "ok": true,
+   "detail": "BODY_MISSING"
+  },
+  {
+   "name": "19g. blocked entries carry ref/lcsc/code/reason",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "19h. blocked device has no plan geometry (ok=False, no plan key)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "20a. library geometry unavailable & no scratch authorisation -> BLOCKED SCRATCH_NOT_AUTHORISED, no scratch call",
+   "ok": true,
+   "detail": "LIB_GEOMETRY_UNAVAILABLE"
+  },
+  {
+   "name": "20b. scratch fallback succeeds (method=scratch)",
+   "ok": true,
+   "detail": "OK"
+  },
+  {
+   "name": "20c. scratch sequence: open -> place -> read -> cleanup -> verify",
+   "ok": true,
+   "detail": "['scratch_open', 'scratch_place:C200001', 'scratch_read', 'scratch_cleanup', 'scratch_verify']"
+  },
+  {
+   "name": "20d. scratch cleanup: deleted=1, remaining=0; verify: empty=True parts=0",
+   "ok": true,
+   "detail": "{\"open\": {\"ok\": true, \"pageUuid\": \"scratch-page-uuid-0001\", \"pageName\": \"SCRATCH\", \"parts\": 0, \"partRefs\": []}, \"place\": {\"ok\": true, \"id\": \"scratch1\", \"x\": 1000, \"y\": 1000, \"rot\": 0, \"reason\": null},"
+  },
+  {
+   "name": "20e. no residue: scratch page empty after cleanup (FakeEda scratch.parts == {})",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "20f. formal page untouched: no formal parts/wires/flags/labels/nc written",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "20g. scratch geometry: local pins are offsets from the placement origin (1000,1000)",
+   "ok": true,
+   "detail": "{'pins': {'1': [-6, 0], '2': [6, 0]}, 'body': [-3, -5, 3, 5], 'pinRot': {'1': 180, '2': 0}}"
+  },
+  {
+   "name": "20h. scratch geometry pinRot derived from body-centre direction (1 -> 180, 2 -> 0)",
+   "ok": true,
+   "detail": "{'1': 180, '2': 0}"
+  },
+  {
+   "name": "20i. scratch local -> plan at (500,300) rot 90",
+   "ok": true,
+   "detail": "{'x': 500, 'y': 300, 'rot': 90, 'pins': {'1': [500, 294], '2': [500, 306]}, 'bodies': [495, 297, 505, 303], 'pinRot': {'1': 270, '2': 90}}"
+  },
+  {
+   "name": "20j. scratch cleanup failure -> BLOCKED SCRATCH_CLEANUP_FAILED (residue detected)",
+   "ok": true,
+   "detail": "SCRATCH_CLEANUP_FAILED"
+  },
+  {
+   "name": "20k. cleanup-failed device has no geometry (ok=False)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "20l. scratch page opened is not the authorised one -> BLOCKED SCRATCH_PAGE_MISMATCH, no place",
+   "ok": true,
+   "detail": "SCRATCH_PAGE_MISMATCH"
+  },
+  {
+   "name": "21a. inspect all example parts via library API",
+   "ok": true,
+   "detail": "OK"
+  },
+  {
+   "name": "21b. prepare ok: geometry merged for all 3 refs",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "21c. prepare writes pins/bodies/pinRot into the plan (program-converted)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "21d. merged geometry equals to_plan(local, x, y, rot)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "21e. prepare recomputes meta.planHash == plancheck.plan_hash(new plan)",
+   "ok": true,
+   "detail": "dac9a70b816869aa"
+  },
+  {
+   "name": "21f. prepare auto-generates batches.place by block (2 blocks: POWER, SIG)",
+   "ok": true,
+   "detail": "[{'name': 'POWER', 'refs': ['J1', 'C1']}, {'name': 'SIG', 'refs': ['R1']}]"
+  },
+  {
+   "name": "21g. prepare auto-generates batches.route by item batch field",
+   "ok": true,
+   "detail": "['POWER', 'SIG']"
+  },
+  {
+   "name": "21h. prepare idempotent: prepare(prepared plan, same geometry) -> same hash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "21i. prepare with a BLOCKED device -> ok=False, new plan None, blocked listed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "21j. blocked prepare did not write any geometry into the plan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "21k. geometry lcsc != plan part lcsc -> BLOCKED LCSC_MISMATCH, no merge",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "21l. geometry entry missing for a plan part -> BLOCKED GEOMETRY_MISSING_FOR_REF",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "21m. CLI plan_tool prepare -> exit 0, writes plan with recomputed hash",
+   "ok": true,
+   "detail": "plan -> C:\\Users\\Administrator\\AppData\\Local\\Temp\\rc2_prep_5exsfx2p\\plan.out.json"
+  },
+  {
+   "name": "21n. CLI prepare output is re-validated (plan_tool validate runs; issues are reported with paths)",
+   "ok": true,
+   "detail": "---- 1 issue(s): fix the fields above and re-run `plan_tool.py validate`"
+  },
+  {
+   "name": "21o. CLI prepare with BLOCKED geometry -> exit 1, plan not written",
+   "ok": true,
+   "detail": "BLOCKED: geometry not merged; plan not written."
+  },
+  {
+   "name": "22a. CLI inspect with empty --lcsc -> exit 1 BLOCKED LCSC_MISSING (no EDA needed)",
+   "ok": true,
+   "detail": "}"
+  },
+  {
+   "name": "22b. CLI inspect without --ref/--parts -> exit 2 CLI_USAGE",
+   "ok": true,
+   "detail": "{\"ok\": false, \"error\": {\"code\": \"CLI_USAGE\", \"message\": \"inspect needs --ref <R1> --lcsc <Cxxxx> (or --parts parts.json)"
+  },
+  {
+   "name": "22c. CLI inspect-devices without --cli/LCEDA_CLI -> exit 2 EDA_CLI_MISSING",
+   "ok": true,
+   "detail": "{\"ok\": false, \"error\": {\"code\": \"EDA_CLI_MISSING\", \"message\": \"pass --cli <lceda-pro.exe> or set LCEDA_CLI\"}}"
+  },
+  {
+   "name": "22d. plan_tool help lists inspect-devices + prepare",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "22e. device_tool help lists inspect + prepare",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

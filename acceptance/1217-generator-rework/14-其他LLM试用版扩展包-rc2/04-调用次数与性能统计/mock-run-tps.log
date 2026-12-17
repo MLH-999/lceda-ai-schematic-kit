@@ -1,0 +1,96 @@
+[2026-12-18T00:08:41] === board tps  planHash=6db618032634b3e2  executor=3.1.0-rc2  attempt=0  fresh=True  allowClear=True  evidence=mock/fake-eda ===
+[2026-12-18T00:08:41]   00_open: fp=p0 f0 w0 s0 l0 h789343cb counts={'parts': 0, 'flags': 0, 'wires': 0, 'segs': 0, 'labels': 0} identity={"projectUuid": "42bcbf1f6c4744a6b0dc3e1749b7efdd", "pageUuid": "95dbdc12c9e71ea2", "pageName": "P1", "schematicName": "Schematic2"}
+[2026-12-18T00:08:41]   clear batch 00: delW=0 delP=0 left wires=0 parts=0 (0.0s)
+[2026-12-18T00:08:41]   cleared: {"parts": 0, "flags": 0, "wires": 0, "fp": "p0 f0 w0 s0 l0 h789343cb"}
+[2026-12-18T00:08:41]   place CONVERTER      added=1 skipped=0 partsNow=1 geom=ok (no DRC) fp=p1 f0 w0 s0 l0 hb2bf36e2 (0.0s)
+[2026-12-18T00:08:41]   place VIN_INPUT      added=3 skipped=0 partsNow=4 geom=ok (no DRC) fp=p4 f0 w0 s0 l0 h1d767f50 (0.0s)
+[2026-12-18T00:08:41]   place UVLO_EN        added=2 skipped=0 partsNow=6 geom=ok (no DRC) fp=p6 f0 w0 s0 l0 h8a622cc9 (0.0s)
+[2026-12-18T00:08:41]   place BST            added=1 skipped=0 partsNow=7 geom=ok (no DRC) fp=p7 f0 w0 s0 l0 hea62a00b (0.0s)
+[2026-12-18T00:08:41]   place SOFT_START     added=1 skipped=0 partsNow=8 geom=ok (no DRC) fp=p8 f0 w0 s0 l0 h370e545c (0.0s)
+[2026-12-18T00:08:41]   place INDUCTOR       added=1 skipped=0 partsNow=9 geom=ok (no DRC) fp=p9 f0 w0 s0 l0 hc354abec (0.0s)
+[2026-12-18T00:08:41]   place OUTPUT         added=2 skipped=0 partsNow=11 geom=ok (no DRC) fp=p11 f0 w0 s0 l0 h00dc0285 (0.0s)
+[2026-12-18T00:08:41]   place FEEDBACK       added=3 skipped=0 partsNow=14 geom=ok (no DRC) fp=p14 f0 w0 s0 l0 h196ed2e2 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_VIN_INPUT_00               side0 chunk0 created=w5,w9,f0 skipped=- fp=p14 f1 w2 s2 l0 h59127424 (0.0s)
+[2026-12-18T00:08:41]   atom rail 0                     [rail] sides=1 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f1 w2 s2 l0 h59127424 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_VIN_INPUT_01               side0 chunk0 created=w0 skipped=- fp=p14 f1 w3 s5 l0 h67839ae7 (0.0s)
+[2026-12-18T00:08:41]   atom U1 VIN_12V 组               [ic-net] sides=1 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f1 w3 s5 l0 h67839ae7 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_VIN_INPUT_02               side0 chunk0 created=w1 skipped=- fp=p14 f1 w4 s6 l0 hc1e288b2 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_VIN_INPUT_02               side1 chunk0 created=w6 skipped=- fp=p14 f1 w5 s7 l0 h1f16e4d0 (0.0s)
+[2026-12-18T00:08:41]   atom C1                         [device2] sides=2 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f1 w5 s7 l0 h1f16e4d0 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_VIN_INPUT_03               side0 chunk0 created=w2 skipped=- fp=p14 f1 w6 s8 l0 h9ad426ec (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_VIN_INPUT_03               side1 chunk0 created=w7 skipped=- fp=p14 f1 w7 s9 l0 ha4ed4592 (0.0s)
+[2026-12-18T00:08:41]   atom C2                         [device2] sides=2 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f1 w7 s9 l0 ha4ed4592 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_VIN_INPUT_04               side0 chunk0 created=w3 skipped=- fp=p14 f1 w8 s10 l0 h4b070ec1 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_VIN_INPUT_04               side1 chunk0 created=w8 skipped=- fp=p14 f1 w9 s11 l0 h58794de5 (0.0s)
+[2026-12-18T00:08:41]   atom C3                         [device2] sides=2 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f1 w9 s11 l0 h58794de5 (0.0s)
+[2026-12-18T00:08:41]   block-drc VIN_INPUT      pins=0 mismatch=0 DRC=0 lint=0 allowedIntermediate={"drc": {}, "lint": {}} fp=p14 f1 w9 s11 l0 h58794de5 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_UVLO_EN_00                 side0 chunk0 created=w11 skipped=- fp=p14 f1 w10 s14 l0 h920b786a (0.0s)
+[2026-12-18T00:08:41]   atom U1 EN 组                    [ic-net] sides=1 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f1 w10 s14 l0 h920b786a (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_UVLO_EN_01                 side0 chunk0 created=w4 skipped=- fp=p14 f1 w11 s15 l0 hce34d17a (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_UVLO_EN_01                 side1 chunk0 created=w10 skipped=- fp=p14 f1 w12 s16 l0 h8ad9bf69 (0.0s)
+[2026-12-18T00:08:41]   atom R3                         [device2] sides=2 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f1 w12 s16 l0 h8ad9bf69 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_UVLO_EN_02                 side0 chunk0 created=- skipped=w10 fp=p14 f1 w12 s16 l0 h8ad9bf69 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_UVLO_EN_02                 side1 chunk0 created=w12,f1 skipped=- fp=p14 f2 w13 s17 l0 h8c793415 (0.0s)
+[2026-12-18T00:08:41]   atom R4                         [device2] sides=2 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f2 w13 s17 l0 h8c793415 (0.0s)
+[2026-12-18T00:08:41]   block-drc UVLO_EN        pins=0 mismatch=0 DRC=0 lint=0 allowedIntermediate={"drc": {}, "lint": {}} fp=p14 f2 w13 s17 l0 h8c793415 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_CONVERTER_00               side0 chunk0 created=w13,f2 skipped=- fp=p14 f3 w14 s21 l0 h370aa11b (0.0s)
+[2026-12-18T00:08:41]   atom U1 GND 组                   [ic-net] sides=1 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f3 w14 s21 l0 h370aa11b (0.0s)
+[2026-12-18T00:08:41]   block-drc CONVERTER      pins=0 mismatch=0 DRC=0 lint=0 allowedIntermediate={"drc": {}, "lint": {}} fp=p14 f3 w14 s21 l0 h370aa11b (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_SW_VOUT_00                 side0 chunk0 created=w19 skipped=- fp=p14 f3 w15 s22 l0 hc78d145e (0.0s)
+[2026-12-18T00:08:41]   atom rail 0                     [rail] sides=1 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f3 w15 s22 l0 hc78d145e (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_SW_VOUT_01                 side0 chunk0 created=w25,w28,f4,f6 skipped=- fp=p14 f5 w17 s24 l0 h7cc6e7ed (0.0s)
+[2026-12-18T00:08:41]   atom rail 1                     [rail] sides=1 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f5 w17 s24 l0 h7cc6e7ed (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_SW_VOUT_02                 side0 chunk0 created=w14 skipped=- fp=p14 f5 w18 s25 l0 h93cd3ef7 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_SW_VOUT_02                 side1 chunk0 created=w20 skipped=- fp=p14 f5 w19 s26 l0 h29a4f1dc (0.0s)
+[2026-12-18T00:08:41]   atom L1                         [device2] sides=2 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f5 w19 s26 l0 h29a4f1dc (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_SW_VOUT_03                 side0 chunk0 created=w21 skipped=- fp=p14 f5 w20 s27 l0 he10508e6 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_SW_VOUT_03                 side1 chunk0 created=w26 skipped=- fp=p14 f5 w21 s28 l0 h56e52d3c (0.0s)
+[2026-12-18T00:08:41]   atom C4                         [device2] sides=2 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f5 w21 s28 l0 h56e52d3c (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_SW_VOUT_04                 side0 chunk0 created=w22 skipped=- fp=p14 f5 w22 s29 l0 h0af7b136 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_SW_VOUT_04                 side1 chunk0 created=w27 skipped=- fp=p14 f5 w23 s30 l0 ha8cd087c (0.0s)
+[2026-12-18T00:08:41]   atom C5                         [device2] sides=2 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f5 w23 s30 l0 ha8cd087c (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_SW_VOUT_05                 side0 chunk0 created=w23 skipped=- fp=p14 f5 w24 s31 l0 hf4950463 (0.0s)
+[2026-12-18T00:08:41]   atom R1                         [device2] sides=1 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f5 w24 s31 l0 hf4950463 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_SW_VOUT_06                 side0 chunk0 created=w24 skipped=- fp=p14 f5 w25 s32 l0 hd3587c53 (0.0s)
+[2026-12-18T00:08:41]   atom C8                         [device2] sides=1 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f5 w25 s32 l0 hd3587c53 (0.0s)
+[2026-12-18T00:08:41]   block-drc SW_VOUT        pins=0 mismatch=0 DRC=0 lint=0 allowedIntermediate={"drc": {}, "lint": {}} fp=p14 f5 w25 s32 l0 hd3587c53 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_BST_00                     side0 chunk0 created=w15 skipped=- fp=p14 f5 w26 s34 l0 hcc922038 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_BST_00                     side1 chunk0 created=w16 skipped=- fp=p14 f5 w27 s36 l0 h70b201e2 (0.0s)
+[2026-12-18T00:08:41]   atom C6                         [device2] sides=2 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f5 w27 s36 l0 h70b201e2 (0.0s)
+[2026-12-18T00:08:41]   block-drc BST            pins=0 mismatch=0 DRC=0 lint=0 allowedIntermediate={"drc": {}, "lint": {}} fp=p14 f5 w27 s36 l0 h70b201e2 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_SOFT_START_00              side0 chunk0 created=w17 skipped=- fp=p14 f5 w28 s39 l0 h9c00435f (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_SOFT_START_00              side1 chunk0 created=w18,f3 skipped=- fp=p14 f6 w29 s40 l0 hcdd13700 (0.0s)
+[2026-12-18T00:08:41]   atom C7                         [device2] sides=2 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f6 w29 s40 l0 hcdd13700 (0.0s)
+[2026-12-18T00:08:41]   block-drc SOFT_START     pins=0 mismatch=0 DRC=0 lint=0 allowedIntermediate={"drc": {}, "lint": {}} fp=p14 f6 w29 s40 l0 hcdd13700 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_FEEDBACK_00                side0 chunk0 created=w30 skipped=- fp=p14 f6 w30 s43 l0 h0cf30783 (0.0s)
+[2026-12-18T00:08:41]   atom U1 FB 组                    [ic-net] sides=1 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f6 w30 s43 l0 h0cf30783 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_FEEDBACK_01                side0 chunk0 created=w29 skipped=- fp=p14 f6 w31 s44 l0 h854f828d (0.0s)
+[2026-12-18T00:08:41]   atom R1                         [device2] sides=1 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f6 w31 s44 l0 h854f828d (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_FEEDBACK_02                side0 chunk0 created=w32,f5 skipped=- fp=p14 f7 w32 s46 l0 h3b4cde49 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_FEEDBACK_02                side1 chunk0 created=- skipped=w29 fp=p14 f7 w32 s46 l0 h3b4cde49 (0.0s)
+[2026-12-18T00:08:41]   atom R2                         [device2] sides=2 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f7 w32 s46 l0 h3b4cde49 (0.0s)
+[2026-12-18T00:08:41]     atom-write 03_atom_FEEDBACK_03                side0 chunk0 created=w31 skipped=- fp=p14 f7 w33 s47 l0 h87f23c6c (0.0s)
+[2026-12-18T00:08:41]   atom C8                         [device2] sides=1 -> local checks ok (netlist/sim/geom; no DRC) fp=p14 f7 w33 s47 l0 h87f23c6c (0.0s)
+[2026-12-18T00:08:41]   block-drc FEEDBACK       pins=0 mismatch=0 DRC=0 lint=0 allowedIntermediate={"drc": {}, "lint": {}} fp=p14 f7 w33 s47 l0 h87f23c6c (0.0s)
+[2026-12-18T00:08:41]   nc  04_nc_00                 done=1 skipped=0 ncOk=1 fp=p14 f7 w33 s47 l0 h87f23c6c (0.0s)
+[2026-12-18T00:08:41]   attr 04_attr_00              changed=8 skipped=0 noValue=[] fp=p14 f7 w33 s47 l0 h87f23c6c (0.0s)
+[2026-12-18T00:08:41]   attr 04_attr_01              changed=6 skipped=0 noValue=[] fp=p14 f7 w33 s47 l0 h87f23c6c (0.0s)
+[2026-12-18T00:08:41]   final: parts=14 flags=7 wires=33 segs=47 labels=0 DRC=0 lint=0 texts=0 fp=p14 f7 w33 s47 l0 h87f23c6c (0.0s)
+[2026-12-18T00:08:41] GATE PASS_WITH_BLOCKED  drawing_pass=True  selection=BLOCKED
+[2026-12-18T00:08:41]    PASS plan_hash_matches_build_input          planHash=6db618032634b3e2
+[2026-12-18T00:08:41]    PASS parts_count                            14/14
+[2026-12-18T00:08:41]    PASS parts_coords_rot_match_plan            
+[2026-12-18T00:08:41]    PASS flags_count                            7/7
+[2026-12-18T00:08:41]    PASS flags_anchors_match_plan               
+[2026-12-18T00:08:41]    PASS labels_match_plan                      plan_labels=0 rb_name_on_wire=0 bad=[]
+[2026-12-18T00:08:41]    PASS wires_cover_plan                       
+[2026-12-18T00:08:41]    PASS wire_total_length_match                plan=2790 rb=2790
+[2026-12-18T00:08:41]    PASS nc_list_matches_plan                   plan=1 rb=1 diff=[]
+[2026-12-18T00:08:41]    PASS attrs_name_eq_value_hidden_value_shown 
+[2026-12-18T00:08:41]    PASS netlist_diff_zero                      diffs=0 []
+[2026-12-18T00:08:41]    PASS drc_zero                               {}
+[2026-12-18T00:08:41]    PASS lint_zero                              {}
+[2026-12-18T00:08:41]    PASS text_bbox_overlap_zero                 []
+[2026-12-18T00:08:41]    PASS final_screenshot_exists                C:\Users\Administrator\AppData\Local\Temp\rc1_ev_87ntsye5\full\tps\shots\05_final_export.png (42800 bytes)
+[2026-12-18T00:08:41]    PASS final_screenshot_nonblank              final screenshot variance/pixels non-blank: True
+[2026-12-18T00:08:41]    PASS batch_screenshots_exist                n=31

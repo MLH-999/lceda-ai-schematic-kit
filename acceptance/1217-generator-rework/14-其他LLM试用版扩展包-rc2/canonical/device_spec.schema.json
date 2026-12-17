@@ -1,0 +1,46 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://example.invalid/lceda-ai-schematic-kit/device-spec-1.schema.json",
+ "title": "device-spec/1 — 核心器件说明书 (core device specification) for v3.1.0-rc2",
+ "description": "What the LLM writes after reading datasheets: per core device — identity (lcsc/name/manufacturer), datasheet URL it actually read, role, key parameters with source, pin functions, selection rationale, verified flag. Anything unverified must be declared in blocked[] (never guessed). `device_tool.py spec-check --spec <file> [--plan <plan.json>]` validates this schema AND the semantic rules JSON Schema cannot express (pinFunctions covers every plan pin, spec lcsc == plan lcsc, every plan part covered, spec blocked ids are present in plan.blocked).",
+ "type": "object",
+ "required": ["schema", "board", "devices"],
+ "additionalProperties": true,
+ "properties": {
+  "schema": {"const": "device-spec/1"},
+  "board": {"type": "string", "minLength": 1},
+  "generatedAt": {"type": "string"},
+  "devices": {
+   "type": "array", "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": ["ref", "lcsc", "name", "manufacturer", "datasheetUrl", "role", "keyParams", "pinFunctions", "selectionRationale", "verified"],
+    "additionalProperties": true,
+    "properties": {
+     "ref": {"type": "string", "minLength": 1, "description": "must equal a plan part ref"},
+     "lcsc": {"type": "string", "pattern": "^C[0-9]+$", "description": "must equal the plan part lcsc"},
+     "name": {"type": "string", "minLength": 1},
+     "manufacturer": {"type": "string", "minLength": 1},
+     "datasheetUrl": {"type": "string", "pattern": "^https?://", "description": "the URL you actually read — not a placeholder"},
+     "role": {"type": "string", "minLength": 1, "description": "what this device does in this circuit"},
+     "keyParams": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "object", "required": ["name", "value", "source"], "properties": {
+       "name": {"type": "string"}, "value": {}, "unit": {"type": "string"},
+       "source": {"type": "string", "description": "where the number came from: datasheet section / page / table"},
+       "verified": {"type": "boolean"}
+      }},
+      "description": "key electrical parameters with their source"
+     },
+     "pinFunctions": {"type": "object", "additionalProperties": {"type": "string"}, "description": "pin number -> function (must cover every pin of this part in the plan)"},
+     "selectionRationale": {"type": "string", "minLength": 1},
+     "decoupling": {"type": "string"}, "notes": {"type": "string"},
+     "verified": {"type": "boolean", "description": "true = all claims above verified against the datasheet; false requires blocked[]"},
+     "blocked": {"type": "array", "items": {"oneOf": [{"type": "string"}, {"type": "object", "required": ["id", "reason"], "properties": {"id": {"type": "string"}, "reason": {"type": "string"}}}]}}
+    }
+   }
+  },
+  "blocked": {"type": "array", "items": {"oneOf": [{"type": "string"}, {"type": "object", "required": ["id", "reason"], "properties": {"id": {"type": "string"}, "reason": {"type": "string"}}}]}, "description": "document-level blocked ids; every id must also be present in plan.blocked"},
+  "_todo": {"type": "array", "items": {"type": "string"}, "description": "only in the device_tool spec-init template"}
+ }
+}

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""JS stage generators for executor v3.1.0-rc1.
+"""JS stage generators for executor v3.1.0-rc2.
 
 Changes vs v3.0.0:
   * `pageIdentity()` — read the actually-open project / page identity (for page-safety checks);

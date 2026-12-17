@@ -1,0 +1,303 @@
+{
+ "schema": "schematic-plan/1",
+ "board": "minimal-atomic",
+ "title": "最小示例：J1 2P 输入 + C1 100nF + R1 10k（标签连接 / GND 符号）",
+ "projectUuid": "00000000-0000-0000-0000-000000000000",
+ "boardName": "minimal-atomic",
+ "schematicName": "Schematic1",
+ "pageName": "P1",
+ "pageUuid": "00000000-0000-0000-0000-000000000001",
+ "blocks": [
+  {
+   "id": "POWER",
+   "refs": [
+    "J1",
+    "C1"
+   ],
+   "purpose": "输入端子 + 输入电容：J1.1/C1.1 接 VIN 标签，J1.2/C1.2 接 GND 符号",
+   "localNets": [
+    "VIN",
+    "GND"
+   ]
+  },
+  {
+   "id": "SIG",
+   "refs": [
+    "R1"
+   ],
+   "purpose": "10k 电阻：R1.1 接 VIN 标签，R1.2 接 SIG 标签",
+   "localNets": [
+    "VIN",
+    "SIG"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "J1",
+   "lcsc": "C280940",
+   "value": "2P",
+   "x": 120,
+   "y": 110,
+   "rot": 0,
+   "block": "POWER"
+  },
+  {
+   "ref": "C1",
+   "lcsc": "C14663",
+   "value": "100nF",
+   "x": 240,
+   "y": 110,
+   "rot": 0,
+   "block": "POWER"
+  },
+  {
+   "ref": "R1",
+   "lcsc": "C25804",
+   "value": "10k",
+   "x": 240,
+   "y": 210,
+   "rot": 0,
+   "block": "SIG"
+  }
+ ],
+ "wires": [
+  {
+   "net": null,
+   "pts": [
+    90,
+    120,
+    70,
+    120,
+    70,
+    150
+   ],
+   "why": "J1.2 -> GND flag",
+   "batch": "POWER"
+  },
+  {
+   "net": null,
+   "pts": [
+    210,
+    120,
+    190,
+    120,
+    190,
+    150
+   ],
+   "why": "C1.2 -> GND flag",
+   "batch": "POWER"
+  }
+ ],
+ "flags": [
+  {
+   "x": 70,
+   "y": 150,
+   "batch": "POWER"
+  },
+  {
+   "x": 190,
+   "y": 150,
+   "batch": "POWER"
+  }
+ ],
+ "labels": [
+  {
+   "net": "VIN",
+   "ref": "J1",
+   "pin": "1",
+   "batch": "POWER"
+  },
+  {
+   "net": "VIN",
+   "ref": "C1",
+   "pin": "1",
+   "batch": "POWER"
+  },
+  {
+   "net": "VIN",
+   "ref": "R1",
+   "pin": "1",
+   "batch": "SIG"
+  },
+  {
+   "net": "SIG",
+   "ref": "R1",
+   "pin": "2",
+   "batch": "SIG"
+  }
+ ],
+ "targetNetlist": {
+  "J1.1": "VIN",
+  "J1.2": "GND",
+  "C1.1": "VIN",
+  "C1.2": "GND",
+  "R1.1": "VIN",
+  "R1.2": "SIG"
+ },
+ "nc": [],
+ "pins": {
+  "J1": {
+   "1": [
+    90,
+    100
+   ],
+   "2": [
+    90,
+    120
+   ]
+  },
+  "C1": {
+   "1": [
+    210,
+    100
+   ],
+   "2": [
+    210,
+    120
+   ]
+  },
+  "R1": {
+   "1": [
+    210,
+    200
+   ],
+   "2": [
+    210,
+    220
+   ]
+  }
+ },
+ "bodies": {
+  "J1": [
+   100,
+   90,
+   140,
+   130
+  ],
+  "C1": [
+   220,
+   90,
+   260,
+   130
+  ],
+  "R1": [
+   220,
+   190,
+   260,
+   230
+  ]
+ },
+ "pinRot": {
+  "J1.1": 180,
+  "J1.2": 180,
+  "C1.1": 180,
+  "C1.2": 180,
+  "R1.1": 180,
+  "R1.2": 180
+ },
+ "batches": {
+  "place": [
+   {
+    "name": "POWER",
+    "refs": [
+     "J1",
+     "C1"
+    ]
+   },
+   {
+    "name": "SIG",
+    "refs": [
+     "R1"
+    ]
+   }
+  ],
+  "route": [
+   {
+    "name": "POWER",
+    "wires": [
+     0,
+     1
+    ],
+    "flags": [
+     0,
+     1
+    ],
+    "labels": [
+     0,
+     1
+    ]
+   },
+   {
+    "name": "SIG",
+    "wires": [],
+    "flags": [],
+    "labels": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ "blocked": [
+  {
+   "id": "EXAMPLE_LCSC_UNVERIFIED",
+   "reason": "示例的 LCSC 编号为占位/示意（未做选型与资料核实）；仅用于演示 plan 契约与原子任务流程，不代表可直接投产选型",
+   "kind": "selection"
+  }
+ ],
+ "meta": {
+  "schema": "schematic-plan/1",
+  "board": "minimal-atomic",
+  "planHash": "212c8df342d0a5a00cf6226746650e74730f61c6c397f73cceac973e0bd7e5a1",
+  "generatedAt": "2026-12-17T23:30:00",
+  "checker": "plan_tool/3.1.0-rc2",
+  "source": "examples/minimal-atomic/plan.json",
+  "notes": "OFFLINE/MOCK ONLY: 未在真实 EDA 上执行；projectUuid/pageUuid 为占位 UUID，真实使用前必须替换为用户授权页面的实际 UUID 并重新 hash"
+ },
+ "layoutIntent": {
+  "groups": {
+   "POWER": {
+    "role": "电源输入与输入去耦",
+    "placement": "板边左侧：J1 靠板边，C1 紧邻 J1 与 VIN 入口",
+    "priority": "high",
+    "notes": "VIN/GND 回路尽量短"
+   },
+   "SIG": {
+    "role": "信号上拉/限流",
+    "placement": "R1 放在 SIG 走线靠近负载侧",
+    "priority": "medium",
+    "notes": "SIG 为弱信号，远离功率回路"
+   }
+  },
+  "parts": {
+   "J1": {
+    "near": [
+     "C1"
+    ],
+    "priority": "high",
+    "notes": "输入端子靠板边"
+   },
+   "C1": {
+    "near": [
+     "J1.1",
+     "J1.2"
+    ],
+    "priority": "high",
+    "notes": "100nF 去耦紧邻 J1 引脚"
+   },
+   "R1": {
+    "near": [
+     "J1"
+    ],
+    "priority": "medium",
+    "notes": "10k 上拉/限流"
+   }
+  },
+  "constraints": [
+   "VIN 输入回路面积尽量小",
+   "GND 单点汇接",
+   "示例：仅为布局意图，不是 PCB 布局结果"
+  ]
+ }
+}

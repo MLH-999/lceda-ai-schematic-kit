@@ -1,0 +1,213 @@
+{
+ "suite": "test_rc2_flow.py",
+ "version": "v3.1.0-rc2",
+ "pass": 41,
+ "fail": 0,
+ "results": [
+  {
+   "name": "23a. LCSC pre-check OK: exists/unique/name/libraryUuid/footprint",
+   "ok": true,
+   "detail": "{'lcsc': 'C25804', 'exists': True, 'count': 1, 'unique': True, 'code': 'OK', 'name': 'RES 10k 0603', 'libraryUuid': 'lib-basic', 'footprint': 'R0603', 'deviceUu"
+  },
+  {
+   "name": "23b. LCSC pre-check dedupes repeated input and calls the library once per LCSC",
+   "ok": true,
+   "detail": "['lcsc_check:C25804', 'lcsc_check:C14663']"
+  },
+  {
+   "name": "23c. LCSC not found -> BLOCKED LCSC_NOT_FOUND",
+   "ok": true,
+   "detail": "{'lcsc': 'C999999', 'code': 'LCSC_NOT_FOUND', 'reason': 'LCSC C999999 not found in the device library (getByLcscIds returned nothing)'}"
+  },
+  {
+   "name": "23d. LCSC exists but matches multiple devices -> BLOCKED DEVICE_NOT_UNIQUE (exists=True, unique=False, candidates)",
+   "ok": true,
+   "detail": "{'lcsc': 'C777777', 'exists': True, 'count': 3, 'unique': False, 'code': 'DEVICE_NOT_UNIQUE', 'candidates': ['SAME1', 'SAME2', 'SAME3']}"
+  },
+  {
+   "name": "23e. malformed LCSC -> LCSC_FORMAT_INVALID without EDA call",
+   "ok": true,
+   "detail": "['LCSC_FORMAT_INVALID', 'LCSC_FORMAT_INVALID']"
+  },
+  {
+   "name": "23f. empty LCSC -> LCSC_MISSING without EDA call",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "23g. CLI plan_tool check-parts without --cli/LCEDA_CLI -> exit 2 EDA_CLI_MISSING",
+   "ok": true,
+   "detail": "{\"ok\": false, \"error\": {\"code\": \"EDA_CLI_MISSING\", \"message\": \"pass --cli <lceda-pro.exe> or set LCEDA_CLI\"}}"
+  },
+  {
+   "name": "23h. CLI device_tool check-lcsc with malformed LCSC -> exit 1 BLOCKED without EDA",
+   "ok": true,
+   "detail": "BLOCKED (1): X123 LCSC_FORMAT_INVALID"
+  },
+  {
+   "name": "24a. example device-spec + plan -> status BLOCKED, 0 issues, blocked EXAMPLE_LCSC_UNVERIFIED",
+   "ok": true,
+   "detail": "BLOCKED"
+  },
+  {
+   "name": "24b. spec-check without plan -> BLOCKED, 0 issues (no plan cross-check)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "24c. missing datasheetUrl -> SPEC_DATASHEET_URL @ devices[0].datasheetUrl",
+   "ok": true,
+   "detail": "[('SPEC_DATASHEET_URL', 'devices[0].datasheetUrl')]"
+  },
+  {
+   "name": "24d. empty keyParams -> SPEC_KEYPARAMS @ devices[0].keyParams",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "24e. pinFunctions missing a plan pin -> SPEC_PIN_FUNCTION_MISSING @ devices[0].pinFunctions.2",
+   "ok": true,
+   "detail": "[('SPEC_PIN_FUNCTION_MISSING', 'devices[0].pinFunctions.2')]"
+  },
+  {
+   "name": "24f. spec lcsc != plan lcsc -> SPEC_LCSC_MISMATCH @ devices[0].lcsc",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "24g. a plan part has no spec entry -> SPEC_MISSING_REF",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "24h. verified=false without blocked[] -> SPEC_UNVERIFIED_NO_BLOCKED @ devices[0].verified",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "24i. spec blocked id not declared in plan.blocked -> SPEC_BLOCKED_NOT_IN_PLAN",
+   "ok": true,
+   "detail": "[('SPEC_BLOCKED_NOT_IN_PLAN', 'blocked')]"
+  },
+  {
+   "name": "24j. spec-init template is INVALID with field paths (needs filling)",
+   "ok": true,
+   "detail": "issues=27"
+  },
+  {
+   "name": "24k. spec-init template covers every plan part and pin",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "24l. CLI spec-check example -> exit 0, status BLOCKED (valid, declared)",
+   "ok": true,
+   "detail": "spec-check: BLOCKED  (devices=3, blocked=1)"
+  },
+  {
+   "name": "24m. CLI spec-check invalid spec -> exit 1, issues printed with paths",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "25a. pcb-intent: schema/board/sourcePlanHash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "25b. groups = peripheral attribution from blocks (POWER=[J1,C1], SIG=[R1]) with role/placement/priority",
+   "ok": true,
+   "detail": "{'block': 'POWER', 'refs': ['J1', 'C1'], 'purpose': '输入端子 + 输入电容：J1.1/C1.1 接 VIN 标签，J1.2/C1.2 接 GND 符号', 'role': '电源输入与输入去耦', 'placement': '板边左侧：J1 靠板边，C1 紧邻 J1"
+  },
+  {
+   "name": "25c. parts: block attribution + per-pin nets + layout intent",
+   "ok": true,
+   "detail": "{'ref': 'C1', 'lcsc': 'C14663', 'value': '100nF', 'x': 240, 'y': 110, 'rot': 0, 'block': 'POWER', 'nets': {'1': 'VIN', '2': 'GND'}, 'layout': {'near': ['J1.1', "
+  },
+  {
+   "name": "25d. constraints exported",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "25e. plain plan without layoutIntent still exports attribution (role=purpose, placement=\"\", priority=medium, near=[])",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "25f. layoutIntent: unknown group -> LAYOUT_INTENT_GROUP_UNKNOWN @ layoutIntent.groups.NOPE",
+   "ok": true,
+   "detail": "[('LAYOUT_INTENT_GROUP_UNKNOWN', 'layoutIntent.groups.NOPE')]"
+  },
+  {
+   "name": "25g. layoutIntent: bad priority -> LAYOUT_INTENT_PRIORITY @ layoutIntent.groups.POWER.priority",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "25h. layoutIntent: unknown near target -> LAYOUT_INTENT_NEAR_UNKNOWN",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "25i. layoutIntent: unknown part ref -> LAYOUT_INTENT_PART_UNKNOWN @ layoutIntent.parts.ZZ9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "25j. plan-with-layout validates clean (0 issues) and its hash is consistent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "25k. CLI plan_tool pcb-intent -> exit 0, writes pcb-intent/1 with same content",
+   "ok": true,
+   "detail": "pcb-intent -> C:\\Users\\Administrator\\AppData\\Local\\Temp\\rc2_intent_353z_mmt\\intent.json  (groups=2 parts=3)"
+  },
+  {
+   "name": "26a. [flow] spec-check on electrical-intent plan -> BLOCKED, 0 issues",
+   "ok": true,
+   "detail": "BLOCKED"
+  },
+  {
+   "name": "26b. [flow] real LCSC pre-check -> OK for all 3 parts",
+   "ok": true,
+   "detail": "OK"
+  },
+  {
+   "name": "26c. [flow] inspect -> geometry OK (lib API) for all 3 parts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "26d. [flow] prepare merges geometry and recomputes hash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "26e. [flow] validate -> 0 issues (pins/bodies/pinRot/wires/labels/flags/targetNetlist all consistent)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "26f. [flow] prepared plan hash equals the minimal-atomic example hash (geometry round-trip)",
+   "ok": true,
+   "detail": "225fff95272b0f63"
+  },
+  {
+   "name": "26g. [flow] pcb-intent export: groups/parts/nets present for the PCB sandbox",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "26h. [flow] plan.blocked + spec.blocked both declare EXAMPLE_LCSC_UNVERIFIED (gate -> PASS_WITH_BLOCKED)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "26i. [flow] pre-check + inspect are read-only: only lcsc_check:/device_probe: labels, no scratch/clear/place labels",
+   "ok": true,
+   "detail": "['lcsc_check:C280940', 'lcsc_check:C14663', 'lcsc_check:C25804', 'device_probe:C280940', 'device_probe:C14663', 'device_probe:C25804']"
+  }
+ ]
+}

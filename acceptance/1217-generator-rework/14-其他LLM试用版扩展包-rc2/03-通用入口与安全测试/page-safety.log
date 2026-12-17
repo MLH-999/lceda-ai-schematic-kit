@@ -1,0 +1,12 @@
+页面安全负例（FakeEda mock；每条都检查了 EDA 调用列表：不得清空/写入）
+==============================================================================
+project UUID mismatch -> errorCode=STATE_CONFLICT  calls=['00_open']
+    message: page identity mismatch: open project/page=00000000-000/00000000-000 but plan says ffffffff-fff/00000000-000; refusing to write/clear
+page UUID mismatch -> errorCode=STATE_CONFLICT  calls=['00_open']
+    message: page identity mismatch: open project/page=00000000-000/00000000-000 but plan says 00000000-000/00000000-000; refusing to write/clear
+identity unreadable -> errorCode=STATE_CONFLICT  calls=['00_open']
+    message: page identity unreadable (project='' page=''); refusing to write/clear. err=None
+fresh without allow-clear -> errorCode=CLEAR_NOT_ALLOWED  calls=[]
+    message: --fresh requires --allow-clear (explicit permission to clear the page); nothing was written
+resume without checkpoint -> errorCode=STATE_CONFLICT  calls=[]
+    message: no checkpoint for this plan in this out dir; run with --fresh --allow-clear to start a new run (no auto clear)

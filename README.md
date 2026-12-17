@@ -300,3 +300,21 @@
 - **测试**：`tests/test_executor.py` **112 PASS / 0 FAIL**（106 quick + 6 包外复跑）；含原子任务/分层 DRC/覆盖守恒/通用入口/页面安全/校验负例/包外 zip 解压复跑/无 LLM 依赖；5b、3b 假阳性已修。
 - **release**：`release/lceda-ai-schematic-kit-v3.1.0-rc1.zip`（4.46 MB，48 文件）+ `SHA256SUMS.txt`；解压到临时目录复跑通过、无审核机器路径。
 - **如实**：本轮只做离线 + mock（`evidence=mock/fake-eda`）；**新电路真实 EDA 未验证**、任意电路/任意 LLM 泛化未验证；旧 v3.0.0 F407/TPS 真机 fresh 仍是旧证据；TPS 7 项 BLOCKED 保留；F407/TPS plan 电气内容未改（planHash 不变，仅 meta.source 改为中性 `plans/<b>.json`）。
+
+
+---
+
+## 2026-12-18 第 6 轮 v3.1.0-rc2（真实料号预检 + 符号几何获取 + 核心器件说明书 + PCB 沙盒意图；**只离线/mock，未重跑真实 EDA**）
+
+> 证据：`acceptance/1217-generator-rework/14-其他LLM试用版扩展包-rc2/`；canonical：`generator/repro/`（executor **v3.1.0-rc2**）。rc1（`13-...`）保留未改。
+
+- **新器件几何数据入口**（`device_tool.py` / `plan_tool.py`）：
+  - `inspect` / `inspect-devices`：只读 `lib_Device.getByLcscIds(lcsc,undefined,true)` + `lib_Symbol.getGeometry` → name/libraryUuid/footprint + `local`（rot0 pins/body/pinRot）+ `plan`（按 x/y/rot 转换，顺时针 `90:(-dy,dx)`；`pinRot_abs=(local+rot)%360`）；库不足时仅用户授权 scratch 空白页回退（放→读→删→verify empty；不碰正式页）；BLOCKED：`LCSC_MISSING/LCSC_NOT_FOUND/DEVICE_NOT_UNIQUE/GEOMETRY_INCOMPLETE/PIN_DIRECTION_MISSING/BODY_MISSING/SCRATCH_*`。
+  - `prepare`：写 pins/bodies/pinRot + 自动 place/route 批 + 重算 `meta.planHash`；BLOCKED 拒绝合并。
+  - **真实料号预检**：`check-lcsc` / `check-parts`（只读库 API；`LCSC_FORMAT_INVALID/LCSC_NOT_FOUND/DEVICE_NOT_UNIQUE/LCSC_MISSING` → BLOCKED）。
+  - **核心器件说明书** `device-spec/1`：`device_spec.schema.json` + `spec-init` 模板 + `spec-check --spec [--plan]`（必填字段/keyParams.source/pinFunctions 覆盖/verified:false→blocked[]/与 plan 对账；`status OK|BLOCKED|INVALID`）。
+  - **PCB 沙盒**：plan 可选 `layoutIntent`（`LAYOUT_INTENT_*` 校验）+ `plan_tool pcb-intent` → `pcb-intent/1`（groups 外围归属 + parts nets/layout + constraints + sourcePlanHash）；`PCB_SANDBOX_INTERFACE.md`。只是意图，不做 PCB 自动布局。
+- **流程**：用户需求 → LLM 查资料/选型/写核心器件说明书 → 料号预检 → 符号几何 → prepare 生成 plan → validate → 用户授权空白页 → 执行器画图 → PCB 沙盒读外围归属与布局意图。
+- **测试**：`test_executor.py` **114 PASS**（含包外跑 device_tool/rc2_flow）、`test_device_tool.py` **53 PASS**、`test_rc2_flow.py` **41 PASS** → **208 PASS / 0 FAIL**（离线+mock）。**执行器/原子任务/分层 DRC/页面安全未改**（除版本字样）。
+- **release**：`release/lceda-ai-schematic-kit-v3.1.0-rc2.zip` + `SHA256SUMS.txt`（解压复跑通过）。
+- **如实**：新电路真实 EDA 仍未验证；rc2 仅离线 + mock。
