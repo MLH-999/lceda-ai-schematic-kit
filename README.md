@@ -1,14 +1,27 @@
-# 立创EDA AI 原理图套件 · 1217 第一成品扩展包
+# 立创EDA AI 设计套件 · RC30.3 效果更新
 
-> 让 AI（LLM）在 **立创EDA 专业版** 里画原理图的一套「**只读图面规范检查器 + 铁律 + 工作流 + 实测记录**」。
-> 实测时间：2026-12-14 ~ 2026-12-17 ｜ 扩展包版本：**v9.16.0（只读）** ｜ 立创EDA 专业版 4.1.128
+> 让 AI（LLM）在 **立创EDA 专业版** 里完成原理图、PCB 试摆／布线、规则检查与证据闭环的一套工具链和实测记录。
+> 资料时间：2026-12-14 ~ 2026-12-21 ｜ 最新联用包：**RC30.3（DSF1214）** ｜ 立创EDA 专业版 4.1.128
 
-## 最新成果：RC2 易启动 + 优化前后图文对照
+## 最新提交：一主线一支线（2026-12-21）
+
+- **主线 · 工具链效果**：[RC30.3 DSF1214 效果包](acceptance/20261221-rc30.3-dsf1214/README.md)——最新 `LCEDA-RC30.3.zip`、独立设计提示词、原理图与 PCB 顶／底面真实效果截图；用户结论 **DSF1214 合格**。
+- **支线 · LR2012＋8W PA 参赛板**：[P21～P23 与 PCB 半成品](acceptance/20261221-lr2012-pa8w-branch/README.md)——AI 已完成原理图，PCB 由用户手工绘制中；AI 提供布线规则、射频网络和阻抗参数建议，当前**尚未做阻抗匹配**。
+- 下一步计划：**智能三档调速手持风扇控制板**，继续探索低成本 AI 模型完成真实硬件设计的能力。
+
+> 本提交同时归档“工具链效果”和“参赛板过程稿”。两边都不是制板放行：主线未在上传机器重新复跑包内测试；支线 PCB 仍是半成品，射频、带载、温升、EMI 与实物验证均未完成。
+
+### 主线详情：RC30.3 · DSF1214 合格效果
+
+- 截图标注 `DeepSeek-V4.1-FLASH-1214`、总耗时 **1 h 45 min**、基本合格。
+- 当前 RC30.3 ZIP：`acceptance/20261221-rc30.3-dsf1214/LCEDA-RC30.3.zip`，SHA256 `33e3426e321c70f9768bdb347b7814b08e522e18b8a1fc3f392af31ef3a705e8`。
+
+## 上一轮成果：RC2 易启动 + 优化前后图文对照
 
 - **[Kimi K3.1 Pro 指导 DeepSeek：原理图从“网表打印版”到模型无关工具链](docs/KIMI-GUIDED-EVOLUTION.md)**——真实修前/修后截图、质量闸门、速度对照和验证边界。
 - **[RC2 一句话使用入口](acceptance/1217-generator-rework/14-其他LLM试用版扩展包-rc2/START_HERE.md)**——规则已封进包内，用户只下电路任务，EDA 写入前单独授权。
 - **[Kimi 独立复核记录](acceptance/1217-generator-rework/15-Kimi独立复核与图文成果/README.md)**——仓库 ZIP 独立解压复跑：107 + 53 + 41 + 5 PASS，0 FAIL（离线 / Mock）。
-- 当前 RC2 ZIP：`acceptance/1217-generator-rework/14-其他LLM试用版扩展包-rc2/release/lceda-ai-schematic-kit-v3.1.0-rc2.zip`，SHA256 `6f5e3672fbd4a9b985cdb2ef366f4624881d61b549c82f2c7fabb9b10006fa40`。
+- 历史 RC2 ZIP：`acceptance/1217-generator-rework/14-其他LLM试用版扩展包-rc2/release/lceda-ai-schematic-kit-v3.1.0-rc2.zip`，SHA256 `6f5e3672fbd4a9b985cdb2ef366f4624881d61b549c82f2c7fabb9b10006fa40`。
 
 > 下方保留第一成品扩展包与历史资料。RC2 的新电路真实 EDA 和其他 LLM 泛化仍待试用，不宣称已经全部验证。
 
